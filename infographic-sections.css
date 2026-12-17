@@ -1,0 +1,34 @@
+/* CIMA diagrams: text stays selectable by assistive technology and readable on narrow screens. */
+.cima-graphic{box-sizing:border-box;position:relative;margin:1.35rem 0;padding:clamp(.85rem,2.8vw,1.75rem);border:1px solid #cabbac;border-radius:1rem;background:#f1e8db;color:#27221c;overflow-wrap:anywhere}
+.cima-graphic figcaption{display:grid;gap:.2rem;margin-bottom:1rem;font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:720;line-height:1.18}
+.cima-graphic .graphic-kicker{font-size:.72rem;letter-spacing:.075em;text-transform:uppercase;color:#70471f}
+.graphic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.graphic-grid.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.graphic-panel{min-width:0;padding:.75rem .8rem;border:1px solid #d7c8b8;border-radius:.6rem;background:#fffaf3}
+.graphic-panel h4,main .management-unit .graphic-panel h4{margin:0 0 .5rem;font-size:1rem}
+.graphic-panel dl{margin:0}
+.graphic-panel dt{font-size:.83rem;color:#4f3b2d}
+.graphic-panel dd{margin:.06rem 0 .55rem;font-size:1.32rem;font-weight:740;font-variant-numeric:tabular-nums;line-height:1.15}
+.graphic-panel dd:last-child{margin-bottom:0}
+.cima-graphic .bar-list{list-style:none;padding:0;margin:.4rem 0 .85rem}
+.cima-graphic .bar-list li{padding:0;max-width:none;margin-bottom:.62rem}
+.bar-caption{display:flex;gap:.4rem 1rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.bar-caption strong{font-variant-numeric:tabular-nums}
+.bar-rail{height:.72rem;overflow:hidden;border-radius:10rem;background:#ded1c4;margin-top:.23rem}
+.bar-rail>span{display:block;height:100%;width:var(--bar);border-radius:inherit;background:#5b432e}
+.bar-rail>span.secondary{background:#a6541e}
+.capacity-band{display:grid;grid-template-columns:56fr 44fr;border:1px solid #c6b3a0;border-radius:.55rem;overflow:hidden;margin-bottom:.7rem}
+.capacity-band>span{padding:.65rem .45rem;background:#393124;color:#fffbf6;font-size:.9rem;min-width:0}
+.capacity-band>span+span{background:#a04c20;border-left:1px solid #fff6ec}
+.capacity-band b{display:block}
+.graphic-decision{padding-top:.7rem;border-top:1px solid #cabbac;margin:.75rem 0 0;font-size:.94rem;line-height:1.48}
+.cima-graphic p{margin-bottom:0}
+.graphic-status{font-size:.8rem;font-weight:740;padding:.13rem .4rem;border-radius:.24rem;background:#ece0cf;color:#4c3422;display:inline-block;margin-top:.45rem}
+.graphic-status.fail{background:#f0d7c7;color:#6a3017}
+.visual-nav{border:1px solid #cabbac;border-radius:1rem;padding:clamp(1rem,3vw,1.6rem);margin-block:1.5rem;background:#f1e8db}
+.visual-nav h2{margin:0 0 .85rem}
+.visual-nav a{color:#713b1c;font-weight:700;display:inline-block}
+.visual-nav span{display:block;margin-top:.3rem;font-size:.9rem}
+.visual-nav :is(a,summary):focus-visible{outline:2px solid #662a15;outline-offset:.2rem}
+@media(max-width:640px){.graphic-grid,.graphic-grid.triple{grid-template-columns:1fr}.cima-graphic .graphic-panel dd{font-size:1.16rem}}
+@media print{.cima-graphic{border-color:#777;background:#fff;break-inside:avoid}.cima-graphic .graphic-panel{background:#fff}}
