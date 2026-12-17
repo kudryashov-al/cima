@@ -204,3 +204,35 @@ if(typeof document!=='undefined') (() => {
  setInterval(()=>tick(),200);
  paint();restore();
 })();
+
+;(()=>{
+  if(typeof document==='undefined'||!document.currentScript||!document.querySelectorAll)return;
+  const css=new URL('mobile-tables.css',document.currentScript.src);
+  function fitTables(){
+    const tables=[...document.querySelectorAll('table')];
+    if(!tables.length)return;
+    const style=document.createElement('link');
+    style.rel='stylesheet';style.href=css.href;document.head.append(style);
+    tables.forEach((table,i)=>{
+      if(!table.tHead||table.tHead.rows.length!==1)return;
+      const columns=[...table.tHead.rows[0].cells];
+      const rows=[...table.tBodies].flatMap(body=>[...body.rows]);
+      if(columns.length<2||columns.some(c=>c.colSpan!==1||c.rowSpan!==1)||rows.some(r=>r.cells.length!==columns.length||[...r.cells].some(c=>c.colSpan!==1||c.rowSpan!==1)))return;
+      table.classList.add('fit-table');
+      if(columns.length===2)return;
+      const tag=cell=>cell.tagName==='TH'&&cell.scope==='row'?'rowheader':cell.tagName==='TH'?'columnheader':'cell';
+      table.classList.add('fit-table-stack');table.setAttribute('role','table');
+      [table.tHead,...table.tBodies].forEach(g=>g.setAttribute('role','rowgroup'));
+      [...table.rows].forEach(r=>{r.setAttribute('role','row');[...r.cells].forEach(c=>c.setAttribute('role',tag(c)));});
+      columns.forEach((c,j)=>{if(!c.id)c.id='fit-col-'+i+'-'+j;});
+      rows.forEach(r=>[...r.cells].forEach((c,j)=>{
+        if(!c.hasAttribute('headers'))c.setAttribute('headers',columns[j].id);
+        const label=document.createElement('span');
+        label.className='fit-table-label';label.setAttribute('aria-hidden','true');
+        label.textContent=columns[j].textContent.trim();c.prepend(label);
+      }));
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fitTables,{once:true});
+  else fitTables();
+})();
