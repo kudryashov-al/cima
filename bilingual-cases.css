@@ -1,0 +1,18 @@
+.case-bank-jump{margin-block:1rem;display:flex;flex-wrap:wrap;gap:.65rem}
+.case-bank-nav{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.case-bank-nav>a{min-height:42px;display:inline-flex;align-items:center}
+.case-bank-switch{border:0;padding:0;min-width:0;margin:0 0 2.5rem}
+.case-bank-switch>legend{font-weight:650;color:#493626;margin-bottom:.4rem}
+.case-bank-switch>input{accent-color:#85451f;margin:0 .22rem 0 .2rem}
+.case-bank-switch>label{display:inline-flex;min-height:40px;align-items:center;margin-right:.68rem;font-weight:650;cursor:pointer}
+.case-bank-switch>input:focus-visible+label{outline:2px solid #85451f;outline-offset:3px}
+.case-bank-switch #case-ru:checked~.case-bank-list .case-en,.case-bank-switch #case-en:checked~.case-bank-list .case-ru{display:none}
+.case-bank-list .management-unit{margin:1.05rem 0;scroll-margin-top:5rem}
+.case-bank-list .management-unit h2{margin:.2rem 0 .7rem}
+.case-bank-list .management-unit h3{margin:1rem 0 .3rem;font-size:1.12rem}
+.case-bank-list .management-unit p{line-height:1.56}
+.case-bank-list .management-unit .case-source{font-size:.88rem;line-height:1.45;color:#574334;margin-top:.85rem}
+.case-bank-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0 1.8rem}
+.case-bank-catalog a{font-weight:700;color:#753b1c}
+.case-bank-kicker{color:#75441f;font-size:.84rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:720px){.case-bank-catalog{grid-template-columns:1fr}.case-bank-list .management-unit{scroll-margin-top:4rem}}
