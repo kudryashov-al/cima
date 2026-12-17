@@ -1,0 +1,20 @@
+.hero.cima-cover{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(32rem,58vw,44rem);display:grid;align-items:center;background:#eee5d5}
+.cima-cover-art{position:absolute;inset:0 0 0 28%;overflow:hidden;z-index:-2}
+.cima-cover-art svg{width:100%;height:100%;display:block}
+.cima-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#eee5d5 0%,#eee5d5 30%,rgba(238,229,213,.93) 38%,rgba(238,229,213,.58) 52%,transparent 72%);pointer-events:none}
+.hero.cima-cover .wrap{width:min(1180px,calc(100% - 2rem));grid-template-columns:minmax(0,1.55fr) minmax(230px,.65fr);align-items:end;gap:clamp(1rem,4vw,5rem);padding-block:clamp(4rem,9vw,7rem) 3rem}
+.cima-cover .lead{max-width:40ch}.cima-cover .route-map{border:1px solid rgba(243,225,191,.7);background:rgba(255,250,238,.91);box-shadow:0 12px 38px rgba(21,32,22,.19)}
+.cover-pause{position:absolute;right:1rem;top:1rem;z-index:2;border:1px solid #cab49b;background:#fff8ec;color:#2c2c22;border-radius:99px;padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.cover-chart{transform-origin:center;animation:cover-drift 15s ease-in-out infinite}
+.cover-bar{transform-origin:center bottom;transform-box:fill-box;animation:cover-bar 9s ease-in-out infinite;animation-delay:var(--delay)}
+.cover-trace{stroke-dasharray:1;stroke-dashoffset:0;animation:cover-line 9s ease-in-out infinite}
+.cover-dot{transform-origin:center;transform-box:fill-box;animation:cover-dot 4s ease-in-out infinite}
+.cover-scan{animation:cover-scan 9s cubic-bezier(.22,.65,.49,.9) infinite}
+.cima-cover[data-paused] :is(.cover-chart,.cover-bar,.cover-trace,.cover-dot,.cover-scan){animation-play-state:paused}
+@keyframes cover-drift{0%,100%{transform:translateX(0) scale(1)}50%{transform:translateX(12px) scale(1.023)}}
+@keyframes cover-bar{0%,100%{transform:scaleY(.91)}35%,72%{transform:scaleY(1)}}
+@keyframes cover-line{0%,100%{stroke-dashoffset:.17}50%,80%{stroke-dashoffset:0}}
+@keyframes cover-dot{0%,100%{opacity:.62}45%{opacity:1}}
+@keyframes cover-scan{0%{transform:translateX(0);opacity:0}15%{opacity:.35}78%{opacity:.35}100%{transform:translateX(585px);opacity:0}}
+@media(max-width:760px){.hero.cima-cover .wrap{grid-template-columns:1fr;align-items:start;padding-top:4.3rem;padding-bottom:1.5rem}.cima-cover-art{inset:31% 0 0 8%}.cima-cover::after{background:linear-gradient(180deg,#eee5d5 0%,#eee5d5 35%,rgba(238,229,213,.71) 65%,rgba(238,229,213,.28) 100%)}.cima-cover .route-map{max-width:30rem}.cover-pause{top:.75rem}}
+@media(prefers-reduced-motion:reduce){.cima-cover-art *{animation:none!important}.cover-pause{display:none}}

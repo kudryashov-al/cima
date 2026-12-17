@@ -1,0 +1,18 @@
+.ethics-table td{text-align:left;white-space:normal}.ethics-table th[scope=col]:not(:first-child){text-align:left}
+.ethical-path,.ethics-quiz{display:grid;gap:1rem}.ethical-path{grid-template-columns:repeat(3,minmax(0,1fr))}.ethics-quiz{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ethical-path article,.ethics-quiz fieldset{min-width:0;border:1px solid #d8c7b6;background:#fffaf5;border-radius:.7rem;padding:1rem}
+.ethics-quiz legend{font-weight:700}.ethics-quiz label{display:block;margin:.6rem 0}.ethics-quiz input{accent-color:#853b23}.ethics-result{min-height:1.5em;font-weight:650}
+.course-motion{margin:0 0 1.25rem;padding:.85rem;border-radius:.65rem;background:#231e19;color:#fff6e9;overflow:hidden}
+.course-motion figcaption{display:flex;flex-wrap:wrap;gap:.25rem .6rem;justify-content:space-between;align-items:baseline;margin:0 0 .65rem}
+.course-motion figcaption span{font-size:.72rem;color:#e2c9a9}
+.motion-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.35rem;text-align:center}
+.motion-flow div{padding:.35rem .12rem;background:#392e26;border-radius:.35rem;animation:spot 8s infinite}
+.motion-flow div:nth-of-type(2){animation-delay:1.7s}.motion-flow div:nth-of-type(3){animation-delay:3.4s}
+.motion-flow div span{display:block;font-size:.68rem}.motion-flow b{display:block;font-size:1rem}.motion-track{height:3px;margin:.65rem 0 .1rem;background:#4b3b32;overflow:hidden}
+.motion-track::before{content:"";display:block;height:100%;background:#e9a963;transform-origin:left;animation:flow 8s linear infinite}
+.motion-toggle{margin-top:.5rem;border:1px solid #aa8c68;border-radius:.25rem;padding:.15rem .4rem;background:transparent;color:#fff6e9;font:inherit;font-size:.76rem;cursor:pointer}
+.course-motion[data-paused] .motion-flow div,.course-motion[data-paused] .motion-track::before{animation-play-state:paused}
+@keyframes flow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spot{0%,65%,100%{background:#392e26}15%,34%{background:#744826}}
+@media(max-width:700px){.ethical-path,.ethics-quiz{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.motion-flow div,.motion-track::before{animation:none}.motion-toggle{display:none}}
