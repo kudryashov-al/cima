@@ -205,14 +205,15 @@ if(typeof document!=='undefined') (() => {
  paint();restore();
 })();
 
+/* CIMA mobile tables */
 ;(()=>{
   if(typeof document==='undefined'||!document.currentScript||!document.querySelectorAll)return;
   const css=new URL('mobile-tables.css',document.currentScript.src);
   function fitTables(){
     const tables=[...document.querySelectorAll('table')];
-    if(!tables.length)return;
+    if(!tables.length||document.getElementById('cima-mobile-table-style'))return;
     const style=document.createElement('link');
-    style.rel='stylesheet';style.href=css.href;document.head.append(style);
+    style.id='cima-mobile-table-style';style.rel='stylesheet';style.href=css.href;document.head.append(style);
     tables.forEach((table,i)=>{
       if(!table.tHead||table.tHead.rows.length!==1)return;
       const columns=[...table.tHead.rows[0].cells];
