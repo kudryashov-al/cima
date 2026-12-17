@@ -7,7 +7,7 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const save=!!navigator.connection?.saveData;
  const setButton=(paused)=>{
-   btn.textContent=paused?'Включить видео':'Остановить видео';
+   btn.textContent=paused?(btn.dataset.motionPlay||'Включить видео'):(btn.dataset.motionPause||'Остановить видео');
    btn.setAttribute('aria-pressed',String(paused));
    shell.toggleAttribute('data-paused',paused);
  };

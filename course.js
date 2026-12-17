@@ -88,7 +88,7 @@ if (volume) {
     if(hint)hint.textContent='Браузер не разрешил сохранять отметки. Все материалы доступны без них.';
   }
   if(saved.last)document.querySelectorAll('[data-resume]').forEach(el=>{
-    el.href='/'+saved.last+'.html';el.hidden=false;
+    el.href=(el.dataset.resumeBase||'/')+saved.last+'.html';el.hidden=false;
   });
 })();
 
