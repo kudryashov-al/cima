@@ -24,8 +24,9 @@ if (trainer) {
         topicCrumb.appendChild(document.createElement('a'));
         current.before(topicCrumb);
       }
-      topicCrumb.firstElementChild.href='/'+topic+'.html';
-      topicCrumb.firstElementChild.textContent=topics[topic];
+      topicCrumb.firstElementChild.href='./'+topic+'.html';
+      const topicLink=[...document.querySelectorAll('.trainer-chooser a')].find(a=>new URL(a.href).searchParams.get('topic')===topic);
+      topicCrumb.firstElementChild.textContent=topicLink?.textContent.trim().replace(/^[A-D]\.\s*/,'')||topics[topic];
     } else if(topicCrumb) {topicCrumb.remove(); topicCrumb=null;}
   }
   markTopic();
