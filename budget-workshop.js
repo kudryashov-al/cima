@@ -13,10 +13,7 @@ function budgetModel(percent=70,defer=false) {
   return {janReceipts,febReceipts,janBefore,janDraw,janEnd,febBefore,febDraw,febRepay,
     febEnd:febBefore+febDraw-febRepay,febDebt:janDraw+febDraw-febRepay};
 }
-const quizHints={purchase:'В расход 2 420 кг добавьте остаток на конец и вычтите остаток на начало.',
- cash:'Разделите поступления от январских продаж и декабрьскую задолженность; учтите оплату оборудования.',
- loan:'Посчитайте, сколько не хватает от остатка до целевых 50 000 руб.',
- repay:'От февральских поступлений отнимите все февральские платежи; резерв 50 000 руб. должен сохраниться.'};
+const budgetLabels={"ru": {"purchase": "В расход 2 420 кг добавьте остаток на конец и вычтите остаток на начало.", "cash": "Разделите поступления от январских продаж и декабрьскую задолженность; учтите оплату оборудования.", "loan": "Посчитайте, сколько не хватает от остатка до целевых 50 000 руб.", "repay": "От февральских поступлений отнимите все февральские платежи; резерв 50 000 руб. должен сохраниться.", "start": "Верно: ", "end": " из 4. Что перепроверить:", "success": "Все четыре расчета верны. Проверьте, можете ли вы объяснить, почему погашение не равно всему остатку денег.", "number": "ru-RU"}, "en": {"purchase": "Add closing inventory to usage of 2 420 kg, then deduct opening inventory.", "cash": "Separate receipts from January sales and December receivables. Include the payment for equipment.", "loan": "Calculate how much cash is needed to reach the 50 000 rouble target.", "repay": "Deduct all February payments from February receipts. Preserve the 50 000 rouble reserve.", "start": "Correct: ", "end": " of 4. Check the following:", "success": "All four calculations are correct. Explain why loan repayment is not equal to the full cash balance.", "number": "en-GB"}, "zh": {"purchase": "在耗用量 2 420 千克的基础上加上期末存货，再扣除期初存货。", "cash": "区分 1 月销售收款与 12 月应收账款回款，并计入设备付款。", "loan": "计算现金余额距离 50 000 卢布目标还差多少。", "repay": "从 2 月收款中扣除 2 月的所有付款，并保留 50 000 卢布的储备。", "start": "答对 ", "end": " / 4。请复核以下内容：", "success": "四项计算均正确。请解释为什么还款金额并不等于全部现金余额。", "number": "zh-CN"}, "vi": {"purchase": "Cộng tồn kho cuối kỳ vào lượng sử dụng 2 420 kg rồi trừ tồn kho đầu kỳ.", "cash": "Tách khoản thu từ doanh số tháng Một và công nợ tháng Mười Hai. Tính cả khoản thanh toán thiết bị.", "loan": "Tính số tiền còn thiếu để đạt mức tiền mặt mục tiêu 50 000 rúp.", "repay": "Trừ toàn bộ khoản chi tháng Hai khỏi khoản thu tháng Hai. Phải giữ lại dự trữ 50 000 rúp.", "start": "Đúng ", "end": " / 4. Kiểm tra lại các mục sau:", "success": "Cả bốn phép tính đều đúng. Hãy giải thích vì sao số tiền trả nợ không bằng toàn bộ số dư tiền mặt.", "number": "vi-VN"}};
 function budgetQuiz(values){
   const x=budgetModel(60);
   const expected={purchase:2438,cash:x.janBefore,loan:x.janDraw,repay:x.febRepay};
@@ -27,9 +24,10 @@ function budgetQuiz(values){
 }
 if (typeof module!=='undefined') module.exports={budgetModel,budgetQuiz};
 if (typeof document!=='undefined'){
+  const quizHints=budgetLabels[document.documentElement.lang.split('-')[0]]||budgetLabels.ru;
   const form=document.querySelector('#budget-model');
   if(form){
-    const number=new Intl.NumberFormat('ru-RU');
+    const number=new Intl.NumberFormat(quizHints.number);
     const money=v=>number.format(v).replace(/^-/, '−')+' ₽';
     const slider=document.querySelector('#collect-percent'), def=document.querySelector('#defer-capex');
     function sync(){
@@ -54,8 +52,8 @@ if (typeof document!=='undefined'){
       const failed=Object.keys(result).filter(k=>!result[k]);
       Object.keys(result).forEach(k=>quiz.elements.namedItem(k).setAttribute('aria-invalid',String(!result[k])));
       document.querySelector('#budget-quiz-result').textContent=failed.length?
-        'Верно: '+(4-failed.length)+' из 4. Что перепроверить:\n'+failed.map(k=>quizHints[k]).join('\n'):
-        'Все четыре расчета верны. Проверьте, можете ли вы объяснить, почему погашение не равно всему остатку денег.';
+        quizHints.start+(4-failed.length)+quizHints.end+'\n'+failed.map(k=>quizHints[k]).join('\n'):
+        quizHints.success;
     });
   }
 }

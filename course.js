@@ -1,3 +1,5 @@
+const cimaLocaleTable={"ru": [" из 4 разделов отмечено", "Изучен", "Не отмечен", "Браузер не разрешил сохранять отметки. Все материалы доступны без них.", "Отметка сохранена в этом браузере.", "Отметка снята.", "Браузер не разрешил сохранить отметку.", "Безубыточность: 0 руб.", "Прибыль: ", "Убыток: ", " руб.", "Показать следующий шаг", "Все шаги показаны", "Слайд ", " из ", "Выйти из показа", "Режим показа", "ru-RU"], "en": [" of 4 sections marked complete", "Complete", "Not marked", "Your browser could not save progress. All the materials are still available.", "Progress saved in this browser.", "Marked incomplete.", "Your browser could not save this change.", "Break-even: 0 roubles", "Profit: ", "Loss: ", " roubles", "Reveal the next step", "All steps revealed", "Slide ", " of ", "Exit presentation", "Presentation mode", "en-GB"], "zh": [" / 4 个章节已标记完成", "已完成", "未标记", "浏览器无法保存学习进度，但不影响访问全部资料。", "进度已保存在此浏览器中。", "已取消完成标记。", "浏览器无法保存该标记。", "盈亏平衡：0 卢布", "利润：", "亏损：", " 卢布", "显示下一步", "已显示全部步骤", "第 ", " 页，共 ", "退出演示", "演示模式", "zh-CN"], "vi": [" / 4 phần đã được đánh dấu hoàn thành", "Đã hoàn thành", "Chưa đánh dấu", "Trình duyệt không thể lưu tiến độ. Bạn vẫn có thể xem toàn bộ tài liệu.", "Đã lưu tiến độ trong trình duyệt này.", "Đã bỏ đánh dấu hoàn thành.", "Trình duyệt không thể lưu thay đổi này.", "Hòa vốn: 0 rúp", "Lợi nhuận: ", "Lỗ: ", " rúp", "Hiện bước tiếp theo", "Đã hiện tất cả các bước", "Trang chiếu ", " / ", "Thoát trình chiếu", "Chế độ trình chiếu", "vi-VN"]};
+const cimaText=cimaLocaleTable[document.documentElement.lang.split('-')[0]]||cimaLocaleTable.ru;
 const topLink = document.querySelector('[data-to-top]');
 function updateTop(){ topLink?.classList.toggle('shown', window.scrollY > 420); }
 window.addEventListener('scroll', updateTop, {passive:true}); updateTop();
@@ -35,9 +37,9 @@ if (volume) {
   volume.addEventListener('input',()=>{
     const q=Number(volume.value);
     const revenue=q*1200, costs=180000+q*750, profit=revenue-costs;
-    const fmt=new Intl.NumberFormat('ru-RU');
+    const fmt=new Intl.NumberFormat(cimaText[17]);
     show('[data-volume]',fmt.format(q));
-    show('[data-profit]',profit===0?'Безубыточность: 0 руб.':(profit>0?'Прибыль: ':'Убыток: ')+fmt.format(Math.abs(profit))+' руб.');
+    show('[data-profit]',profit===0?cimaText[7]:(profit>0?cimaText[8]:cimaText[9])+fmt.format(Math.abs(profit))+cimaText[10]);
     for(const [selector,value] of [['[data-volume-point]',revenue],['[data-cost-point]',costs]]){
       const point=document.querySelector(selector);
       point.setAttribute('cx',74+q*476/600);
@@ -69,23 +71,23 @@ if (volume) {
       saved.done[key]=mark.checked;
       const ok=persist();
       document.querySelector('[data-module-feedback]').textContent=ok
-        ? (mark.checked?'Отметка сохранена в этом браузере.':'Отметка снята.')
-        : 'Браузер не разрешил сохранить отметку.';
+        ? (mark.checked?cimaText[4]:cimaText[5])
+        : cimaText[6];
     });
   }
   const n=keys.filter(key=>saved.done[key]).length;
   const total=document.querySelector('[data-route-count]');
-  if(total)total.textContent=n+' из 4 разделов отмечено';
+  if(total)total.textContent=n+cimaText[0];
   const progress=document.querySelector('[data-course-progress]');
   if(progress)progress.value=n;
   document.querySelectorAll('[data-status]').forEach(el=>{
     const done=saved.done[el.dataset.status];
-    el.textContent=done?'Изучен':'Не отмечен';
+    el.textContent=done?cimaText[1]:cimaText[2];
     el.classList.toggle('done',!!done);
   });
   if(!available){
     const hint=document.querySelector('[data-storage-note]');
-    if(hint)hint.textContent='Браузер не разрешил сохранять отметки. Все материалы доступны без них.';
+    if(hint)hint.textContent=cimaText[3];
   }
   if(saved.last)document.querySelectorAll('[data-resume]').forEach(el=>{
     el.href=(el.dataset.resumeBase||'/')+saved.last+'.html';el.hidden=false;
@@ -109,14 +111,14 @@ if (volume) {
     const enabled=document.body.classList.contains('presentation-mode');
     pending=enabled?units:[];
     for(const el of pending)el.classList.add('await-reveal');
-    if(follow){ follow.hidden=!pending.length; follow.disabled=false; follow.textContent='Показать следующий шаг'; }
+    if(follow){ follow.hidden=!pending.length; follow.disabled=false; follow.textContent=cimaText[11]; }
   }
   function reveal(){
     if(!pending.length)return;
     const el=pending.shift();
     el.classList.remove('await-reveal');
     el.classList.add('just-revealed');
-    if(follow){follow.disabled=!pending.length;follow.textContent=pending.length?'Показать следующий шаг':'Все шаги показаны';}
+    if(follow){follow.disabled=!pending.length;follow.textContent=pending.length?cimaText[11]:cimaText[12];}
   }
   follow?.addEventListener('click',reveal);
   document.addEventListener('cima-mode-change',prepare);
@@ -128,7 +130,7 @@ if (volume) {
     jumps.forEach((jump,k)=>{
       if(k===index)jump.setAttribute('aria-current','step');else jump.removeAttribute('aria-current');
     });
-    count.textContent='Слайд '+(index+1)+' из '+frames.length;
+    count.textContent=cimaText[13]+(index+1)+cimaText[14]+frames.length+(document.documentElement.lang.startsWith('zh')?' 页':'');
     skip.disabled=index===0;next.disabled=index===frames.length-1;
     prepare();
     if(focus){
@@ -156,7 +158,7 @@ if (volume) {
     document.body.classList.toggle('presentation-mode',on);
     button.setAttribute('aria-pressed',String(on));
     document.dispatchEvent(new Event('cima-mode-change'));
-    button.textContent=on?'Выйти из показа':'Режим показа';
+    button.textContent=on?cimaText[15]:cimaText[16];
     if(on)document.querySelector('.deck-toolbar')?.scrollIntoView({block:'start',behavior:'instant'});
   };
   button.addEventListener('click',()=>toggle(button.getAttribute('aria-pressed')!=='true'));
