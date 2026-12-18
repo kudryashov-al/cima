@@ -5,10 +5,10 @@
   window.__cimaAnalyticsConsent = true;
   const key = 'ak_analytics_consent_v1', id = 'G-B9K6FX4C6S', ymId = 115183303;
   const words = {
-    ru: ['Настройки аналитики','Разрешить Google Analytics и Яндекс Метрике считать просмотры страниц? Сервисы используют файлы cookie. Ответы на задания не передаются. Отказ не ограничивает доступ к курсу.','Разрешить','Не разрешать','Закрыть'],
-    en: ['Analytics settings','Allow Google Analytics and Yandex Metrica to count page views? They use cookies. Your exercise answers are not shared. Declining does not restrict access to the course.','Allow','Do not allow','Close'],
-    zh: ['分析设置','是否允许 Google Analytics 和 Yandex Metrica 统计页面浏览量？此服务使用 Cookie，不会发送练习答案。拒绝不会限制课程访问。','允许','不允许','关闭'],
-    vi: ['Cài đặt phân tích','Cho phép Google Analytics và Yandex Metrica đếm lượt xem trang? Dịch vụ sử dụng cookie và không nhận câu trả lời bài tập. Từ chối không giới hạn quyền truy cập khóa học.','Cho phép','Không cho phép','Đóng']
+    ru: ['Настройки аналитики','Выбор действует на всем домене. Он разрешает Google Analytics на основном сайте и в CIMA, а также отдельный счетчик Яндекс Метрики в CIMA. Сервисы используют файлы cookie, чтобы считать просмотры. Настройка не меняет работу действующего счетчика основного сайта. Ответы на задания не передаются. Доступ к курсу не зависит от выбора. Решение можно изменить здесь в любое время.','Разрешить','Не разрешать','Закрыть'],
+    en: ['Analytics settings','Allow Google Analytics and Yandex Metrica to count page views? Your choice applies across the domain. It enables Google Analytics on the main site and in CIMA and the separate Yandex Metrica counter in CIMA. It does not affect the main site’s existing counter. These services use cookies. Your exercise answers are not shared. Your choice does not affect access to the course, and you can change it here at any time.','Allow','Do not allow','Close'],
+    zh: ['分析设置','是否允许 Google Analytics 和 Yandex Metrica 统计页面浏览量？此选择适用于整个域名，涵盖主站与 CIMA 的 Google Analytics 以及 CIMA 的独立 Yandex Metrica 计数器。主站现有计数器不受此设置影响。这些服务使用 Cookie，不会发送练习答案。此选择不影响课程访问，可随时在此更改。','允许','不允许','关闭'],
+    vi: ['Cài đặt phân tích','Cho phép Google Analytics và Yandex Metrica đếm lượt xem trang? Lựa chọn áp dụng trên toàn bộ tên miền, cho phép Google Analytics trên trang chính và CIMA, cũng như bộ đếm Yandex Metrica riêng ở CIMA. Bộ đếm hiện có của trang chính không bị ảnh hưởng. Các dịch vụ này sử dụng cookie và không nhận câu trả lời bài tập. Lựa chọn không ảnh hưởng đến quyền truy cập khóa học và bạn có thể thay đổi tại đây bất cứ lúc nào.','Cho phép','Không cho phép','Đóng']
   };
   const [label, info, yes, no, close] = words[location.pathname.split('/')[2]] || words.ru;
   let memory = null, loaded = false, ymLoaded = false;
