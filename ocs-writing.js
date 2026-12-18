@@ -1,7 +1,43 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const key = 'cima-ocs-ladoga-study-v1';
+const strict = new URLSearchParams(location.search).get('mode') === 'strict';
+const key = strict ? 'cima-ocs-ladoga-study-strict-v1' : 'cima-ocs-ladoga-study-v1';
+$(strict ? 'mode-strict' : 'mode-guided').setAttribute('aria-current', 'page');
+$('mode-status').textContent = strict ? 'Режим без подсказок' : 'Режим с подсказками';
+$('mode-status').hidden = false;
+for (const hint of document.querySelectorAll('[data-guided-hint]')) {
+  if (strict) hint.remove();
+  else hint.hidden = false;
+}
+let reviewLoad = null;
+function loadReview() {
+  if (reviewLoad || st.phase !== review || stale) return;
+  const started = st.began;
+  const status = $('review-status');
+  status.textContent = 'Загружаются примеры ответов и критерии.';
+  reviewLoad = fetch('./ocs-pismennaya-razbor.html?v=1', {credentials: 'same-origin'})
+    .then(r => { if (!r.ok) throw new Error('Review not available'); return r.text(); })
+    .then(body => {
+      const data = new DOMParser().parseFromString(body, 'text/html').querySelector('#solution-content');
+      if (!data || [...data.content.children].filter(el => el.tagName === 'DETAILS').length !== n ||
+          !st.answers.every((_, i) => data.content.querySelector('#response-' + (i + 1)))) throw new Error('Incomplete review');
+      if (st.phase !== review || st.began !== started || stale) return;
+      const content = data.content.cloneNode(true);
+      for (let i = 1; i <= n; i++) content.querySelector('#response-' + i).textContent = st.answers[i - 1] || 'Ответ не введен.';
+      $('models').replaceChildren(content);
+      status.textContent = 'Примеры ответов и критерии доступны.';
+    }).catch(() => {
+      if (st.phase !== review || st.began !== started || stale) return;
+      reviewLoad = null;
+      status.textContent = 'Разбор не удалось загрузить. Можно скачать свои ответы.';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Повторить загрузку разбора';
+      retry.addEventListener('click', loadReview, {once: true});
+      status.append(' ', retry);
+    });
+}
 const slot = 45 * 60000;
 const titles = ['Калькуляция и операционный бюджет','Производственные затраты и показатели','Отчетность, этика и специальный заказ','Оборотный капитал и кредитные условия'];
 const blank = () => ({ phase: 0, deadline: 0, began: 0, answers: ['', '', '', ''] });
@@ -130,7 +166,7 @@ function render() {
     showClock();
   }
   if (st.phase === review) {
-    for (let i = 1; i <= n; i++) $('response-' + i).textContent = st.answers[i - 1] || 'Ответ не введен.';
+    loadReview();
   }
   $('storage-note').hidden = retains;
 }
@@ -177,6 +213,9 @@ $('restart').addEventListener('click', () => {
   void mutate(() => {
     if (st.phase !== review) return;
     st = blank();
+    reviewLoad = null;
+    $('models').replaceChildren();
+    $('review-status').textContent = '';
     $('update').textContent = '';
     save(); render(); $('begin').focus();
   });
@@ -190,7 +229,7 @@ function exportAnswers(draft) {
     ...answers.map((x,i) => 'Блок ' + (i+1) + '. ' + titles[i] + '\n' + (x || 'Ответ не введен.'))].join('\n\n');
   const url = URL.createObjectURL(new Blob([content], {type:'text/plain;charset=utf-8'}));
   const el = document.createElement('a');
-  el.href = url; el.download = (draft ? 'Chernovik-' : '') + 'OCS-Ladoga-otvety.txt'; document.body.append(el); el.click(); el.remove();
+  el.href = url; el.download = (draft ? 'Chernovik-' : '') + (strict ? 'OCS-Ladoga-bez-podskazok-otvety.txt' : 'OCS-Ladoga-otvety.txt'); document.body.append(el); el.click(); el.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('download').addEventListener('click', () => { void mutate(() => exportAnswers(false)); });
