@@ -58,55 +58,32 @@
     if (ymLoaded) location.reload();
   };
   const ui = () => {
-    const lang = location.pathname.split('/')[2];
-    const short = ({
-      ru: 'Google Analytics и Яндекс Метрика используют cookie для подсчета просмотров. Разрешить аналитику?',
-      en: 'Google Analytics and Yandex Metrica use cookies to count page views. Allow analytics?',
-      zh: 'Google Analytics 和 Yandex Metrica 使用 Cookie 统计页面浏览量。是否允许分析？',
-      vi: 'Google Analytics và Yandex Metrica dùng cookie để đếm lượt xem. Cho phép phân tích?'
-    })[lang] || 'Google Analytics и Яндекс Метрика используют cookie для подсчета просмотров. Разрешить аналитику?';
-    const more = ({en:'Details',zh:'详细信息',vi:'Chi tiết'})[lang] || 'Подробнее';
     const style = document.createElement('style');
-    style.textContent = '.ak-privacy,.ak-privacy-row{box-sizing:border-box;color:#172746;background:#f8fafc;border:1px solid #b9c9db;border-radius:8px;max-inline-size:72rem;margin:.45rem auto;padding:.45rem .65rem;font:14px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}.ak-privacy-row[hidden]{display:none}.ak-privacy-row{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;inline-size:calc(100% - 1rem)}.ak-privacy-row p{margin:0;flex:1 1 16rem;min-inline-size:0}.ak-privacy-row details{flex:0 0 auto}.ak-privacy-row details[open]{flex:1 1 100%;min-inline-size:0}.ak-privacy-row details p{margin:.45rem 0}.ak-privacy-actions{display:flex;flex-wrap:wrap;gap:.35rem;max-inline-size:100%;min-inline-size:0}.ak-privacy button,.ak-privacy-row button{font:inherit;color:#163755;background:white;border:1px solid #7b91ac;border-radius:6px;padding:.35rem .65rem;min-block-size:36px;max-inline-size:100%;white-space:normal;cursor:pointer}.ak-privacy summary,.ak-privacy-row summary{cursor:pointer;text-decoration:underline}.ak-privacy{background:transparent;border:none;margin:.3rem auto;inline-size:calc(100% - 1rem)}.ak-privacy p{margin:.45rem 0}';
+    style.textContent = '.ak-privacy{box-sizing:border-box;color:#172746;max-inline-size:72rem;margin:.3rem auto;padding:.25rem .65rem;inline-size:calc(100% - 1rem);font:14px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}.ak-privacy p{margin:.45rem 0}.ak-privacy summary{cursor:pointer;text-decoration:underline}.ak-privacy-actions{display:flex;flex-wrap:wrap;gap:.35rem;max-inline-size:100%}.ak-privacy button{font:inherit;color:#163755;background:white;border:1px solid #7b91ac;border-radius:6px;padding:.35rem .65rem;min-block-size:36px;max-inline-size:100%;white-space:normal;cursor:pointer}';
     document.head.append(style);
-    const wrap = document.createElement('div');
-    wrap.className = 'ak-privacy';
-    const box = document.createElement('details'), title = document.createElement('summary'), p = document.createElement('p');
-    title.textContent = label; p.textContent = info; box.append(title,p);
-    const row = document.createElement('div'), prompt = document.createElement('p'), details = document.createElement('details'), summary = document.createElement('summary'), notice = document.createElement('p');
-    row.className = 'ak-privacy-row';
-    row.setAttribute('role','region'); row.setAttribute('aria-label',label);
-    prompt.textContent = short; summary.textContent = more; notice.textContent = info;
-    details.append(summary,notice);
-    function actions(parent, initial) {
-      const controls = document.createElement('div');
-      controls.className = 'ak-privacy-actions';
-      function button(text, value) {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
-        b.addEventListener('click', () => {
-          set(value);
-          if (value === 'granted') load(); else stop();
-          row.hidden = true; box.open = false;
-          if (initial) title.focus({preventScroll:true});
-        });
-        controls.append(b);
-      }
-      button(yes,'granted'); button(no,'denied'); parent.append(controls);
+    const wrap = document.createElement('div'), box = document.createElement('details'), title = document.createElement('summary'), p = document.createElement('p'), controls = document.createElement('div');
+    wrap.className = 'ak-privacy'; controls.className = 'ak-privacy-actions';
+    title.textContent = label; p.textContent = info;
+    function button(text, value) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
+      b.addEventListener('click', () => {
+        set(value);
+        if (value === 'granted') load(); else stop();
+        box.open = false;
+        title.focus({preventScroll:true});
+      });
+      controls.append(b);
     }
-    row.append(prompt,details); actions(row,true);
-    actions(box,false); wrap.append(box);
+    button(yes,'granted'); button(no,'denied');
+    box.append(title,p,controls); wrap.append(box);
     const footer = document.querySelector('footer');
     if (footer) footer.append(wrap); else document.body.append(wrap);
-    const main = document.querySelector('main');
-    if (main) main.before(row); else document.body.prepend(row);
-    row.hidden = get() === 'granted' || get() === 'denied';
     if (get() === 'granted') load();
     window.addEventListener('storage', e => {
       if (e.key !== key) return;
       memory = e.newValue;
       if (get() === 'granted') load(); else stop();
-      row.hidden = get() === 'granted' || get() === 'denied';
-      if (row.hidden) box.open = false;
+      box.open = false;
     });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',ui,{once:true}); else ui();
