@@ -1,0 +1,13 @@
+/* Home pages only. Keep the cover film and its motion controls intact. */
+.hero .home-route-actions{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap}
+.hero .home-route-actions>a:not(.primary){text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.hero .home-route-actions>a[hidden]{display:none}
+#levels{scroll-margin-top:1rem}
+@media(max-width:480px){
+ .hero.cima-cover.video-catalog-cover{min-height:0!important;padding-block:1.3rem 1.15rem!important}
+ .hero.cima-cover.video-catalog-cover>.wrap{min-height:0!important;padding-block:.7rem!important}
+ .hero.cima-cover.video-catalog-cover h1{font-size:clamp(2.15rem,9vw,3rem);line-height:1.05;margin-block:.25em}
+ .hero.cima-cover.video-catalog-cover .lead{font-size:1rem;line-height:1.45;margin-block:.6rem}
+ .hero .home-route-actions{margin-block-start:.7rem}
+ .hero .home-route-actions>.primary{margin-inline-end:calc(8% + .25rem)}
+}

@@ -1,0 +1,17 @@
+/* Main routes: native disclosures, no JavaScript required. */
+.head .nav{align-items:center;gap:.25rem .8rem;min-width:0}
+.head .cima-menugroup{position:relative;max-width:100%}
+.head .cima-menugroup>summary{cursor:pointer;padding:.55rem .1rem;color:inherit;line-height:1.3}
+.head .cima-menupanel{position:absolute;inset-inline-start:0;top:100%;z-index:20;display:grid;gap:.2rem;width:max-content;max-width:min(18rem,calc(100vw - 38px));padding:.55rem;border:1px solid #d6c9b8;border-radius:.4rem;background:#fffdf8;box-shadow:0 .4rem 1rem #28272024}
+.head .cima-menupanel>a{display:block;padding:.45rem .55rem;white-space:normal;overflow-wrap:anywhere}
+.head .cima-menugroup:not([open]) .cima-menupanel{display:none}
+@media(max-width:760px){
+.head .nav{display:flex;flex-wrap:wrap;align-items:start;width:100%;gap:.15rem .75rem}
+.head .nav>a,.head .cima-menugroup>summary{display:block;min-height:44px;padding:.65rem .05rem;font-size:.95rem;line-height:1.35}
+.head .cima-menugroup>summary{display:list-item}
+.head .cima-menugroup[open]{flex:1 0 100%}
+.head .cima-menupanel{position:static;max-width:100%;width:100%;box-shadow:none}
+.head .cima-menupanel>a{min-height:44px}
+}
+@media(min-width:761px){.head .cima-menugroup:nth-of-type(2) .cima-menupanel{inset-inline-start:auto;inset-inline-end:0}}
+@media(max-width:760px){.head .mast{flex-wrap:wrap}}
