@@ -17,3 +17,14 @@
     if (touchesStudy) e.preventDefault();
   });
 })();
+
+;(() => {
+  if (window.__cimaAnalyticsLoader) return;
+  const current = document.currentScript;
+  if (!current || !current.src) return;
+  window.__cimaAnalyticsLoader = true;
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = new URL('analytics.js', current.src).href;
+  document.head.append(script);
+})();
