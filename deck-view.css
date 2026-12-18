@@ -1,0 +1,20 @@
+[data-cima-deck] :is(.mat-slide,.lesson-frame) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-cima-deck] :is(.mat-slide,.lesson-frame) :is(a,button,input,select,textarea,summary,[contenteditable]:not([contenteditable="false"])) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+[data-deck-print-notice] { display: none; }
+@media print {
+  body[data-cima-deck] > :not([data-deck-print-notice]) { display: none !important; }
+  body[data-cima-deck] > [data-deck-print-notice] {
+    display: block !important;
+    margin: 0;
+    padding: 16mm 12mm;
+    color: #111;
+    background: #fff;
+    font: 12pt/1.5 system-ui,sans-serif;
+  }
+}
