@@ -1,0 +1,19 @@
+/* Only the eight legacy OCS/SCS written-practice pages opt into this bar. */
+#run > .ocs-scs-sticky-bar{
+  position:sticky;inset-block-start:0;z-index:4;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .65rem;
+  padding:.52rem .62rem;margin-block:.5rem .85rem;background:#fffdf8;
+  border:1px solid #d9d1c3;border-radius:.5rem;box-shadow:0 2px 4px #28272015;
+}
+#run > .ocs-scs-sticky-bar #stage-name{
+  margin:0;line-height:1.22;font-size:1rem;overflow-wrap:anywhere;scroll-margin-top:1rem;
+}
+#run > .ocs-scs-sticky-bar #clock{
+  color:#813710;font-weight:750;font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#run .ocs-scs-jump-answer{width:fit-content;font-size:.92rem}
+#run #ocs-scs-timed-notice{grid-column:1/-1;color:#813710;font-size:.9rem;line-height:1.3;margin:.2rem 0 0;overflow-wrap:anywhere}
+#run #ocs-scs-timed-notice:empty{display:none}
+#run #answer{scroll-margin-top:11rem}
+
+#review pre[id^="response-"]{white-space:pre-wrap;overflow-wrap:anywhere}
