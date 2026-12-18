@@ -1,0 +1,41 @@
+"use strict";
+const i18n = {
+  "en": {yes:"Correct.", no:"Review the explanation.",score:(n,k,r)=>"Correct: "+n+" of "+k+(r?". Unanswered: "+r+".":"."),all:"Total: ",single:"One slide at a time",allBtn:"All slides"},
+  "zh-Hans": {yes:"正确。",no:"请查看解析。",score:(n,k,r)=>"答对 "+n+" / "+k+(r?"，未答 "+r+" 题。":"。"),all:"共 ",single:"单页显示",allBtn:"全部幻灯片"},
+  "vi": {yes:"Đúng.",no:"Xem lại lời giải.",score:(n,k,r)=>"Đúng "+n+" / "+k+(r?". Chưa trả lời: "+r+".":"."),all:"Tổng số: ",single:"Từng trang chiếu",allBtn:"Tất cả trang chiếu"},
+  "ru": {yes:"Верно.", no:"Проверьте решение.",score:(n,k,r)=>"Верно: "+n+" из "+k+(r?". Без ответа: "+r+".":"."),all:"Всего: ",single:"По одному слайду",allBtn:"Все слайды"}
+};const ui=i18n[document.documentElement.lang]??i18n.ru;
+for (const form of document.querySelectorAll("[data-course-quiz]")){
+  form.addEventListener("submit", ev=>{
+    ev.preventDefault();const qs=[...form.querySelectorAll("[data-correct]")];let n=0,answered=0;
+    for(const field of qs){
+      const sel=field.querySelector("input:checked"),feedback=field.querySelector("[data-qfeedback]");feedback.hidden=!sel;
+      if(sel){
+        const ok=sel.value===field.dataset.correct;answered++;if(ok)n++;
+        feedback.classList.toggle("ok",ok);feedback.classList.toggle("no",!ok);
+        feedback.querySelector("strong").textContent=ok?ui.yes:ui.no;
+      }
+    }
+    form.querySelector("[data-score]").textContent=ui.score(n,qs.length,qs.length-answered);
+  });
+}
+for(const deck of document.querySelectorAll("[data-presentation]")){
+  const list=[...deck.querySelectorAll(".mat-slide")],control=deck.querySelector(".mat-deck-controls");let idx=0,all=false;control.hidden=false;
+  const prev=deck.querySelector("[data-prev]"),next=deck.querySelector("[data-next]"),view=deck.querySelector("[data-view]"),jump=deck.querySelector("[data-jump]");
+  const draw=(scroll=false)=>{
+    list.forEach((s,i)=>s.hidden=!all&&i!==idx);prev.disabled=idx===0||all;next.disabled=idx===list.length-1||all;
+    view.textContent=all?ui.single:ui.allBtn;jump.value=idx+1;jump.disabled=all;
+    deck.querySelector("[data-status]").textContent=all?(ui.all+list.length):((idx+1)+" / "+list.length);
+    if(scroll)list[idx].scrollIntoView({block:"start",behavior:"instant"});
+  };
+  const change=(delta,scroll=false)=>{if(!all){idx=Math.min(list.length-1,Math.max(0,idx+delta));draw(scroll);}};
+  prev.addEventListener("click",()=>change(-1));next.addEventListener("click",()=>change(1));
+  view.addEventListener("click",()=>{all=!all;draw();});jump.addEventListener("change",()=>{idx=Number(jump.value)-1;draw();});
+  window.addEventListener("keydown", ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||/^(INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(document.activeElement?.tagName??""))return;
+    if(!all&&ev.key==="ArrowLeft"){ev.preventDefault();change(-1,true);}
+    if(!all&&ev.key==="ArrowRight"){ev.preventDefault();change(1,true);}
+  });
+  const hash=location.hash.match(/^#slide-(\d+)$/);if(hash&&+hash[1]<=list.length)idx=+hash[1]-1;
+  draw();
+}
+for(const b of document.querySelectorAll("[data-print]"))b.addEventListener("click",()=>window.print());
