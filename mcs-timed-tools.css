@@ -1,0 +1,34 @@
+/* Scoped to the two LoopLine written practice variants. */
+#run > .bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: .15rem .75rem;
+  padding: .55rem .65rem;
+  margin-block: .55rem .85rem;
+  background: #fffdf8;
+  border: 1px solid #d9d1c3;
+  border-radius: .55rem;
+  box-shadow: 0 2px 4px #28272012;
+}
+#run > .bar #stage-name {
+  margin: 0;
+  line-height: 1.2;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 1rem;
+}
+#run > .bar #clock {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: #813710;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+#run .jump-answer {width: fit-content; margin-top: .12rem; font-size: .9rem;}
+#run #timed-notice {grid-column: 1 / -1; color: #813710; font-size: .9rem; margin: .25rem 0 0;}
+#run #timed-notice:empty {display: none;}
+#run #answer {scroll-margin-top: 10rem;}
