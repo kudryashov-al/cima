@@ -1,0 +1,248 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Оценка инвестиций: NPV, IRR, MIRR и ARR | P2 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/case-p2-investment-appraisal.html"><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./ocs-writing.css"><script src="./study-copy.js" defer></script></head><body><a class="skip" href="#main">К содержанию</a><header class="head"><nav class="wrap nav" aria-label="Разделы курса"><strong><a href="./">Практикум CIMA</a></strong><a href="./theory-p2.html#ch-2">Глава P2</a><a href="./course-casebook.html#p2-appraisal-practice">Сборник кейсов</a></nav></header><main class="wrap" id="main" data-study-material><p class="tag">Управленческий уровень · P2</p><h1>Оценка инвестиций: NPV, IRR, MIRR и ARR</h1><p>Авторское упражнение. Не является официальным заданием AICPA &amp; CIMA или пробным экзаменом.</p><nav aria-label="Язык упражнения"><a href="#ru">На русском</a> · <a href="#en" lang="en">In English</a></nav><section id="ru" lang="ru" aria-labelledby="ru-h"><h2 id="ru-h">Оценка инвестиций: NPV, IRR, MIRR и ARR</h2><h2>Что показывают методы оценки</h2>
+<p>Чистая приведенная стоимость (NPV) показывает, сколько стоимости
+проект добавит при заданной ставке дисконтирования. Внутренняя норма
+доходности (IRR) дает ставку, при которой NPV равна нулю.
+Модифицированная внутренняя норма доходности (MIRR) учитывает отдельно
+ставку реинвестирования промежуточных поступлений: положительные потоки
+наращивают до конца проекта, а отрицательные приводят к началу по ставке
+финансирования. В этом случае отрицательный поток один и возникает в
+начальный день, поэтому приводить его не нужно.</p>
+<p>Учетная норма доходности (ARR) относится к бухгалтерской прибыли,
+поэтому амортизация влияет на результат. До расчета нужно определить
+знаменатель. В этой задаче используется средняя балансовая стоимость
+вложений. Простой срок окупаемости показывает, когда накопленные
+недисконтированные поступления покроют затраты. Он ничего не говорит о
+величине последующих поступлений.</p>
+<h2>Условие</h2>
+<p>Распределительный центр выбирает один из двух комплексов контроля
+отгрузки. Каждый стоит 100 тыс. руб., служит два года и не имеет
+ликвидационной стоимости. Денежные поступления в таблице получены строго
+в конце года. Предположите, что операционная прибыль до амортизации
+равна чистым операционным денежным поступлениям. Амортизация линейная.
+Налоги и оборотный капитал не учитываются. Ставка дисконтирования для
+NPV равна 10%, ставка реинвестирования для MIRR — 2%. Это два разных
+допущения: 2% отражают доходность размещения промежуточных
+поступлений.</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Комплекс</th>
+<th style="text-align: right;" scope="col">Начальные вложения, тыс. руб.</th>
+<th style="text-align: right;" scope="col">Год 1, тыс. руб.</th>
+<th style="text-align: right;" scope="col">Год 2, тыс. руб.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Комплекс">А</td>
+<td style="text-align: right;" data-label="Начальные вложения, тыс. руб.">100</td>
+<td style="text-align: right;" data-label="Год 1, тыс. руб.">60</td>
+<td style="text-align: right;" data-label="Год 2, тыс. руб.">60</td>
+</tr>
+<tr class="even">
+<td data-label="Комплекс">Б</td>
+<td style="text-align: right;" data-label="Начальные вложения, тыс. руб.">100</td>
+<td style="text-align: right;" data-label="Год 1, тыс. руб.">0</td>
+<td style="text-align: right;" data-label="Год 2, тыс. руб.">125</td>
+</tr>
+</tbody>
+</table>
+<h2>Задание</h2>
+<p>Рассчитайте NPV, IRR, MIRR, ARR и простой срок окупаемости. Какой
+комплекс создает больше стоимости при ставке дисконтирования 10%?
+Объясните, почему показатели дают разный порядок предпочтений.</p>
+<details class="panel"><summary>Показать разбор</summary><p>Ставка 10% дает NPV комплекса А: 60 / 1,10 + 60 / 1,10² − 100 = 4,13
+тыс. руб. Для Б: 125 / 1,10² − 100 = 3,31 тыс. руб. В обоих случаях
+первоначальные 100 тыс. руб. относятся к моменту запуска.</p>
+<p>Для IRR комплекса А решаем уравнение 100 = 60 / (1 + r) + 60 / (1 +
+r)². Его экономически допустимый корень дает 13,07%. У Б поступление
+одно, поэтому IRR равна √(125 / 100) − 1, или 11,80%.</p>
+<p>Для MIRR конечная стоимость поступлений А составляет 60 × 1,02 + 60 =
+121,2 тыс. руб. У Б она равна 125 тыс. руб.: все деньги приходят в конце
+второго года. При исходных вложениях 100 тыс. руб. MIRR равна
+квадратному корню из отношения конечной стоимости поступлений к исходным
+вложениям за вычетом единицы. Получаем 10,09% для А и 11,80% для Б.</p>
+<p>Средняя балансовая стоимость каждого комплекса равна (100 + 0) / 2 =
+50 тыс. руб. Средняя годовая бухгалтерская прибыль А составляет (60 + 60
+− 100) / 2 = 10 тыс. руб., у Б — (125 − 100) / 2 = 12,5 тыс. руб. ARR
+составляет соответственно 20% и 25%. Оба проекта окупаются в конце
+второго года: по условию поступлений внутри года нет.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Показатель</th>
+<th style="text-align: right;" scope="col">А</th>
+<th style="text-align: right;" scope="col">Б</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Показатель">NPV, тыс. руб.</td>
+<td style="text-align: right;" data-label="А">4,13</td>
+<td style="text-align: right;" data-label="Б">3,31</td>
+</tr>
+<tr class="even">
+<td data-label="Показатель">IRR</td>
+<td style="text-align: right;" data-label="А">13,07%</td>
+<td style="text-align: right;" data-label="Б">11,80%</td>
+</tr>
+<tr class="odd">
+<td data-label="Показатель">MIRR при ставке реинвестирования 2%</td>
+<td style="text-align: right;" data-label="А">10,09%</td>
+<td style="text-align: right;" data-label="Б">11,80%</td>
+</tr>
+<tr class="even">
+<td data-label="Показатель">ARR</td>
+<td style="text-align: right;" data-label="А">20%</td>
+<td style="text-align: right;" data-label="Б">25%</td>
+</tr>
+<tr class="odd">
+<td data-label="Показатель">Простой срок окупаемости</td>
+<td style="text-align: right;" data-label="А">2 года</td>
+<td style="text-align: right;" data-label="Б">2 года</td>
+</tr>
+</tbody>
+</table>
+<p>При заданных условиях для цели роста приведенной стоимости следует
+выбрать <strong>А</strong>. Разница NPV составляет около 0,83 тыс. руб.
+при расчете без промежуточного округления. ARR не учитывает время
+поступлений, а в MIRR промежуточные поступления наращиваются по ставке
+2%, а не по ставке дисконтирования 10%. Поэтому Б лидирует по этим двум
+показателям, но уступает по NPV.</p>
+</details><h3>Самопроверка</h3><p>Как изменится ранжирование по MIRR, если ставка реинвестирования
+составит 10%, а остальные данные не изменятся?</p>
+<details><summary>Показать ответ</summary><p>Конечная стоимость А вырастет до 126 тыс. руб., MIRR составит 12,25%.
+У Б она останется 11,80%. При одинаковых сроках и вложениях ранжирование
+совпадает с NPV, если промежуточные поступления наращивают по ставке
+дисконтирования.</p>
+</details></section><section id="en" lang="en" aria-labelledby="en-h"><h2 id="en-h">Investment appraisal: NPV, IRR, MIRR and ARR</h2><h2>Comparing investment
+appraisal methods</h2>
+<p>Net present value (NPV) measures value added at the specified
+discount rate. The internal rate of return (IRR) is the rate at which
+NPV is zero. The modified internal rate of return (MIRR) specifies a
+reinvestment rate: compound positive flows to the end of the project and
+discount negative flows to time zero at the finance rate. Here, the only
+outflow is at time zero, so it needs no discounting.</p>
+<p>The accounting rate of return (ARR) uses accounting profit, so
+depreciation affects it. Define the denominator before calculating: here
+it is the average carrying amount of the investment. Simple payback
+measures when cumulative undiscounted cash inflows recover the outlay;
+it ignores receipts after that point.</p>
+<h2>Scenario</h2>
+<p>A distribution centre will install one of two dispatch control
+systems. Each costs RUB 100 thousand, lasts two years and has no
+residual value. The cash receipts in the table occur strictly at
+year-end. For this case, operating profit before depreciation equals net
+operating cash receipts. Depreciation is straight-line. Ignore tax and
+working capital. The NPV discount rate is 10%; use a separate 2%
+reinvestment rate for MIRR to reflect the assumed return available on
+intermediate receipts.</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">System</th>
+<th style="text-align: right;" scope="col">Initial outlay, RUB thousand</th>
+<th style="text-align: right;" scope="col">Year 1, RUB thousand</th>
+<th style="text-align: right;" scope="col">Year 2, RUB thousand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="System">A</td>
+<td style="text-align: right;" data-label="Initial outlay, RUB thousand">100</td>
+<td style="text-align: right;" data-label="Year 1, RUB thousand">60</td>
+<td style="text-align: right;" data-label="Year 2, RUB thousand">60</td>
+</tr>
+<tr class="even">
+<td data-label="System">B</td>
+<td style="text-align: right;" data-label="Initial outlay, RUB thousand">100</td>
+<td style="text-align: right;" data-label="Year 1, RUB thousand">0</td>
+<td style="text-align: right;" data-label="Year 2, RUB thousand">125</td>
+</tr>
+</tbody>
+</table>
+<h2>Requirement</h2>
+<p>Calculate NPV, IRR, MIRR, ARR and simple payback. Which system
+creates more value at the 10% discount rate? Explain why the methods
+rank the systems differently.</p>
+<details class="panel"><summary>Show worked answer</summary><p>At 10%, NPV for A is 60 / 1.10 + 60 / 1.10² − 100 = RUB 4.13
+thousand. For B it is 125 / 1.10² − 100 = RUB 3.31 thousand.</p>
+<p>For A, solve 100 = 60 / (1 + r) + 60 / (1 + r)². The economically
+admissible root gives an IRR of 13.07%. B has one receipt, so its IRR is
+√(125 / 100) − 1, or 11.80%.</p>
+<p>For MIRR, the terminal value of A’s receipts is 60 × 1.02 + 60 = RUB
+121.2 thousand. B’s is RUB 125 thousand, all received at the end of year
+two. With an outlay of RUB 100 thousand, take the square root of
+terminal value divided by the initial outlay and subtract one. The MIRRs
+are 10.09% and 11.80%.</p>
+<p>Both systems have an average carrying amount of (100 + 0) / 2 = RUB
+50 thousand. Average annual accounting profit is (60 + 60 − 100) / 2 =
+RUB 10 thousand for A, and (125 − 100) / 2 = RUB 12.5 thousand for B.
+The ARRs are 20% and 25%. Both recover the outlay at the end of year two
+because there are no intra-year receipts.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Metric</th>
+<th style="text-align: right;" scope="col">A</th>
+<th style="text-align: right;" scope="col">B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Metric">NPV, RUB thousand</td>
+<td style="text-align: right;" data-label="A">4.13</td>
+<td style="text-align: right;" data-label="B">3.31</td>
+</tr>
+<tr class="even">
+<td data-label="Metric">IRR</td>
+<td style="text-align: right;" data-label="A">13.07%</td>
+<td style="text-align: right;" data-label="B">11.80%</td>
+</tr>
+<tr class="odd">
+<td data-label="Metric">MIRR at a 2% reinvestment rate</td>
+<td style="text-align: right;" data-label="A">10.09%</td>
+<td style="text-align: right;" data-label="B">11.80%</td>
+</tr>
+<tr class="even">
+<td data-label="Metric">ARR</td>
+<td style="text-align: right;" data-label="A">20%</td>
+<td style="text-align: right;" data-label="B">25%</td>
+</tr>
+<tr class="odd">
+<td data-label="Metric">Simple payback</td>
+<td style="text-align: right;" data-label="A">2 years</td>
+<td style="text-align: right;" data-label="B">2 years</td>
+</tr>
+</tbody>
+</table>
+<p>Choose <strong>A</strong> if the objective is to maximise present
+value at the stated discount rate. The difference in NPV is about RUB
+0.83 thousand before intermediate rounding. ARR does not reflect the
+timing of receipts; MIRR compounds intermediate receipts at 2%, not the
+10% discount rate. B ranks higher on both of those metrics but creates
+less present value.</p>
+</details><h3>Self-check</h3><p>How would the MIRR ranking change if the reinvestment rate rose to
+10%, all else unchanged?</p>
+<details><summary>Show answer</summary><p>A’s terminal value becomes RUB 126 thousand and its MIRR rises to
+12.25%. B’s MIRR stays at 11.80%. With equal initial outlays and project
+lengths, the ranking agrees with NPV when intermediate receipts are
+compounded at the discount rate.</p>
+</details></section><h2>Связь с программой</h2>
+<p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/6tYpnPLTkIuUWp6LaXKzaN/5973800907bcd9f33be4950b9756b76a/2601-067931_Mgt_Blueprint_Document_Update_-_Final.pdf#page=19">AICPA
+&amp; CIMA, Management Blueprint 2026/27, P2B 3(a), 3(b) и 3(d),
+страница 19 PDF</a>: расчет и сравнение методов оценки, выбор
+взаимоисключающих проектов. Привязка указана по редакции 2026/27.</p>
+</main><footer><div class="wrap">© 2026 Александр Кудряшов. Независимый учебный сайт.</div></footer></body></html>

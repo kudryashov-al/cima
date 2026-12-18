@@ -100,7 +100,10 @@
 <details><summary>Показать ответ</summary><p>Стойка приносит больше на час первого участка (70 против 45 руб.), но
 меньше на час второго (35 против 90 руб.). Ни одно из этих отношений по
 отдельности не учитывает совместное использование мощности.</p>
-</details></section><section id="en" lang="en" aria-labelledby="en-h"><h2 id="en-h">Product mix under capacity constraints</h2><h2>Building the production plan</h2>
+</details><h3 id="extra-capacity">Дополнительная задача: стоит ли покупать еще шесть часов?</h3>
+<p>В исходном примере можно купить шесть дополнительных часов только на одном участке. Цена составляет 30 руб. за час; весь пакет из шести часов стоит 180 руб. Есть и вариант отказаться. Спрос и маржинальный доход на единицу не меняются. Какой вариант принесет больше всего после оплаты часов?</p>
+<details><summary>Показать решение о покупке часов</summary><p>Для каждого варианта заменяем лимит соответствующего участка на 126 часов и снова решаем систему уравнений. Проверяем спрос и целочисленность. В обеих точках достигается верхняя граница маржинального дохода: его можно представить как (110/3) × (x + 2y) + (50/3) × (2x + y), поэтому он не может быть выше значения, получаемого при полном использовании обоих участков.</p><p><strong>Дополнительные часы на участке 1:</strong> 38 стоек и 44 тележки дают 6 620 руб.; после оплаты остаются 6 440 руб., на 40 руб. больше базового варианта.</p><p><strong>Дополнительные часы на участке 2:</strong> 44 стойки и 38 тележек дают 6 500 руб.; после оплаты остаются 6 320 руб., на 80 руб. меньше базового варианта.</p><p><strong>Выбор:</strong> купить часы на участке 1. Прирост до оплаты равен 220 руб. именно для этого пакета. При расширении участка 1 на 15 часов выпуск тележек достигает предела спроса, 50 штук. Дальнейшее расширение этого участка при прочих прежних условиях не увеличит результат; для любого другого пакета, в том числе малого, нужно заново проверить допустимый целочисленный план.</p></details>
+</section><section id="en" lang="en" aria-labelledby="en-h"><h2 id="en-h">Product mix under capacity constraints</h2><h2>Building the production plan</h2>
 <p>With one scarce resource, rank products by contribution per unit of
 that resource, not by contribution per product. Allocate capacity in
 that order, subject to demand. This rule assumes constant unit
@@ -195,7 +198,10 @@ prescribe the production plan?</p>
 <details><summary>Show answer</summary><p>The rack contributes more per hour at the first centre (RUB 70 versus
 RUB 45), but less at the second (RUB 35 versus RUB 90). Neither ratio
 reflects both capacity limits on its own.</p>
-</details></section><h2>Источник</h2>
+</details><h3 id="extra-capacity-en">Extension: should the company buy six extra hours?</h3>
+<p>In the original case, the company can buy six extra hours at just one work centre. The price is RUB 30 per hour, so the package costs RUB 180. The company can also decline. Demand and unit contributions are unchanged. Which option produces the highest contribution after paying for the hours?</p>
+<details><summary>Show the capacity decision</summary><p>For each option, raise the relevant capacity limit to 126 hours and solve the simultaneous equations again. Check demand and integer feasibility. Both solutions reach the upper bound: contribution can be written as (110/3) × (x + 2y) + (50/3) × (2x + y), so it cannot exceed the value obtained when both capacities are fully used.</p><p><strong>Extra hours at centre 1:</strong> 38 racks and 44 trolleys produce RUB 6,620. After paying, RUB 6,440 remains, which is RUB 40 more than the base plan.</p><p><strong>Extra hours at centre 2:</strong> 44 racks and 38 trolleys produce RUB 6,500. After paying, RUB 6,320 remains, which is RUB 80 less than the base plan.</p><p><strong>Decision:</strong> buy the hours at centre 1. The gain before paying is RUB 220 for this specific package. At 15 additional hours at centre 1, trolley output reaches its demand cap of 50 units. Further expansion of that centre adds no contribution with the other conditions unchanged. For any other package, including a small one, recheck the feasible integer production plan.</p></details>
+</section><h2>Источник</h2>
 <p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=39">AICPA
 &amp; CIMA, Operational Level Examination Blueprint 2027/28, P1C
 3(c)–(d), страница 39 PDF</a>.</p>
