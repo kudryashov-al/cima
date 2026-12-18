@@ -2,3 +2,20 @@
 .cima-reader-common main>.mat-hero h1{font-size:clamp(1.75rem,4vw,3.15rem);line-height:1.12;margin-block:.25em}
 .cima-reader-common main>.mat-hero .mat-lead{margin-block:.5em 0}
 .cima-reader-common main>.mat-hero .mat-tag{margin-block:.45em;font-size:.8rem}
+
+.cima-reader-common .cima-reader-up {
+  position: fixed; inset-inline-end: max(.8rem, env(safe-area-inset-right));
+  inset-block-end: max(.85rem, calc(env(safe-area-inset-bottom) + .45rem));
+  z-index: 8; display: inline-flex; align-items: center; justify-content: center;
+  gap: .38rem; min-inline-size: 44px; min-block-size: 44px;
+  padding: .35rem .75rem; border: 1px solid #873c24; border-radius: 999px;
+  background: #fffcf7; color: #762e16; text-decoration: none;
+  font: 650 .85rem/1.25 system-ui,sans-serif; box-shadow: 0 2px 8px #28272020;
+}
+.cima-reader-common .cima-reader-up:focus-visible { outline: 3px solid #873c24; outline-offset: 3px; }
+@media (max-width: 650px) {
+  .cima-reader-common .cima-reader-up { inline-size: 44px; padding: 0; }
+  .cima-reader-common .cima-reader-up span:first-child { font-size: 1.2rem; }
+  .cima-reader-common .cima-reader-up span:last-child { display: none; }
+  .cima-reader-common>.footer { padding-block-end: 3.2rem; }
+}
