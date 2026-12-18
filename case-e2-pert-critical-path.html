@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PERT: как меняется критический путь | E2 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/case-e2-pert-critical-path.html"><meta name="description" content="Авторский расчетный кейс по E2. Условие, решение и практическая самопроверка."><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./ocs-writing.css"><script src="./study-copy.js" defer></script></head><body><a class="skip" href="#main">К содержанию</a><header class="head"><nav class="wrap nav" aria-label="Разделы курса"><strong><a href="./">Практикум CIMA</a></strong><a href="./theory-e2.html">Глава E2</a><a href="./course-casebook.html">Все кейсы</a></nav></header><main class="wrap" id="main" data-study-material><p class="tag">Управленческий уровень · E2</p><h1>PERT: как меняется критический путь</h1><p>Авторская учебная задача. Не является официальным заданием AICPA &amp; CIMA.</p><h2>Условие</h2><p>Компания переводит склад на учет по штрихкодам. Сначала команда
+описывает действующие операции (A). Затем одновременно настраивает обмен
+данными (B) и проверяет сканеры в зонах приемки (C). Итоговая проверка
+(D) начинается после окончания обеих работ. Ресурсов хватает для
+одновременного выполнения B и C.</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Работа</th>
+<th style="text-align: right;">Оптимистическая оценка, дней</th>
+<th style="text-align: right;">Наиболее вероятная, дней</th>
+<th style="text-align: right;">Пессимистическая, дней</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Работа">A. Описание операций</td>
+<td style="text-align: right;" data-label="Оптимистическая оценка, дней">1</td>
+<td style="text-align: right;" data-label="Наиболее вероятная, дней">2</td>
+<td style="text-align: right;" data-label="Пессимистическая, дней">3</td>
+</tr>
+<tr class="even">
+<td data-label="Работа">B. Настройка обмена</td>
+<td style="text-align: right;" data-label="Оптимистическая оценка, дней">4</td>
+<td style="text-align: right;" data-label="Наиболее вероятная, дней">5</td>
+<td style="text-align: right;" data-label="Пессимистическая, дней">6</td>
+</tr>
+<tr class="odd">
+<td data-label="Работа">C. Проверка сканеров</td>
+<td style="text-align: right;" data-label="Оптимистическая оценка, дней">3</td>
+<td style="text-align: right;" data-label="Наиболее вероятная, дней">4</td>
+<td style="text-align: right;" data-label="Пессимистическая, дней">5</td>
+</tr>
+<tr class="even">
+<td data-label="Работа">D. Итоговая проверка</td>
+<td style="text-align: right;" data-label="Оптимистическая оценка, дней">1</td>
+<td style="text-align: right;" data-label="Наиболее вероятная, дней">2</td>
+<td style="text-align: right;" data-label="Пессимистическая, дней">3</td>
+</tr>
+</tbody>
+</table>
+<p>После обследования выяснилось, что в неблагоприятном сценарии команде
+C придется дождаться повторной поставки сканеров и провести испытания
+заново. Пессимистическая оценка C увеличилась с 5 до 17 рабочих дней,
+две другие остались прежними.</p>
+<ol type="1">
+<li>Рассчитайте длительность каждой работы по методу PERT и найдите
+критический путь до обследования.</li>
+<li>Пересчитайте сетевой график после изменения оценки C. Какой риск
+следует контролировать в первую очередь и изменится ли срок, если
+ускорить только B?</li>
+</ol>
+<details class="panel"><summary>Показать полный разбор</summary><h3 id="исходный-план">Исходный план</h3>
+<p>Метод PERT использует три оценки длительности. Плановая оценка работы
+равна <strong>t = (a + 4m + b) / 6</strong>, где a – оптимистическая, m
+– наиболее вероятная, b – пессимистическая длительность. Подстановка
+дает 2 дня для A, 5 для B, 4 для C и 2 для D.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Путь</th>
+<th style="text-align: right;">Исходный срок</th>
+<th style="text-align: right;">Срок после пересмотра C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Путь">A → B → D</td>
+<td style="text-align: right;" data-label="Исходный срок">2 + 5 + 2 = 9 дней</td>
+<td style="text-align: right;" data-label="Срок после пересмотра C">9 дней</td>
+</tr>
+<tr class="even">
+<td data-label="Путь">A → C → D</td>
+<td style="text-align: right;" data-label="Исходный срок">2 + 4 + 2 = 8 дней</td>
+<td style="text-align: right;" data-label="Срок после пересмотра C">2 + 6 + 2 = 10 дней</td>
+</tr>
+</tbody>
+</table>
+<p>Работа D ждет окончания обеих ветвей. До обследования критическим
+является путь <strong>A → B → D</strong>, срок проекта составляет
+<strong>9 дней</strong>. Резерв времени C – один день.</p>
+<h3 id="новый-план">Новый план</h3>
+<p>Оценка C повышается до (3 + 4 × 4 + 17) / 6 = <strong>6
+дней</strong>. Критическим становится путь <strong>A → C → D</strong>,
+срок по сетевому плану составляет <strong>10 дней</strong>. У B появился
+резерв в один день. Если ускорить только B, длительность критического
+пути не изменится. Руководителю стоит проверить, когда доступны
+резервные сканеры, и заранее согласовать окно повторных испытаний.</p>
+<p>Десять дней – срок по сетевому плану при подстановке расчетных
+длительностей. Это не гарантия даты и не точная оценка средней
+длительности всего проекта: среднее значение максимума двух переменных
+длительностей может отличаться от максимума их средних значений.</p>
+</details><h2>Самопроверка</h2><p>При какой пессимистической оценке C оба пути станут критическими?</p>
+<details><summary>Проверить ответ</summary><p>при 11 днях. Тогда (3 + 4 × 4 + 11) / 6 = 5, столько же, сколько
+занимает B. Оба пути дают девять дней.</p>
+</details><h2>Первичные источники</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/6tYpnPLTkIuUWp6LaXKzaN/5973800907bcd9f33be4950b9756b76a/2601-067931_Mgt_Blueprint_Document_Update_-_Final.pdf#page=16">Management
+Level Examination Blueprint 2026/27, E2C 2(a)</a>. <a href="https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Scheduling%20Guide%20for%20Program%20Managers%20Oct%202001.pdf#page=45">Scheduling
+Guide for Program Managers, метод PERT</a>.</p>
+</main><footer><div class="wrap">© 2026 Александр Кудряшов. Независимый учебный сайт.</div></footer></body></html>
