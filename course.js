@@ -209,3 +209,14 @@ if (volume) {
   script.src = new URL('analytics.js', current.src).href;
   document.head.append(script);
 })();
+
+// Header disclosures: keep a single menu open, including on older browsers.
+(() => {
+  document.querySelectorAll('.head .nav').forEach(nav => {
+    const groups = [...nav.querySelectorAll('details.cima-menugroup[name="cima-menu"]')];
+    groups.forEach(current => current.addEventListener('toggle', () => {
+      if (!current.open) return;
+      groups.forEach(other => { if (other !== current && other.open) other.open = false; });
+    }));
+  });
+})();
