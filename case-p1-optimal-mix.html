@@ -1,0 +1,202 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Производственная программа при дефиците мощности | P1 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/case-p1-optimal-mix.html"><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./ocs-writing.css"><script src="./study-copy.js" defer></script></head><body><a class="skip" href="#main">К содержанию</a><header class="head"><nav class="wrap nav" aria-label="Разделы курса"><strong><a href="./">Практикум CIMA</a></strong><a href="./theory-p1.html#ch-4">Глава P1</a><a href="./course-casebook.html#p1-f2-additional">Сборник кейсов</a></nav></header><main class="wrap" id="main" data-study-material><p class="tag">Операционный уровень · P1</p><h1>Производственная программа при дефиците мощности</h1><p>Авторское упражнение. Не является официальным заданием AICPA &amp; CIMA или пробным экзаменом.</p><nav aria-label="Язык упражнения"><a href="#ru">На русском</a> · <a href="#en" lang="en">In English</a></nav><section id="ru" lang="ru" aria-labelledby="ru-h"><h2 id="ru-h">Производственная программа при дефиците мощности</h2><h2>Как построить
+производственный план</h2>
+<p>При одном дефицитном ресурсе изделия ранжируют по маржинальному
+доходу на час этого ресурса, а не по доходу на единицу продукции. Часы
+распределяют в порядке убывания показателя с учетом спроса. Метод
+предполагает, что доход и расход ресурса на единицу постоянны, а иных
+ограничений, меняющих выбор, нет.</p>
+<p>Если дефицитны два ресурса, каждый план должен удовлетворять обоим
+ограничениям. Для двух изделий можно построить допустимую область на
+графике и сравнить значение целевой функции в ее угловых точках. Угловая
+точка возникает при пересечении границ; решение системы уравнений нужно
+проверить по всем ограничениям. Если две соседние вершины дают
+одинаковый максимум, оптимален и соединяющий их отрезок. В данном кейсе
+выпуск целочисленный; найденный максимум линейной модели сам состоит из
+целых чисел. В общем случае дробную точку нельзя просто округлить и
+объявить оптимумом.</p>
+<h2>Условие</h2>
+<p>Предприятие выпускает стойки A и тележки B. Маржинальный доход
+составляет 70 руб. на стойку и 90 руб. на тележку. Обязательного
+минимального выпуска нет, спрос на стойки превышает производственные
+возможности, а тележек можно продать не более 50. Постоянные затраты не
+меняются. Нормы времени на единицу:</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Участок</th>
+<th style="text-align: right;" scope="col">Стойка A</th>
+<th style="text-align: right;" scope="col">Тележка B</th>
+<th style="text-align: right;" scope="col">Доступно</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Участок">1</td>
+<td style="text-align: right;" data-label="Стойка A">1 ч</td>
+<td style="text-align: right;" data-label="Тележка B">2 ч</td>
+<td style="text-align: right;" data-label="Доступно">120 ч</td>
+</tr>
+<tr class="even">
+<td data-label="Участок">2</td>
+<td style="text-align: right;" data-label="Стойка A">2 ч</td>
+<td style="text-align: right;" data-label="Тележка B">1 ч</td>
+<td style="text-align: right;" data-label="Доступно">120 ч</td>
+</tr>
+</tbody>
+</table>
+<h2>Задания</h2>
+<ol type="1">
+<li>Найдите оптимальную программу, если ограничены только часы первого
+участка и спрос.</li>
+<li>Добавьте лимит второго участка. Запишите модель, проверьте угловые
+точки и предложите программу выпуска с расчетом маржинального
+дохода.</li>
+</ol>
+<details class="panel"><summary>Показать разбор</summary><p>Пусть x — количество стоек, y — количество тележек. Максимизируем 70x
++ 90y. Если ограничен только первый участок, стойка дает 70 руб. на час,
+а тележка — 45 руб. Производим 120 стоек, получаем 8 400 руб. Такой план
+требует 240 часов второго участка и после введения его лимита становится
+недопустимым.</p>
+<p>При двух ограничениях проверяем x + 2y ≤ 120, 2x + y ≤ 120, y ≤ 50, x
+≥ 0 и y ≥ 0. Пересечение границ участков находим из системы x + 2y = 120
+и 2x + y = 120. Вычитание дает x = y, откуда x = y = 40; спрос
+соблюден.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Допустимая угловая точка (x; y)</th>
+<th style="text-align: right;" scope="col">Маржинальный доход, руб.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Допустимая угловая точка (x; y)">(0; 0)</td>
+<td style="text-align: right;" data-label="Маржинальный доход, руб.">0</td>
+</tr>
+<tr class="even">
+<td data-label="Допустимая угловая точка (x; y)">(60; 0)</td>
+<td style="text-align: right;" data-label="Маржинальный доход, руб.">4 200</td>
+</tr>
+<tr class="odd">
+<td data-label="Допустимая угловая точка (x; y)">(40; 40)</td>
+<td style="text-align: right;" data-label="Маржинальный доход, руб.">6 400</td>
+</tr>
+<tr class="even">
+<td data-label="Допустимая угловая точка (x; y)">(20; 50)</td>
+<td style="text-align: right;" data-label="Маржинальный доход, руб.">5 900</td>
+</tr>
+<tr class="odd">
+<td data-label="Допустимая угловая точка (x; y)">(0; 50)</td>
+<td style="text-align: right;" data-label="Маржинальный доход, руб.">4 500</td>
+</tr>
+</tbody>
+</table>
+<p>План из 40 стоек и 40 тележек дает <strong>6 400 руб.</strong> и
+полностью использует оба участка. Лимит спроса на тележки в оптимальной
+точке не исчерпан: можно было бы продать еще 10 тележек, но для них нет
+свободных часов.</p>
+</details><h3>Самопроверка</h3><p>Почему при двух лимитах нельзя перенести в новый план приоритет
+стоек, вычисленный по часам первого участка?</p>
+<details><summary>Показать ответ</summary><p>Стойка приносит больше на час первого участка (70 против 45 руб.), но
+меньше на час второго (35 против 90 руб.). Ни одно из этих отношений по
+отдельности не учитывает совместное использование мощности.</p>
+</details></section><section id="en" lang="en" aria-labelledby="en-h"><h2 id="en-h">Product mix under capacity constraints</h2><h2>Building the production plan</h2>
+<p>With one scarce resource, rank products by contribution per unit of
+that resource, not by contribution per product. Allocate capacity in
+that order, subject to demand. This rule assumes constant unit
+contribution and resource use, with no other restriction that changes
+the choice.</p>
+<p>With two scarce resources, each plan must satisfy both capacity
+limits. With two products, plot the feasible region and evaluate the
+objective at each corner. Check intersections against all constraints.
+When adjacent corners give the same maximum, every point on the segment
+joining them is also optimal. Units in this case are indivisible and the
+linear optimum happens to be integer. In general, rounding a fractional
+optimum does not guarantee an optimal feasible plan.</p>
+<h2>Scenario</h2>
+<p>A manufacturer makes racks A and trolleys B. Contribution is RUB 70
+per rack and RUB 90 per trolley. There is no minimum output. Demand for
+racks exceeds capacity; at most 50 trolleys can be sold. Fixed costs are
+unchanged.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Work centre</th>
+<th style="text-align: right;" scope="col">Rack A</th>
+<th style="text-align: right;" scope="col">Trolley B</th>
+<th style="text-align: right;" scope="col">Hours available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Work centre">1</td>
+<td style="text-align: right;" data-label="Rack A">1 h</td>
+<td style="text-align: right;" data-label="Trolley B">2 h</td>
+<td style="text-align: right;" data-label="Hours available">120 h</td>
+</tr>
+<tr class="even">
+<td data-label="Work centre">2</td>
+<td style="text-align: right;" data-label="Rack A">2 h</td>
+<td style="text-align: right;" data-label="Trolley B">1 h</td>
+<td style="text-align: right;" data-label="Hours available">120 h</td>
+</tr>
+</tbody>
+</table>
+<h2>Requirements</h2>
+<ol type="1">
+<li>Find the best mix when only the first work centre and demand limit
+output.</li>
+<li>Add the second capacity limit. Formulate the model, evaluate its
+feasible corners and recommend a production plan with its
+contribution.</li>
+</ol>
+<details class="panel"><summary>Show worked answer</summary><p>Let x be racks and y be trolleys. Maximise 70x + 90y. With centre 1
+alone, a rack earns RUB 70 per hour and a trolley earns RUB 45. The plan
+makes 120 racks for RUB 8,400. It would use 240 hours at centre 2, so it
+is not feasible when that limit applies.</p>
+<p>The full model requires x + 2y ≤ 120, 2x + y ≤ 120, y ≤ 50, x ≥ 0 and
+y ≥ 0. At the intersection, x + 2y = 120 and 2x + y = 120. Subtraction
+gives x = y; both are 40. This also satisfies the demand limit.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Feasible corner (x, y)</th>
+<th style="text-align: right;" scope="col">Contribution, RUB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Feasible corner (x, y)">(0, 0)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">0</td>
+</tr>
+<tr class="even">
+<td data-label="Feasible corner (x, y)">(60, 0)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">4,200</td>
+</tr>
+<tr class="odd">
+<td data-label="Feasible corner (x, y)">(40, 40)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">6,400</td>
+</tr>
+<tr class="even">
+<td data-label="Feasible corner (x, y)">(20, 50)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">5,900</td>
+</tr>
+<tr class="odd">
+<td data-label="Feasible corner (x, y)">(0, 50)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">4,500</td>
+</tr>
+</tbody>
+</table>
+<p>Make 40 racks and 40 trolleys for <strong>RUB 6,400</strong>. Both
+work centres run at capacity; the market could take 10 more trolleys,
+but there are no hours left to make them.</p>
+</details><h3>Self-check</h3><p>Why does the ranking based on the first work centre no longer
+prescribe the production plan?</p>
+<details><summary>Show answer</summary><p>The rack contributes more per hour at the first centre (RUB 70 versus
+RUB 45), but less at the second (RUB 35 versus RUB 90). Neither ratio
+reflects both capacity limits on its own.</p>
+</details></section><h2>Источник</h2>
+<p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=39">AICPA
+&amp; CIMA, Operational Level Examination Blueprint 2027/28, P1C
+2(c)–(d), с. 39 PDF</a>.</p>
+</main><footer><div class="wrap">© 2026 Александр Кудряшов. Независимый учебный сайт.</div></footer></body></html>
