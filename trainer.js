@@ -34,7 +34,7 @@
     if (!/^[+−-]?(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d+)?$/.test(trimmed)) return NaN;
     return Number(trimmed.replace(/[ \u00a0\u202f]/g, '').replace('−', '-').replace(',', '.'));
   };
-  const format = (n) => new Intl.NumberFormat('ru-RU').format(n);
+  const format = (n) => new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 20}).format(n);
   const root = document.getElementById('trainer');
   if (!root) return;
   const requested = new URLSearchParams(location.search).get('topic');
@@ -55,7 +55,8 @@
     const [title, bank] = topics[active];
     const answers = def(active);
     if (index < 0) {
-      index = bank.findIndex((_, i) => !answers[i]);
+      index = answers.findIndex(a => a?.pending === true);
+      if (index === -1) index = bank.findIndex((_, i) => !answers[i]);
       if (index === -1) index = bank.length;
     }
     const done = answers.filter(Boolean).length;
@@ -95,12 +96,18 @@
       return;
     }
     const answers = def(active);
-    answers[index] = {ok: response === question.result, value: question.opts ? response : format(response)};
+    answers[index] = {ok: response === question.result, value: question.opts ? response : format(response), pending: true};
     saved[active] = answers; persist(); step();
     root.querySelector('.practice-feedback')?.focus();
   });
   root.addEventListener('click', (e) => {
-    if (e.target.closest('[data-next]')) { index++; step(); root.querySelector('#practice-question')?.focus(); }
+    if (e.target.closest('[data-next]')) {
+      const answers = def(active);
+      if (!answers[index]) return;
+      delete answers[index].pending;
+      saved[active] = answers; persist();
+      index++; step(); root.querySelector('#practice-question')?.focus();
+    }
     if (e.target.closest('[data-restart]')) { saved[active]=[]; persist(); index=0; step(); root.querySelector('#practice-question')?.focus(); }
   });
   step();
