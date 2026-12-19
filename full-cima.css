@@ -10,3 +10,14 @@
 .cima-terms div{background:#f2e9dc;border-radius:.4rem;padding:.65rem}.cima-terms dt{font-weight:750}.cima-terms dd{margin:.2rem 0 0}
 @media(max-width:900px){.level-papers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.level-papers,.cima-terms{grid-template-columns:1fr}}
+
+.cima-table-readable{max-width:100%;overflow-x:auto;margin:1rem 0}
+.cima-table-readable:focus-visible{outline:3px solid #406c62;outline-offset:3px}
+.cima-table-readable table{width:100%;border-collapse:collapse;background:#fffaf4}
+.cima-table-readable caption{font-weight:700;text-align:left;padding:0 0 .65rem}
+.cima-table-readable th,.cima-table-readable td{padding:.62rem .75rem;border:1px solid #cdbbab;vertical-align:top;line-height:1.4}
+.cima-table-readable thead th{background:#e9dbcc;text-align:left}
+.cima-table-readable tbody th{font-weight:700;text-align:left}
+.cima-table-readable tbody tr:nth-child(even){background:#f3ebe0}
+.cima-table-readable td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.cima-table-readable table{min-width:27rem}.cima-table-readable th,.cima-table-readable td{padding:.5rem .6rem}}

@@ -1,0 +1,37 @@
+/* Keep section navigation beside content only when there is room for both. */
+.cima-page-layout { width:min(100% - 2rem,1160px); margin-inline:auto; }
+.cima-page-layout > .cima-page-content { min-width:0; }
+.cima-page-layout > :is(.reader-body,.mat-content) { width:100%; max-width:100%; }
+.cima-page-toc { min-width:0; align-self:start; margin-block:1rem; }
+.cima-page-toc details { background:#fffdf8; border:1px solid #d6c9b8; border-radius:.5rem; color:#282720; }
+.cima-page-toc summary { padding:.6rem .8rem; min-height:44px; cursor:pointer; font-weight:700; }
+.cima-page-toc nav { display:grid; padding:.2rem .55rem .55rem; }
+.cima-page-toc a { display:block; padding:.5rem .35rem; color:#723117; line-height:1.35; min-height:44px; overflow-wrap:anywhere; }
+.cima-page-toc label { display:grid; gap:.25rem; padding:.35rem; }
+.cima-page-toc select { font:inherit; color:inherit; min-height:44px; max-width:100%; }
+.cima-page-toc :is(a,summary,select):focus-visible, .cima-deck-end :is(a,button):focus-visible,
+.cima-f2-route a:focus-visible, .cima-card-actions a:focus-visible { outline:2px solid #873c24; outline-offset:3px; }
+@media (min-width:930px) and (min-height:480px) {
+  .cima-page-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(185px,22%); gap:clamp(1rem,3vw,2.6rem); }
+  .cima-page-layout > .cima-page-toc { grid-area:1/2; position:sticky; top:1rem; }
+  .cima-page-layout > .cima-page-content { grid-area:1/1; }
+  .cima-page-toc nav { max-height:calc(100vh - 5.75rem); overflow-y:auto; }
+}
+.cima-page-layout :is([id],article[id]) { scroll-margin-top:1rem; }
+.cima-card-actions { display:grid; align-items:start; justify-items:start; min-width:0; gap:.45rem; margin-block-start:.75rem; }
+.cima-card-actions a { margin:0; max-width:100%; overflow-wrap:anywhere; }
+.cima-card-actions a:not(.button) { min-height:44px; display:inline-grid; align-content:center; }
+.cima-f2-route { margin-block:1rem; padding:.75rem 1rem; border:1px solid #d6c9b8; border-radius:.5rem; background:#fffdf8; }
+.cima-f2-route p { margin:0; }
+.cima-f2-route ol { display:flex; flex-wrap:wrap; gap:.35rem 2rem; padding-inline-start:1.5rem; margin:.55rem 0 0; }
+.cima-f2-route a { display:inline-flex; min-height:44px; align-items:center; }
+.cima-deck-end { margin-block:1rem 1.5rem; padding:.85rem; border:1px solid #d6c9b8; border-radius:.5rem; background:#fffdf8; }
+.cima-deck-end p { margin:0 0 .55rem; }
+.cima-deck-end .mat-actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin:0; }
+.cima-deck-end :is(button,a) { min-height:44px; }
+.cima-branched-crumbs li + li::before { content:"/"; margin-inline:.35rem; color:#59534b; }
+.cima-branched-crumbs li + li::before { content:"/" / ""; }
+.cima-branched-crumbs ol { gap:.3rem; }
+.cima-more-materials { margin-bottom:1rem; }
+.cima-solution-hidden, details[open] > summary > .cima-solution-visible { display:none; }
+details[open] > summary > .cima-solution-hidden { display:inline; }

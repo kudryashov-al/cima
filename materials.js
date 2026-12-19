@@ -6,17 +6,44 @@ const i18n = {
   "ru": {yes:"Верно.", no:"Проверьте решение.",score:(n,k,r)=>"Верно: "+n+" из "+k+(r?". Без ответа: "+r+".":"."),all:"Всего: ",single:"По одному слайду",allBtn:"Все слайды"}
 };const ui=i18n[document.documentElement.lang]??i18n.ru;
 for (const form of document.querySelectorAll("[data-course-quiz]")){
+  const questions=[...form.querySelectorAll("fieldset.mat-q[data-correct]")].map(field=>{
+    // Draw the card around the native fieldset, not through its legend.
+    const card=document.createElement("div");
+    card.className="mat-q-card";
+    field.replaceWith(card);
+    card.append(field);
+    const feedback=field.querySelector("[data-qfeedback]");
+    return {field,feedback,status:feedback.querySelector("strong")};
+  });
+  const score=form.querySelector("[data-score]");
+  const clearResult=()=>{
+    score.textContent="";
+    for(const {feedback,status} of questions){
+      feedback.hidden=true;
+      feedback.classList.remove("ok","no");
+      status.textContent="";
+    }
+  };
+  form.addEventListener("change", ev=>{
+    if(ev.target.matches('fieldset.mat-q input[type="radio"]'))clearResult();
+  });
+  form.addEventListener("reset",clearResult);
   form.addEventListener("submit", ev=>{
-    ev.preventDefault();const qs=[...form.querySelectorAll("[data-correct]")];let n=0,answered=0;
-    for(const field of qs){
-      const sel=field.querySelector("input:checked"),feedback=field.querySelector("[data-qfeedback]");feedback.hidden=!sel;
+    ev.preventDefault();
+    let n=0,answered=0;
+    for(const {field,feedback,status} of questions){
+      const sel=field.querySelector("input:checked");
+      feedback.hidden=!sel;
       if(sel){
-        const ok=sel.value===field.dataset.correct;answered++;if(ok)n++;
-        feedback.classList.toggle("ok",ok);feedback.classList.toggle("no",!ok);
-        feedback.querySelector("strong").textContent=ok?ui.yes:ui.no;
+        const ok=sel.value===field.dataset.correct;
+        answered++;
+        if(ok)n++;
+        feedback.classList.toggle("ok",ok);
+        feedback.classList.toggle("no",!ok);
+        status.textContent=ok?ui.yes:ui.no;
       }
     }
-    form.querySelector("[data-score]").textContent=ui.score(n,qs.length,qs.length-answered);
+    score.textContent=ui.score(n,questions.length,questions.length-answered);
   });
 }
 for(const deck of document.querySelectorAll("[data-presentation]")){

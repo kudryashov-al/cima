@@ -220,3 +220,13 @@ if (volume) {
     }));
   });
 })();
+
+;(() => {
+  const current = document.currentScript;
+  if (window.__cimaLearningNavigation || !current?.src) return;
+  window.__cimaLearningNavigation = true;
+  const script = document.createElement('script');
+  script.src = new URL('cima-learning-navigation.js', current.src).href;
+  script.defer = true;
+  document.head.append(script);
+})();

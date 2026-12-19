@@ -1,0 +1,292 @@
+'use strict';
+(() => {
+  const src = document.currentScript?.src;
+  if (!src) return;
+  const lang = (document.documentElement.lang || 'ru').split('-')[0];
+  const i18n = {
+    ru: ['Как учиться','Библиотека','Все материалы','На этой странице','Занятие','Теория','Примеры с разбором','Самостоятельные задачи','Самопроверка','Источники','Управление слайдами','Продолжить: выполните задания по теме презентации.','К заданиям','Этика в бюджетировании','Дополнительные материалы','Если хотите углубить тему, откройте дополнительные материалы перед переходом дальше.','Карта F2','Начните с карты, затем перейдите к теории, примеру и самопроверке.','«Теория и практика» открывает отдельную страницу с материалами F2. Два занятия ниже встроены в эту страницу.','Необязательная входная диагностика','К занятию о внутригрупповой прибыли в запасах','Задание. Проверьте ограничения каждого варианта, рассчитайте остаток после вложений и обоснуйте выбор.','Скрыть разбор','На русском','In English'],
+    en: ['How to study','Library','All materials','On this page','Lesson','Theory','Worked examples','Independent practice','Self-check','Sources','Slide controls','Continue by completing the exercises on this topic.','Go to exercises','Ethics in budgeting','Further reading','For a closer look, see the optional reading before moving on.','F2 syllabus map','Start with the syllabus map, then move to theory, the worked example and the self-check.','“Theory and practice” opens a separate F2 resource page. The two lessons below are embedded on this page.','Optional entry diagnostic','Go to the lesson on intragroup profit in inventory','Task. Check the constraints for each option, calculate the balance after investment and justify your choice.','Hide solution','На русском','In English'],
+    zh: ['学习指南','资料库','全部资料','本页目录','课程','理论','例题解析','独立练习','自测','参考资料','幻灯片控制','接下来完成本主题的练习。','前往练习','预算中的职业道德','拓展资料','如需深入学习，请在进入下一节前查看拓展资料。','F2考纲导览','先查看考纲导览，然后学习理论、阅读例题并完成自测。','“理论与实践”会打开独立的F2资料页；下方两课位于本页。','可选的课前自测','前往集团内部存货利润课程','任务：核查各方案是否满足约束，计算扣除投资后的余额，并说明选择理由。','隐藏解析','На русском','In English'],
+    vi: ['Cách học','Thư viện','Tất cả tài liệu','Nội dung trang','Bài học','Lý thuyết','Ví dụ có lời giải','Bài tập tự luyện','Tự kiểm tra','Tài liệu tham khảo','Điều khiển trang chiếu','Tiếp theo, hãy làm các bài tập theo chủ đề này.','Đến phần bài tập','Đạo đức trong lập ngân sách','Tài liệu đọc thêm','Nếu muốn tìm hiểu sâu hơn, hãy xem tài liệu đọc thêm trước khi chuyển sang phần tiếp theo.','Đề cương F2','Bắt đầu với đề cương, sau đó học lý thuyết, xem ví dụ có lời giải và tự kiểm tra.','“Lý thuyết và thực hành” mở trang tài liệu F2 riêng. Hai bài học bên dưới được trình bày ngay trên trang này.','Bài kiểm tra đầu vào không bắt buộc','Đến bài học về lợi nhuận nội bộ trong hàng tồn kho','Yêu cầu: kiểm tra các ràng buộc của từng phương án, tính số dư sau đầu tư và giải thích lựa chọn.','Ẩn lời giải','На русском','In English'],
+  };
+  const t=i18n[lang] || i18n.ru;
+  const slug=location.pathname.split('/').pop() || 'index.html';
+  const el=(tag,cls,text)=>{
+    const node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(text) node.textContent=text;
+    return node;
+  };
+  const link=(href,label,cls)=>{
+    const a=el('a',cls,label);
+    a.href=href;
+    return a;
+  };
+  const stylesheet=(name)=>{
+    const href=new URL(name,src).href;
+    if([...document.querySelectorAll('link[rel="stylesheet"]')].some(x=>x.href===href)) return;
+    const node=document.createElement('link');
+    node.rel='stylesheet'; node.href=href; document.head.append(node);
+  };
+  const desktop=matchMedia('(min-width:930px) and (min-height:480px)');
+  const toc=(entries)=>{
+    const aside=el('aside','cima-page-toc');
+    const outer=el('details');
+    const nav=el('nav');
+    outer.open=desktop.matches;
+    desktop.addEventListener('change',e=>{outer.open=e.matches;});
+    outer.append(el('summary',null,t[3]),nav);
+    nav.setAttribute('aria-label',t[3]);
+    entries.forEach(([href,label])=>nav.append(link(href,label)));
+    aside.append(outer);
+    return {aside,nav};
+  };
+  const layout=(content,aside)=>{
+    const outer=el('div','cima-page-layout');
+    content.before(outer);
+    content.classList.add('cima-page-content');
+    outer.append(aside,content);
+  };
+
+  function header(){
+    let changed=false;
+    for(const nav of document.querySelectorAll('.head .nav')){
+      const old=nav.querySelector(':scope > details.level-nav');
+      if(!old) continue;
+      changed=true;
+      old.classList.replace('level-nav','cima-menugroup');
+      old.setAttribute('name','cima-menu');
+      old.querySelector('.level-nav-panel')?.classList.replace('level-nav-panel','cima-menupanel');
+      const direct=[...nav.querySelectorAll(':scope > a')];
+      const route=direct.find(a=>a.getAttribute('href')?.endsWith('/start.html'));
+      const trainer=direct.find(a=>a.getAttribute('href')?.endsWith('/trainer.html'));
+      if(!route || !trainer) continue;
+      route.textContent=t[0];
+      trainer.classList.remove('nav-cta');
+      const lib=el('details','cima-menugroup');
+      lib.setAttribute('name','cima-menu');
+      const panel=el('div','cima-menupanel');
+      panel.append(link('./materials.html',t[2]));
+      direct.filter(a=>a!==route && a!==trainer).forEach(a=>{
+        if(a.href===location.origin+location.pathname) a.setAttribute('aria-current','page');
+        panel.append(a);
+      });
+      lib.append(el('summary',null,t[1]),panel);
+      nav.append(old,route,lib,trainer);
+      for (const d of [old,lib]) d.addEventListener('toggle',()=>{
+        if(d.open) for(const peer of [old,lib]) if(peer!==d && peer.open) peer.open=false;
+      });
+    }
+    if(changed) stylesheet('cima-release-menu.css');
+  }
+
+  function p1Routes(){
+    const trail=document.querySelector('nav.crumbs');
+    const joined=trail?.querySelector('li > a[href="./start.html"] + a[href="./#topics"]');
+    if(joined){
+      const previous=joined.parentElement;
+      const separate=el('li'); separate.append(joined); previous.after(separate);
+      trail.classList.add('cima-branched-crumbs');
+    }
+    document.querySelectorAll('.module-check .actions a[href="./start.html"]').forEach(a=>{
+      a.setAttribute('href','./start.html#route-p1');
+    });
+    const reading=document.querySelector('.reading'), summary=reading?.querySelector('.module-check');
+    if(!summary) return;
+    const ethics=document.getElementById('budget-ethics');
+    const further=document.getElementById('english-study');
+    const menu=document.querySelector('.lesson-nav nav');
+    if(ethics && menu){
+      ethics.classList.remove('wrap');
+      summary.before(ethics);
+      menu.append(link('#budget-ethics',t[13]));
+    }
+    if(further && menu){
+      further.querySelector('h2')?.classList.add('cima-extra-title');
+      menu.append(link('#english-study',t[14]));
+      const note=el('p','cima-more-materials');
+      const more=link('#english-study',t[14]+':');
+      note.append(more,document.createTextNode(' '+t[15]));
+      summary.before(note);
+    }
+  }
+
+  function f2(){
+    const main=document.querySelector('main');
+    if(slug==='cima-management.html'){
+      const first=main?.querySelector('.level-papers article a[href="./cima-f2.html#worked-unit"]');
+      const primary=first?.parentElement.querySelector('a[href="./cima-f2.html"]');
+      if(first && primary){
+        const actions=el('div','cima-card-actions');
+        primary.before(actions);
+        actions.append(primary,first);
+      }
+    }
+    if(slug!=='cima-f2.html' || !main) return;
+    const map=main.querySelector('.cima-module-detail > section');
+    const lesson=main.querySelector('#worked-unit');
+    const intro=main.querySelector('#practice');
+    const subtitle=main.querySelector(':scope > .mat-promo > p:not(.mat-tag)');
+    const sections=lesson?[...lesson.querySelectorAll(':scope > section')]:[];
+    if(!map || sections.length<5) return;
+    map.id='f2-map';
+    const steps=[[map,t[16]],[sections[1],t[5]],[sections[3],t[6]],[sections[4],t[8]]];
+    steps.slice(1).forEach(([part],i)=>{part.id=['f2-lesson-theory','f2-lesson-example','f2-lesson-check'][i];});
+    const nav=el('nav','wrap cima-f2-route');
+    nav.setAttribute('aria-label',t[0]+' F2');
+    const list=el('ol');
+    steps.forEach(([part,label])=>{
+      const item=el('li'); item.append(link('#'+part.id,label)); list.append(item);
+    });
+    nav.append(el('p',null,t[17]),list);
+    main.querySelector(':scope > .inner')?.after(nav);
+    if(subtitle) subtitle.textContent=t[18];
+    if(intro){
+      const heading=intro.querySelector('h2');
+      if(heading) {
+        heading.textContent=t[19];
+        const note=el('p');
+        note.append(link('#worked-unit-2',t[20]));
+        heading.after(note);
+      }
+    }
+  }
+
+  function e3(){
+    if(slug!=='unit-e3.html') return;
+    const worked=document.getElementById('worked');
+    const first=worked?.querySelector('.mat-work');
+    const answer=first?.querySelector('details');
+    if(answer){
+      if(first.querySelectorAll(':scope > p').length<2){
+        answer.before(el('p','cima-worked-prompt',t[21]));
+      }
+      const jump=el('p','cima-more-materials');
+      jump.append(link('#practice',t[7],'mat-btn'));
+      worked.querySelector('h2')?.after(jump);
+    }
+  }
+
+  function solutionLabels(){
+    if(!/^(unit-e3|unit-p3|cima-p3)\.html$/.test(slug)) return;
+    const labels=new Set(['Показать разбор','Открыть разбор','Show solution','Show the solution','Open solution','Open the solution','查看解析','展开解析','Xem lời giải','Mở lời giải']);
+    document.querySelectorAll('main details > summary').forEach(summary=>{
+      const closed=summary.textContent.trim();
+      if (!labels.has(closed)) return;
+      const shown=el('span','cima-solution-visible',closed);
+      const hidden=el('span','cima-solution-hidden',t[22]);
+      summary.replaceChildren(shown,hidden);
+    });
+  }
+
+  function chapter(){
+    const reader=document.querySelector('main > .reader-body');
+    const old=reader?.querySelector(':scope > .reader-toc');
+    if(!old) return;
+    const entries=[...old.querySelectorAll('a[href^="#"]')].filter(a=>document.getElementById(a.hash.slice(1)))
+      .map(a=>[a.getAttribute('href'),a.textContent.trim()]);
+    if(entries.length<2) return;
+    const {aside}=toc(entries);
+    layout(reader,aside);
+    old.remove();
+  }
+
+  function unit(){
+    const content=document.querySelector('main > .mat-content:not([data-presentation])');
+    const entries=[['theory',t[5]],['worked',t[6]],['practice',t[7]],['self-check',t[8]]]
+      .filter(([id])=>content?.querySelector('#'+id)).map(([id,label])=>['#'+id,label]);
+    if(entries.length>1) layout(content,toc(entries).aside);
+  }
+
+  function caseEvidence(){
+    const main=document.querySelector('main');
+    if(!main?.querySelector(':scope > #ru') || !main.querySelector(':scope > #en')) return;
+    const blocks=[...main.children];
+    const old=main.querySelector(':scope > nav a[href="#ru"]')?.parentElement;
+    const source=main.querySelector(':scope > #en + h2');
+    if(source && !source.id) source.id='case-sources';
+    const entries=[['#ru',t[23]],['#en',t[24]]];
+    if(source) entries.push(['#'+source.id,t[9]]);
+    const {aside}=toc(entries);
+    const content=el('div');
+    main.append(content);
+    for(const node of blocks) if(node!==old) content.append(node);
+    old?.remove();
+    layout(content,aside);
+  }
+
+  function deck(){
+    const presentation=document.querySelector('main > .mat-content[data-presentation]');
+    const top=presentation?.querySelector('.mat-deck-controls');
+    const slides=presentation?[...presentation.querySelectorAll(':scope > .mat-slide')]:[];
+    if(!top || !slides.length) return;
+    top.id='deck-controls';
+    const sources=presentation.querySelector(':scope > .mat-box');
+    if(sources) sources.id='deck-sources';
+    const resource=document.querySelector('.mat-hero .mat-actions a[href^="./unit-"]');
+    const end=el('section','cima-deck-end');
+    end.id='deck-next-step';
+    const line=el('div','mat-actions');
+    const entries=[['#deck-controls',t[10]]];
+    if(resource){
+      end.append(el('p',null,t[11]));
+      line.append(link(resource.getAttribute('href').split('#')[0]+'#practice',t[12],'mat-link'));
+      entries.push(['#deck-next-step',t[12]]);
+    }
+    if(sources) entries.push(['#deck-sources',t[9]]);
+    end.append(line);
+    slides[slides.length-1].after(end);
+    const {aside,nav}=toc(entries);
+    layout(presentation,aside);
+    const originalSelect=top.querySelector('[data-jump]');
+    const scrollActive=()=>{
+      const active=slides.find(s=>!s.hidden);
+      if(active) active.scrollIntoView({block:'start',behavior:'instant'});
+    };
+    if(originalSelect){
+      const label=el('label');
+      const text=originalSelect.parentElement.firstChild?.textContent?.trim() || t[10];
+      const select=originalSelect.cloneNode(true);
+      select.removeAttribute('data-jump');select.removeAttribute('id');
+      label.append(document.createTextNode(text+' '),select);
+      nav.prepend(label);
+      select.addEventListener('change',()=>{
+        originalSelect.value=select.value;
+        originalSelect.dispatchEvent(new Event('change',{bubbles:true}));
+        scrollActive();
+      });
+      const sync=()=>{select.value=originalSelect.value;select.disabled=originalSelect.disabled;};
+      const status=top.querySelector('[data-status]');
+      if(status) new MutationObserver(sync).observe(status,{subtree:true,childList:true,characterData:true});
+      sync();
+    }
+    const mirrors=[];
+    for(const key of ['prev','next']){
+      const orig=top.querySelector('[data-'+key+']');
+      if(!orig) continue;
+      const button=el('button',orig.className,orig.textContent.trim());
+      button.type='button';
+      line.prepend(button);
+      button.addEventListener('click',()=>{orig.click();scrollActive();});
+      const sync=()=>{button.disabled=orig.disabled;};
+      new MutationObserver(sync).observe(orig,{attributes:true,attributeFilter:['disabled']});
+      sync(); mirrors.push(button);
+    }
+    if(mirrors.length===2) line.prepend(...mirrors);
+  }
+
+  function run(){
+    stylesheet('cima-learning-navigation.css');
+    header();
+    if(/^(costs|budgets|decisions|risk)\.html$/.test(slug)) p1Routes();
+    f2();
+    e3();
+    solutionLabels();
+    if(/^theory-/.test(slug)) chapter();
+    if(/^unit-/.test(slug)) unit();
+    if(/^course-deck-/.test(slug)) deck();
+    if(slug==='case-p3-control-evidence.html') caseEvidence();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  else run();
+})();

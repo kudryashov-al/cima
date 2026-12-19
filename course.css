@@ -44,3 +44,19 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 @media(prefers-reduced-motion:reduce){.just-revealed,.just-revealed .exhibit-track>span,.presentation-mode .lesson-frame:not([hidden]) [data-plot-line]{animation:none!important;transform:none!important;stroke-dashoffset:0!important}}
 @media print{.await-reveal{visibility:visible!important}.just-revealed{animation:none!important}.deck-interaction{display:none!important}.lesson-frame.with-exhibit{grid-template-columns:1fr 1fr}}
 .presentation-mode .deck-toolbar{position:sticky;top:0;z-index:3;padding:8px 0 4px;background:var(--paper)}.presentation-mode .deck-toolbar .step-trigger{margin:0 0 8px;min-height:38px}.presentation-mode .deck-toolbar .frame-jumps{margin-bottom:8px}
+
+.cima-short-pending{margin:1rem 0 0;padding:.75rem 1rem;border:1px solid #c0d4cd;border-radius:.55rem;background:#f1f7f4;color:#233c34}
+.cima-short-pending p{margin:.25rem 0;line-height:1.5}
+.cima-short-pending .cima-short-tag{font-size:.9rem;font-weight:700}
+.cima-flow-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.5rem;padding:0;list-style:none}
+.cima-flow-strip li{min-width:0;padding:.55rem .65rem;border:1px solid #c0d4cd;border-radius:.45rem;background:#f1f7f4;color:#233c34;line-height:1.45;overflow-wrap:anywhere}
+.cima-network{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:.45rem;padding:0;text-align:center}
+.cima-network>span{display:grid;align-content:center;min-width:0;padding:.45rem;border:1px solid #c0d4cd;border-radius:.4rem;overflow-wrap:anywhere}
+.cima-network>.cima-network-edge{grid-row:span 2}
+.cima-network>.cima-network-critical{background:#e5f1eb;color:#1d4231;font-weight:700;border-color:#628f77}
+@media(max-width:420px){.cima-network{font-size:.9rem;gap:.3rem}.cima-network>span{padding:.3rem}}
+
+
+.cima-course-home .sectionIntro,.cima-course-home .locale-note,.cima-course-home .lead{font-size:clamp(1rem,.94rem + .28vw,1.16rem);line-height:1.65}
+
+.cima-slide-worked{padding:.65rem .8rem;border-inline-start:.25rem solid #628f77;background:#f1f7f4;color:#233c34;line-height:1.5}

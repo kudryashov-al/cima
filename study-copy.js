@@ -28,3 +28,13 @@
   script.src = new URL('analytics.js', current.src).href;
   document.head.append(script);
 })();
+
+;(() => {
+  const current = document.currentScript;
+  if (window.__cimaLearningNavigation || !current?.src) return;
+  window.__cimaLearningNavigation = true;
+  const script = document.createElement('script');
+  script.src = new URL('cima-learning-navigation.js', current.src).href;
+  script.defer = true;
+  document.head.append(script);
+})();
