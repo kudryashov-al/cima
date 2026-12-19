@@ -35,3 +35,28 @@
 .cima-more-materials { margin-bottom:1rem; }
 .cima-solution-hidden, details[open] > summary > .cima-solution-visible { display:none; }
 details[open] > summary > .cima-solution-hidden { display:inline; }
+
+
+/* One shared table of contents across the reading views. */
+.cima-page-toc { width:100%; box-sizing:border-box; }
+.cima-page-toc :is(summary,a) { box-sizing:border-box; }
+.cima-page-toc nav a[aria-current="location"] {
+  background:#f3eee4; border-radius:.35rem; font-weight:700;
+}
+.cima-page-layout > .cima-generic-page { min-width:0; }
+.cima-page-layout :is(.cima-generic-page) > :is(section.wrap,div.wrap) { max-width:100%; }
+.cima-lesson-grid-with-toc > .cima-page-toc { grid-row:1; }
+@media (min-width:930px) and (min-height:480px) {
+  .lesson-grid.cima-lesson-grid-with-toc {
+    grid-template-columns:minmax(0,1fr) minmax(185px,22%);
+    gap:clamp(1rem,3vw,2.6rem);
+  }
+  .cima-lesson-grid-with-toc > .cima-page-toc {
+    grid-area:1/2; position:sticky; top:1rem; margin-block:1rem;
+  }
+  .cima-lesson-grid-with-toc > .reading { grid-area:1/1; min-width:0; }
+}
+@media (max-width:929px), (max-height:479px) {
+  .lesson-grid.cima-lesson-grid-with-toc { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .cima-lesson-grid-with-toc > .cima-page-toc { grid-area:1/1; }
+}

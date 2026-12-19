@@ -29,6 +29,7 @@
     node.rel='stylesheet'; node.href=href; document.head.append(node);
   };
   const desktop=matchMedia('(min-width:930px) and (min-height:480px)');
+  const assessmentPage=/^(?:trainer|cima-dec23-practice|cima-mock-.+|.+-pismennaya-trenirovka|mcs-loopline-[ab]|scs-northline-b)\.html$/.test(slug);
   const toc=(entries)=>{
     const aside=el('aside','cima-page-toc');
     const outer=el('details');
@@ -37,7 +38,28 @@
     desktop.addEventListener('change',e=>{outer.open=e.matches;});
     outer.append(el('summary',null,t[3]),nav);
     nav.setAttribute('aria-label',t[3]);
+    const current=()=>{
+      let hash=location.hash;
+      try{ hash=decodeURIComponent(hash); }catch{}
+      for(const a of nav.querySelectorAll('a')){
+        if(hash===a.getAttribute('href')) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      }
+    };
     entries.forEach(([href,label])=>nav.append(link(href,label)));
+    nav.addEventListener('click', event=>{
+      const a=event.target.closest('a[href^="#"]');
+      if(!a || desktop.matches || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      outer.open=false;
+      if(target) requestAnimationFrame(()=>{
+        if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+      });
+    });
+    window.addEventListener('hashchange',current);
+    current();
     aside.append(outer);
     return {aside,nav};
   };
@@ -181,7 +203,7 @@
 
   function chapter(){
     const reader=document.querySelector('main > .reader-body');
-    const old=reader?.querySelector(':scope > .reader-toc');
+    const old=[...(reader?.querySelectorAll(':scope > .reader-toc') || [])].find(x=>x.querySelector('h2:not([id])') || !x.hasAttribute('aria-labelledby') && !x.hasAttribute('aria-label'));
     if(!old) return;
     const entries=[...old.querySelectorAll('a[href^="#"]')].filter(a=>document.getElementById(a.hash.slice(1)))
       .map(a=>[a.getAttribute('href'),a.textContent.trim()]);
@@ -275,6 +297,55 @@
     if(mirrors.length===2) line.prepend(...mirrors);
   }
 
+  function commonPageToc(){
+    const main=document.querySelector('main');
+    if(!main || main.querySelector('.cima-page-toc') || assessmentPage ||
+      main.querySelector('[data-trainer],[data-mock]')) return;
+    const old=main.querySelector('.lesson-grid > .lesson-nav');
+    if(old){
+      const entries=[...old.querySelectorAll('a[href^="#"]')]
+        .map(a=>[a.getAttribute('href'),a.textContent.trim()])
+        .filter(([href,label])=>label && document.getElementById(href.slice(1)));
+      if(entries.length){
+        old.parentElement.classList.add('cima-lesson-grid-with-toc');
+        old.replaceWith(toc(entries).aside);
+        return;
+      }
+    }
+    const anchors=new Map();
+    const seenTargets=new Set();
+    const entries=[];
+    for(const h of main.querySelectorAll('h2')){
+      const slide=h.closest('[data-frame][id]');
+      if(!slide && h.closest('aside,nav,details,[hidden],[aria-hidden="true"],[data-quiz-set]')) continue;
+      const section=h.parentElement.closest('section[id],article[id]');
+      const target=slide || (h.id ? h : (section && !seenTargets.has(section) && section.querySelector('h2')===h ? section : h));
+      if(seenTargets.has(target)) continue;
+      const label=h.textContent.trim().replace(/\s+/g,' ');
+      if(!label) continue;
+      seenTargets.add(target);
+      if(!target.id){
+        const key='cima-toc-'+(h.textContent.trim().normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'') || entries.length+1);
+        const n=(anchors.get(key) || 0)+1;
+        anchors.set(key,n);
+        let id=n>1 ? key+'-'+n : key;
+        while(document.getElementById(id)) id+='-2';
+        target.id=id;
+      }
+      entries.push(['#'+target.id,label]);
+    }
+    if(entries.length===0) return;
+    const aside=toc(entries).aside;
+    const body=el('div','cima-generic-page');
+    const hero=[...main.children].find(node=>
+      !(node instanceof HTMLScriptElement) && node.matches('section.inner,.mat-hero,.hero,.course-hero,.reader-header') && node.querySelector('h1') && !node.querySelector('h2'));
+    const nodes=[...main.children].filter(node=>node!==hero && !(node instanceof HTMLScriptElement));
+    if(!nodes.length) return;
+    nodes[0].before(body);
+    body.append(...nodes);
+    layout(body,aside);
+  }
+
   function run(){
     stylesheet('cima-learning-navigation.css');
     header();
@@ -286,6 +357,7 @@
     if(/^unit-/.test(slug)) unit();
     if(/^course-deck-/.test(slug)) deck();
     if(slug==='case-p3-control-evidence.html') caseEvidence();
+    commonPageToc();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
   else run();
