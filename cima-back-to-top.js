@@ -31,7 +31,7 @@
   css.rel = 'stylesheet';
   css.href = new URL('cima-back-to-top.css', src).href;
   document.head.append(css);
-  document.querySelectorAll('[data-to-top]').forEach(link => link.remove());
+  document.querySelectorAll('[data-to-top], a.cima-reader-up[href="#top"]').forEach(link => link.remove());
   document.body.append(button);
 
   function update() {

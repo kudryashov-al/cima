@@ -367,7 +367,7 @@
     if (!document.querySelector('script[data-cima-back-to-top-loader]')) {
       const top = document.createElement('script');
       top.dataset.cimaBackToTopLoader = '';
-      top.src = new URL('cima-back-to-top.js', src).href;
+      top.src = new URL('cima-back-to-top.js?v=2', src).href;
       document.head.append(top);
     }
     header();
