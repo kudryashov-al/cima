@@ -1,7 +1,8 @@
 'use strict';
 const MockSchedule=(()=>{
- const duration=45*60000;
- function begin(kind,at){const deadline=at+duration;return {kind,index:0,deadline,end:deadline};}
+ const duration=45*60000, perQuestion=90000;
+ function begin(kind,at){const end=at+duration;return {kind,index:0,deadline:kind==='test'?at+perQuestion:end,end};}
+ function advanceTest(slot,at){const index=slot.index+1;return index<30&&at<slot.end?{...slot,index,deadline:Math.min(slot.end,at+perQuestion)}:null;}
  function calculate(input){
   const s=String(input).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/sqrt/gi,'√');
   if(!s||s.length>100||!/^[\d.+*/()%√^-]+$/.test(s))throw Error('expression');
@@ -27,27 +28,24 @@ const MockSchedule=(()=>{
    const points=p>=85?60:Math.ceil((p>=67?lerp(67,85,47,60):p>=53?lerp(53,67,38,47):lerp(0,53,0,38))-1e-9);
    return {percent:p,points:points||0,passed:raw>=79.5};
  }
- return {begin,calculate,scale};
+ return {begin,advanceTest,calculate,scale};
 })();
 if(typeof module==='object') module.exports=MockSchedule;
 if(typeof document!=='undefined') (() => {
  const el=id=>document.getElementById(id);
- let flags=new Set(),slot=null, locked=false, enforceFullscreen=false, protectedPractice=false, events=[], warning=0, moving=false;
+ let slot=null, locked=false, enforceFullscreen=false, protectedPractice=false, events=[], warning=0, moving=false;
+ if(document.currentScript?.src){const layout=document.createElement('link');layout.rel='stylesheet';layout.href=new URL('mock-card-layout.css',document.currentScript.src).href;document.head.append(layout);}
  const make=(tag,txt,parent)=>{const node=document.createElement(tag);node.textContent=txt;parent.append(node);return node;};
  const mixed=el('top').querySelector('p.muted');
- if(mixed)mixed.textContent='Учебный вариант по E2, P2 и F2, не реальный вузовский зачет по P2 и не официальный экзамен CIMA. Свободная тренировка предлагает конструктор записок. В пробной попытке: 45 минут на весь тест, 45 минут на весь кейс, записки в свободной форме.';
+ if(mixed)mixed.textContent='Учебный вариант по E2, P2 и F2, не реальный вузовский зачет по P2 и не официальный экзамен CIMA. Свободная тренировка предлагает конструктор записок. В пробной попытке: 30 вопросов, до 90 секунд на каждый, без возврата к пройденным. На кейс отводится 45 минут; записки пишутся своими словами.';
  el('modehelp').textContent='Без входа и передачи результатов. Пробная попытка восстанавливается в той же вкладке, таймер не останавливается.';
  const nav=make('nav','',el('objective'));
  nav.hidden=true;nav.setAttribute('aria-label','Вопросы теста');
  el('items').before(nav);
- const controls=make('div','',nav);controls.className='actions';
  const button=(txt,root,fn)=>{const b=make('button',txt,root);b.type='button';b.onclick=fn;return b;};
- const prev=button('Назад',controls,()=>go(slot.index-1));
- const forward=button('Вперед',controls,()=>go(slot.index+1));
- const mark=button('Отметить вопрос',controls,()=>{if(blocked('test'))return;flags.has(slot.index)?flags.delete(slot.index):flags.add(slot.index);paint();remember();});
- const questionMap=make('details','',nav);const overview=make('summary','К списку вопросов',questionMap);
- const numbers=make('div','',questionMap);numbers.className='actions';
- const questions=Array.from({length:30},(_,i)=>button(String(i+1),numbers,()=>go(i)));
+ const autoHint=make('p','Выбор сразу фиксирует ответ. Если время истекло, откроется следующий вопрос. Вернуться назад нельзя.',nav);
+ autoHint.className='muted';
+ const overview=make('p','',nav);overview.className='muted';
  const free=make('div','',el('written').parentElement);free.hidden=true;el('written').after(free);
  const heading=el('written').parentElement.querySelector('h3'), guidance=el('written').parentElement.querySelector('p');
  const legacyTitle=heading.textContent,legacyText=guidance.textContent;
@@ -69,9 +67,10 @@ if(typeof document!=='undefined') (() => {
   });
  }
  function blocked(kind){const shown=slot;reconcile();return !enabled()||locked||slot!==shown||slot.kind!==kind;}
- function go(i){if(blocked('test')||i<0||i>=30)return;slot.index=i;paint();remember();const legend=el('item'+i).querySelector('legend');legend.tabIndex=-1;legend.focus();}
+ function focusQuestion(){const legend=el('item'+slot.index)?.querySelector('legend');if(legend){legend.tabIndex=-1;legend.focus();}}
+ function lockQuestion(index){const field=el('item'+index);if(field)field.disabled=true;}
 
- const storageKey='cima-practice-management-mock-v3:'+location.pathname;
+ const storageKey='cima-practice-management-mock-v4:'+location.pathname;
  const baseStart=start, baseCase=openCase, baseFinish=finish, baseTick=tick;
  function active(){return phase==='test'||phase==='case';}
  function enabled(){return mode==='mock'&&active();}
@@ -80,14 +79,14 @@ if(typeof document!=='undefined') (() => {
   try{
    if(!enabled()||!slot){sessionStorage.removeItem(storageKey);return;}
    const answers=Array.from(document.querySelectorAll('#items input:checked,#numbers input,#written select,#case textarea[id^="mock-response-"]')).filter(x=>x.id).map(x=>[x.id,x.type==='radio'?true:x.value]);
-   sessionStorage.setItem(storageKey,JSON.stringify({slot,set,memoKeys,answers,events,warning,flags:[...flags]}));
+   sessionStorage.setItem(storageKey,JSON.stringify({slot,set,memoKeys,answers,events,warning}));
   }catch{}
  }
  function log(tag){if(events.length<500)events.push({tag,at:Date.now()});el('mockJournalCount').textContent='Событий в этой попытке: '+events.length+'.';remember();}
  function restore(){
   let v;
   try{v=JSON.parse(sessionStorage.getItem(storageKey)||'null');}catch{return;}
-  if(!v||!Array.isArray(v.set)||v.set.length!==30||!v.slot||!['test','case'].includes(v.slot.kind))return;
+  if(!v||!Array.isArray(v.set)||v.set.length!==30||!v.slot||!['test','case'].includes(v.slot.kind)||!Number.isInteger(v.slot.index)||v.slot.index<0||v.slot.index>=30||!Number.isFinite(v.slot.deadline)||!Number.isFinite(v.slot.end))return;
   moving=true;baseStart('mock');mountWritten();set=v.set;memoKeys=v.memoKeys;slot=v.slot;events=v.events||[];warning=v.warning||0;
   el('items').innerHTML=set.map(itemHTML).join('');
   el('written').querySelectorAll('select').forEach(x=>{
@@ -95,7 +94,8 @@ if(typeof document!=='undefined') (() => {
    x.replaceChildren(new Option('Выберите формулировку',''),...memoKeys[Number(id[1])][Number(id[2])].map((o,j)=>new Option(o.label,String(j))));
   });
   (v.answers||[]).forEach(([id,value])=>{const x=el(id);if(x){if(x.type==='radio')x.checked=!!value;else x.value=value;}});
-  flags=new Set(v.flags||[]);if(slot.kind==='case')baseCase(true);
+  if(slot.kind==='case'){for(let i=0;i<30;i++)lockQuestion(i);baseCase(true);}
+  else for(let i=0;i<slot.index;i++)lockQuestion(i);
   locked=document.fullscreenEnabled&&!document.fullscreenElement;enforceFullscreen=!!document.fullscreenElement;
   moving=false;log('reload');paint();reconcile();
  }
@@ -105,21 +105,9 @@ if(typeof document!=='undefined') (() => {
   nav.hidden=!test; free.hidden=!writtenMock;el('written').hidden=writtenMock;
   heading.textContent=writtenMock?'Письменные ответы':legacyTitle;
   guidance.textContent=writtenMock?'Напишите три короткие записки своими словами. Автоматически проверяются только расчеты и тест. Записки оцениваются отдельно по критериям после завершения.':legacyText;
-  if(test){
-   const done=el('items').querySelectorAll('input:checked').length;
-   overview.textContent='К списку вопросов · отвечено '+done+' из 30 · отмечено '+flags.size;
-   prev.disabled=slot.index===0;forward.disabled=slot.index===29;
-   mark.textContent=flags.has(slot.index)?'Снять отметку':'Отметить вопрос';
-   mark.setAttribute('aria-pressed',String(flags.has(slot.index)));
-   questions.forEach((q,i)=>{
-    const checked=!!el('item'+i).querySelector('input:checked'), flag=flags.has(i);
-    q.textContent=(i+1)+(flag?' ⚑':checked?' ✓':'');
-    q.setAttribute('aria-label','Вопрос '+(i+1)+(checked?', есть ответ':', без ответа')+(flag?', отмечен':''));
-    if(i===slot.index){q.classList.add('primary');q.setAttribute('aria-current','step');}
-    else {q.classList.remove('primary');q.removeAttribute('aria-current');}
-   });
-  }
-  el('next').textContent=mock?'Завершить тест и перейти к кейсу':'Перейти к кейсу';
+  if(test){const done=el('items').querySelectorAll('input:checked').length;overview.textContent='Дано ответов: '+done+' из 30.';}
+  el('next').hidden=!!test;
+  el('next').textContent='Перейти к кейсу';
   el('finish').textContent=mock?'Завершить кейс':'Завершить попытку';
   el('mockTools').hidden=!active();
   el('mockReturn').hidden=!locked||!guarded();
@@ -197,17 +185,21 @@ if(typeof document!=='undefined') (() => {
  function step(at){
   if(!slot||moving)return;
   moving=true;if(dialog.open)dialog.close();
-  const from=slot.kind;slot=null;
-  if(from==='test'){baseCase(true);slot=MockSchedule.begin('case',at);}
-  else timedFinish();
+  const from=slot;slot=null;
+  if(from.kind==='test'){
+   lockQuestion(from.index);
+   slot=MockSchedule.advanceTest(from,at);
+   if(!slot){baseCase(true);slot=MockSchedule.begin('case',at);}
+  }else timedFinish();
   moving=false;paint();remember();
+  if(slot?.kind==='test'&&!locked)focusQuestion();
  }
  function reconcile(){
   if(moving)return;
-  for(let i=0;enabled()&&slot&&Date.now()>=slot.deadline&&i<2;i++)step(slot.deadline);
+  for(let i=0;enabled()&&slot&&Date.now()>=slot.deadline&&i<31;i++)step(slot.deadline);
   if(!enabled()||!slot)return;
   const t=Math.max(0,Math.ceil((slot.deadline-Date.now())/1000));
-  el('time').textContent=(slot.kind==='test'?'До конца теста ':'До конца кейса ')+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  el('time').textContent=(slot.kind==='test'?'На вопрос ':'До конца кейса ')+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
  }
  async function fullscreen(){
   if(!document.fullscreenEnabled||typeof document.documentElement.requestFullscreen!=='function'){enforceFullscreen=false;locked=false;paint();el('mockNote').textContent='Этот браузер не поддерживает полноэкранный режим. Таймер остается активным.';return;}
@@ -217,7 +209,7 @@ if(typeof document!=='undefined') (() => {
  }
  start=function(m){
   if(enabled()){el('mockNote').textContent='Пробная попытка уже идет. Сначала завершите ее.';return;}
-  slot=null;flags=new Set();locked=false;enforceFullscreen=false;events=[];warning=0;el('mockJournalCount').textContent='';el('mockNote').textContent='';
+  slot=null;locked=false;enforceFullscreen=false;events=[];warning=0;el('mockJournalCount').textContent='';el('mockNote').textContent='';
   moving=true;baseStart(m);moving=false;
   protectedPractice=m==='practice'&&!!el('practiceGuard')?.checked;
   if(m==='mock'){mountWritten();slot=MockSchedule.begin('test',Date.now());}
@@ -226,9 +218,8 @@ if(typeof document!=='undefined') (() => {
  };
  openCase=function(automatic){
   if(!enabled()){if(!locked){baseCase(automatic);paint();}return;}
-  if(blocked('test'))return;
-  const count=el('items').querySelectorAll('input:checked').length;
-  confirmStep('После перехода к кейсу вернуться к тесту нельзя. Без ответа: '+(30-count)+' из 30.',()=>{if(!blocked('test'))step(Date.now());});
+  // Timed test moves to the case only after the thirtieth question.
+  reconcile();
  };
  finish=function(automatic){
   if(!enabled()){if(locked)return;const before=phase;baseFinish(automatic);if(before!=='done'&&phase==='done'){el('calcPanel').hidden=true;paint();report();}return;}
@@ -272,6 +263,28 @@ if(typeof document!=='undefined') (() => {
   if(!enabled()||!slot||!e.target.closest('#objective,#case'))return;
   if(locked||Date.now()>=slot.deadline){e.preventDefault();e.stopImmediatePropagation();reconcile();}
  },true);
+ // In the timed test arrows only move focus; a click, Space or Enter submits once.
+ const radioSelector='input[type=radio]';
+ const currentRadio=input=>slot?.kind==='test'&&input.matches(radioSelector)&&input.closest('fieldset')===el('item'+slot.index);
+ el('items').addEventListener('keydown',e=>{
+  const input=e.target;if(!enabled()||!currentRadio(input))return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)input.click();return;}
+  if(!['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  const fields=[...input.closest('fieldset').querySelectorAll(radioSelector)], pos=fields.indexOf(input);
+  const i=e.key==='Home'?0:e.key==='End'?fields.length-1:(pos+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+fields.length)%fields.length;
+  fields[i]?.focus();
+ });
+ el('items').addEventListener('click',e=>{
+  const input=e.target;
+  if(!enabled()||!input.matches(radioSelector))return;
+  const now=Date.now();
+  if(!currentRadio(input)||locked||dialog.open||e.detail>1||now>=slot.deadline){
+   e.preventDefault();if(slot&&now>=slot.deadline)setTimeout(reconcile,0);return;
+  }
+  if(!input.checked)return;
+  step(now);reconcile();
+ });
  document.addEventListener('input',e=>{if(e.target.closest('#objective,#case'))remember();});
  document.addEventListener('change',e=>{if(e.target.closest('#objective,#case')){if(enabled())paint();remember();}});
  setInterval(()=>tick(),200);

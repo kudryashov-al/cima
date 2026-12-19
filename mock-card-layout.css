@@ -1,0 +1,21 @@
+/* Keep mock question headings inside the card while preserving fieldset/legend semantics. */
+#objective #items > fieldset {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+#objective #items > fieldset > legend {
+  float: left;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 0 0 .5rem;
+  padding: 0;
+}
+#objective #items > fieldset > legend + .choice { clear: both; }
+#objective #items .choice {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+#objective #items .choice > input { flex: none; margin-inline-end: 0; }
+#objective #items .choice > label { flex: 1; min-inline-size: 0; }
+
