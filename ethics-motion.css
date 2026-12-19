@@ -16,3 +16,10 @@
 @keyframes spot{0%,65%,100%{background:#392e26}15%,34%{background:#744826}}
 @media(max-width:700px){.ethical-path,.ethics-quiz{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.motion-flow div,.motion-track::before{animation:none}.motion-toggle{display:none}}
+
+/* Keep exercise titles in the card without losing the fieldset's accessible name. */
+.ethics [data-ethics-case] { min-inline-size: 0; overflow-wrap: anywhere; }
+.ethics [data-ethics-case] .ethics-case-title { margin: 0 0 .75rem; font-size: 1.1rem; line-height: 1.35; }
+.ethics [data-ethics-case] label { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .5rem; align-items: start; }
+.ethics [data-ethics-case] label input { margin: .35em 0 0; }
+.ethics [data-ethics-case] .ethics-result:empty { min-height: 0; margin-block: 0; }

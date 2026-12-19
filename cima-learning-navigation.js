@@ -348,6 +348,12 @@
 
   function run(){
     stylesheet('cima-learning-navigation.css');
+    if (!document.querySelector('script[data-cima-back-to-top-loader]')) {
+      const top = document.createElement('script');
+      top.dataset.cimaBackToTopLoader = '';
+      top.src = new URL('cima-back-to-top.js', src).href;
+      document.head.append(top);
+    }
     header();
     if(/^(costs|budgets|decisions|risk)\.html$/.test(slug)) p1Routes();
     f2();

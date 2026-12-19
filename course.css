@@ -60,3 +60,76 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 .cima-course-home .sectionIntro,.cima-course-home .locale-note,.cima-course-home .lead{font-size:clamp(1rem,.94rem + .28vw,1.16rem);line-height:1.65}
 
 .cima-slide-worked{padding:.65rem .8rem;border-inline-start:.25rem solid #628f77;background:#f1f7f4;color:#233c34;line-height:1.5}
+
+/* Presentation text should reflow inside the slide, not past its border. */
+@media screen {
+  .lesson-stage .lesson-frame,
+  .mat-content[data-presentation] .mat-slide {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .lesson-stage .lesson-frame > *,
+  .mat-content[data-presentation] .mat-slide-inner > * {
+    min-inline-size: 0;
+  }
+  .lesson-stage .lesson-frame:not(.with-exhibit):not(.deck-cover-frame) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson-stage .lesson-frame.with-exhibit {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .lesson-stage .deck-cover-frame:not(.with-exhibit) {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+  .lesson-stage .lesson-frame .exhibit-table table {
+    table-layout: fixed;
+    max-inline-size: 100%;
+  }
+  .lesson-stage .lesson-frame .exhibit-table :is(th, td),
+  .mat-content[data-presentation] .mat-bartext strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .mat-content[data-presentation] .mat-bartext > * {
+    min-inline-size: 0;
+  }
+}
+@media screen and (max-width: 770px) {
+  .lesson-stage .lesson-frame.with-exhibit,
+  .lesson-stage .lesson-frame.deck-cover-frame:not(.with-exhibit),
+  .ethics-slide .ethics-slide-layout.has-figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Use the available reading width on CIMA level and subject overview pages. */
+@media screen {
+  main .cima-page-layout:has(.level-papers, .cima-module-detail) > .cima-generic-page > .wrap {
+    inline-size: 100%;
+  }
+  main .level-grid.level-papers {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  main .level-grid.level-papers > article {
+    flex: 1 1 min(100%, 15rem);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  main .level-grid.level-papers > article :is(h3, p, .level-label),
+  main:has(.level-papers, .cima-module-detail) > .inner h1 {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  main .level-grid.level-papers > article .button {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  main .cima-page-layout:has(.level-papers, .cima-module-detail) > .cima-page-toc {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+}
