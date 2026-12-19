@@ -29,7 +29,7 @@
     node.rel='stylesheet'; node.href=href; document.head.append(node);
   };
   const desktop=matchMedia('(min-width:930px) and (min-height:480px)');
-  const assessmentPage=/^(?:trainer|cima-dec23-practice|cima-mock-.+|.+-pismennaya-trenirovka|mcs-loopline-[ab]|scs-northline-b)\.html$/.test(slug);
+  const assessmentPage=/^(?:trainer|cima-dec23-practice|cima-mock-.+|.+-pismennaya-trenirovka|mcs-loopline-[ab]|scs-northline-b|(?:mcs|ocs|scs)-written-(?:practice|review)(?:-b)?)\.html$/.test(slug);
   const toc=(entries)=>{
     const aside=el('aside','cima-page-toc');
     const outer=el('details');
@@ -100,6 +100,22 @@
       });
     }
     if(changed) stylesheet('cima-release-menu.css');
+  }
+
+  function alignEthicsMenu(){
+    // Keep direct theory links in learning content; the global Library opens
+    // the same ethics landing page in any language.
+    for(const panel of document.querySelectorAll('.head .nav .cima-menupanel')){
+      const links=[...panel.querySelectorAll(':scope > a')].filter(a=>
+        ['./ethics.html','./ethics-theory.html'].includes(a.getAttribute('href')));
+      if(!links.some(a=>a.getAttribute('href')==='./ethics-theory.html')) continue;
+      const portal=links.find(a=>a.getAttribute('href')==='./ethics.html') || links[0];
+      if(portal!==links[0]) links[0].before(portal);
+      portal.setAttribute('href','./ethics.html');
+      if(location.pathname.endsWith('/ethics.html')) portal.setAttribute('aria-current','page');
+      else portal.removeAttribute('aria-current');
+      for(const a of links) if(a!==portal) a.remove();
+    }
   }
 
   function p1Routes(){
@@ -355,6 +371,7 @@
       document.head.append(top);
     }
     header();
+    alignEthicsMenu();
     if(/^(costs|budgets|decisions|risk)\.html$/.test(slug)) p1Routes();
     f2();
     e3();

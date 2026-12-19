@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product mix under capacity constraints | P1 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/en/case-p1-optimal-mix.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><script src="../study-copy.js" defer></script><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css">
+<link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-p1-optimal-mix.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-p1-optimal-mix.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-p1-optimal-mix.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-p1-optimal-mix.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-p1-optimal-mix.html"></head><body><a class="skip" href="#main">Skip to content</a><header class="head cima-case-head" id="top"><div class="wrap mast"><a class="brand" href="./"><span>Study <b>CIMA</b></span><small>Alexander Kudryashov</small></a><nav class="nav" aria-label="Main navigation"><details class="cima-menugroup" name="cima-menu"><summary>CIMA levels</summary><div class="cima-menupanel"><a href="./cima-operational.html">Operational · E1, P1, F1</a><a href="./cima-management.html">Management · E2, P2, F2</a><a href="./cima-strategic.html">Strategic · E3, P3, F3</a></div></details><a href="./start.html">How to study</a><details class="cima-menugroup" name="cima-menu"><summary>Library</summary><div class="cima-menupanel"><a href="./materials.html">All materials</a><a href="./videos.html">Video lectures</a><a href="./ethics-theory.html">Ethics</a><a href="./slides.html">Slides</a><a href="./resources.html">Sources</a></div></details><a href="./trainer.html">Practice tests</a></nav></div><nav class="wrap course-locale cima-case-context" aria-label="Case language"><a href="../case-p1-optimal-mix.html" lang="ru" hreflang="ru">Русский</a><a href="../en/case-p1-optimal-mix.html" lang="en" hreflang="en" aria-current="page">English</a><a href="../zh/case-p1-optimal-mix.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../vi/case-p1-optimal-mix.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav><nav class="wrap cima-case-context" aria-label="Case navigation"><a class="cima-case-return" href="./cima-p1.html">← Back to P1</a><a href="./unit-p1.html">Study unit P1</a><a href="./cima-cases.html">Case bank</a></nav></header><main id="main" class="wrap" data-study-material><section id="en" lang="en" aria-labelledby="en-h"><h1 id="en-h">Product mix under capacity constraints</h1><p>Author-written exercise. It is not an official AICPA &amp; CIMA exam question or mock exam.</p><h2>Building the production plan</h2>
+<p>With one scarce resource, rank products by contribution per unit of
+that resource, not by contribution per product. Allocate capacity in
+that order, subject to demand. This rule assumes constant unit
+contribution and resource use, with no other restriction that changes
+the choice.</p>
+<p>With two scarce resources, each plan must satisfy both capacity
+limits. With two products, plot the feasible region and evaluate the
+objective at each corner. Check intersections against all constraints.
+When adjacent corners give the same maximum, every point on the segment
+joining them is also optimal. Units in this case are indivisible and the
+linear optimum happens to be integer. In general, rounding a fractional
+optimum does not guarantee an optimal feasible plan.</p>
+<h2>Scenario</h2>
+<p>A manufacturer makes racks A and trolleys B. Contribution is RUB 70
+per rack and RUB 90 per trolley. There is no minimum output. Demand for
+racks exceeds capacity; at most 50 trolleys can be sold. Fixed costs are
+unchanged.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Work centre</th>
+<th style="text-align: right;" scope="col">Rack A</th>
+<th style="text-align: right;" scope="col">Trolley B</th>
+<th style="text-align: right;" scope="col">Hours available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Work centre">1</td>
+<td style="text-align: right;" data-label="Rack A">1 h</td>
+<td style="text-align: right;" data-label="Trolley B">2 h</td>
+<td style="text-align: right;" data-label="Hours available">120 h</td>
+</tr>
+<tr class="even">
+<td data-label="Work centre">2</td>
+<td style="text-align: right;" data-label="Rack A">2 h</td>
+<td style="text-align: right;" data-label="Trolley B">1 h</td>
+<td style="text-align: right;" data-label="Hours available">120 h</td>
+</tr>
+</tbody>
+</table>
+<h2>Requirements</h2>
+<ol type="1">
+<li>Find the best mix when only the first work centre and demand limit
+output.</li>
+<li>Add the second capacity limit. Formulate the model, evaluate its
+feasible corners and recommend a production plan with its
+contribution.</li>
+</ol>
+<details class="panel"><summary>Show worked answer</summary><p>Let x be racks and y be trolleys. Maximise 70x + 90y. With centre 1
+alone, a rack earns RUB 70 per hour and a trolley earns RUB 45. The plan
+makes 120 racks for RUB 8,400. It would use 240 hours at centre 2, so it
+is not feasible when that limit applies.</p>
+<p>The full model requires x + 2y ≤ 120, 2x + y ≤ 120, y ≤ 50, x ≥ 0 and
+y ≥ 0. At the intersection, x + 2y = 120 and 2x + y = 120. Subtraction
+gives x = y; both are 40. This also satisfies the demand limit.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Feasible corner (x, y)</th>
+<th style="text-align: right;" scope="col">Contribution, RUB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Feasible corner (x, y)">(0, 0)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">0</td>
+</tr>
+<tr class="even">
+<td data-label="Feasible corner (x, y)">(60, 0)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">4,200</td>
+</tr>
+<tr class="odd">
+<td data-label="Feasible corner (x, y)">(40, 40)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">6,400</td>
+</tr>
+<tr class="even">
+<td data-label="Feasible corner (x, y)">(20, 50)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">5,900</td>
+</tr>
+<tr class="odd">
+<td data-label="Feasible corner (x, y)">(0, 50)</td>
+<td style="text-align: right;" data-label="Contribution, RUB">4,500</td>
+</tr>
+</tbody>
+</table>
+<p>Make 40 racks and 40 trolleys for <strong>RUB 6,400</strong>. Both
+work centres run at capacity; the market could take 10 more trolleys,
+but there are no hours left to make them.</p>
+</details><h3>Self-check</h3><p>Why does the ranking based on the first work centre no longer
+prescribe the production plan?</p>
+<details><summary>Show answer</summary><p>The rack contributes more per hour at the first centre (RUB 70 versus
+RUB 45), but less at the second (RUB 35 versus RUB 90). Neither ratio
+reflects both capacity limits on its own.</p>
+</details><h3 id="extra-capacity-en">Extension: should the company buy six extra hours?</h3>
+<p>In the original case, the company can buy six extra hours at just one work centre. The price is RUB 30 per hour, so the package costs RUB 180. The company can also decline. Demand and unit contributions are unchanged. Which option produces the highest contribution after paying for the hours?</p>
+<details><summary>Show the capacity decision</summary><p>For each option, raise the relevant capacity limit to 126 hours and solve the simultaneous equations again. Check demand and integer feasibility. Both solutions reach the upper bound: contribution can be written as (110/3) × (x + 2y) + (50/3) × (2x + y), so it cannot exceed the value obtained when both capacities are fully used.</p><p><strong>Extra hours at centre 1:</strong> 38 racks and 44 trolleys produce RUB 6,620. After paying, RUB 6,440 remains, which is RUB 40 more than the base plan.</p><p><strong>Extra hours at centre 2:</strong> 44 racks and 38 trolleys produce RUB 6,500. After paying, RUB 6,320 remains, which is RUB 80 less than the base plan.</p><p><strong>Decision:</strong> buy the hours at centre 1. The gain before paying is RUB 220 for this specific package. At 15 additional hours at centre 1, trolley output reaches its demand cap of 50 units. Further expansion of that centre adds no contribution with the other conditions unchanged. For any other package, including a small one, recheck the feasible integer production plan.</p></details>
+</section><h2>Sources</h2><ul><li><a href="https://kudryashov-al.ru/cima/case-p1-optimal-mix.html">AICPA &amp; CIMA Operational Level Examination Blueprint 2026/27, P1C 3(c)–(d), p. https://kudryashov-al.ru/cima/case-p1-optimal-mix.html</a></li><li><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=39">AICPA &amp; CIMA Operational Level Examination Blueprint 2027/28, P1C 3(c)–(d), p. 39</a></li><li><a href="https://assets.ctfassets.net/rb9cdnjh59cm/3refqwO2Li0jmeeRwGXTPc/638cac5832f8e05193270cc77986cfc2/operational-level-exam-blueprints-2026-2027.pdf#page=39">AICPA &amp; CIMA Operational Level Examination Blueprint 2026/27, P1C 3(c)–(d), p. 39</a></li></ul></main><footer><div class="wrap">© 2026 Alexander Kudryashov. Independent learning site.</div></footer></body></html>

@@ -68,6 +68,60 @@ backup.id = 'backup-draft';
 backup.textContent = 'Download draft';
 $('next').after(backup);
 
+// Keep forward confirmation in the training page. Native browser dialogs can
+// be suppressed, and an open native dialog pauses the on-screen timer.
+const confirmLabels = ['Stay on this section', 'Continue'];
+const blockPrompt = document.createElement('dialog');
+blockPrompt.setAttribute('aria-labelledby', 'loopline-confirm-message');
+Object.assign(blockPrompt.style, {
+  maxInlineSize: 'min(34rem, calc(100% - 2rem))', boxSizing: 'border-box',
+  margin: 'auto', padding: '1rem', border: '1px solid #d9d1c3',
+  borderRadius: '.65rem', background: '#fffdf8', color: '#282720'
+});
+const blockMessage = document.createElement('p');
+blockMessage.id = 'loopline-confirm-message';
+blockMessage.textContent = 'Move on? You cannot return to this section.';
+const blockActions = document.createElement('div');
+blockActions.className = 'actions';
+const stay = document.createElement('button');
+stay.type = 'button';
+stay.className = 'secondary';
+stay.textContent = confirmLabels[0];
+const continueBlock = document.createElement('button');
+continueBlock.type = 'button';
+continueBlock.textContent = confirmLabels[1];
+blockActions.append(stay, continueBlock);
+blockPrompt.append(blockMessage, blockActions);
+$('run').append(blockPrompt);
+let pendingAdvance = null, advancing = false;
+function closeBlockPrompt(returnFocus = false) {
+  pendingAdvance = null;
+  if (blockPrompt.open && typeof blockPrompt.close === 'function') blockPrompt.close();
+  else blockPrompt.removeAttribute('open');
+  if (returnFocus && !$('next').disabled) $('next').focus({preventScroll: true});
+}
+stay.addEventListener('click', () => closeBlockPrompt(true));
+blockPrompt.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeBlockPrompt(true);
+});
+continueBlock.addEventListener('click', () => {
+  if (!pendingAdvance || advancing) return;
+  const {phase, deadline} = pendingAdvance;
+  advancing = true;
+  closeBlockPrompt();
+  void mutate(() => {
+    if (st.phase !== phase || st.deadline !== deadline) return;
+    const now = Date.now();
+    if (advanceExpired(now)) return;
+    st.phase += 1;
+    st.deadline = st.phase === review ? 0 : now + slot;
+    $('update').textContent = '';
+    save(); render(); focusStage();
+  }).finally(() => { advancing = false; });
+});
+
+
 function confirmCurrent() {
   if (stale) return false;
   if (retains) {
@@ -80,6 +134,7 @@ function confirmCurrent() {
       for (const id of ['begin', 'next', 'restart', 'download']) $(id).disabled = true;
       $('answer').readOnly = true;
       backup.textContent = 'Download this tab’s text';
+      closeBlockPrompt();
       return false;
     }
   }
@@ -153,6 +208,7 @@ function updateClock() {
 }
 
 function render() {
+  if (pendingAdvance && (st.phase !== pendingAdvance.phase || st.deadline !== pendingAdvance.deadline)) closeBlockPrompt();
   $('intro').hidden = st.phase !== 0;
   $('run').hidden = st.phase < 1 || st.phase > n;
   $('review').hidden = st.phase !== review;
@@ -196,19 +252,18 @@ $('answer').addEventListener('input', () => {
   });
 });
 $('next').addEventListener('click', () => {
-  if (!confirmCurrent() || st.phase < 1 || st.phase > n) return;
+  if (pendingAdvance || advancing || !confirmCurrent() || st.phase < 1 || st.phase > n) return;
   const phase = st.phase, deadline = st.deadline;
   if (Date.now() >= deadline) { updateClock(); return; }
-  const approved = window.confirm('Move on? You cannot return to this section.');
-  void mutate(() => {
-    if (st.phase !== phase || st.deadline !== deadline) return;
-    const now = Date.now();
-    if (advanceExpired(now) || !approved) return;
-    st.phase += 1;
-    st.deadline = st.phase === review ? 0 : now + slot;
-    $('update').textContent = '';
-    save(); render(); focusStage();
-  });
+  pendingAdvance = {phase, deadline};
+  continueBlock.textContent = phase === n ? 'Finish and open review' : confirmLabels[1];
+  if (typeof blockPrompt.showModal === 'function') {
+    try { blockPrompt.showModal(); }
+    catch { blockPrompt.setAttribute('open', ''); }
+  } else {
+    blockPrompt.setAttribute('open', '');
+  }
+  stay.focus();
 });
 $('restart').addEventListener('click', () => {
   if (!confirmCurrent() || st.phase !== review) return;
