@@ -19,3 +19,18 @@
   .cima-reader-common .cima-reader-up span:last-child { display: none; }
   .cima-reader-common>.footer { padding-block-end: 3.2rem; }
 }
+
+/* Russian theory reading sequence. These classes are not used by trainers. */
+.cima-reader-common .reader-intro,
+.cima-reader-common .reader-summary {
+  border-inline-start: 3px solid #596f8b;
+  padding-inline-start: clamp(.75rem, 2.2vw, 1.2rem);
+}
+.cima-reader-common .reader-intro { margin-block: 0 1.35rem; }
+.cima-reader-common .reader-summary { margin-block: 2rem 1.6rem; }
+.cima-reader-common .reader-summary h2 { margin-block-start: 0; }
+.cima-reader-common .reader-summary p { margin-block-end: .15rem; }
+.cima-reader-common .reader-related > aside { margin-block: .8rem 1.1rem; }
+.cima-reader-common .reader-related h3 { margin-block: 0 .5rem; }
+.cima-reader-common .reader-body { overflow-wrap: break-word; }
+.cima-reader-common .reader-body [id] { scroll-margin-top: 5rem; }
