@@ -146,7 +146,7 @@ function updateClock() {
   const notice = st.deadline + ':' + threshold;
   if (remaining > 0 && threshold && warning !== notice && !document.hidden) {
     warning = notice;
-    $('update').textContent = threshold === 1 ? 'До конца блока не больше минуты.' : 'До конца блока не больше пяти минут.';
+    $('update').textContent = threshold === 1 ? 'До конца блока осталось не больше минуты.' : 'До конца блока осталось не больше пяти минут.';
   }
   if (now >= st.deadline && !ticking) {
     ticking = true;
