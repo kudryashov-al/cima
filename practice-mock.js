@@ -82,7 +82,7 @@ if(typeof document!=='undefined') (() => {
    sessionStorage.setItem(storageKey,JSON.stringify({slot,set,memoKeys,answers,events,warning}));
   }catch{}
  }
- function log(tag){if(events.length<500)events.push({tag,at:Date.now()});el('mockJournalCount').textContent='Событий в этой попытке: '+events.length+'.';remember();}
+ function log(tag){if(events.length<500)events.push({tag,at:Date.now()});el('mockJournalCount').textContent='Событий за попытку: '+events.length+'.';remember();}
  function restore(){
   let v;
   try{v=JSON.parse(sessionStorage.getItem(storageKey)||'null');}catch{return;}
@@ -104,7 +104,7 @@ if(typeof document!=='undefined') (() => {
   [...el('items').querySelectorAll(':scope > fieldset')].forEach((x,i)=>x.hidden=!!test&&i!==slot.index);
   nav.hidden=!test; free.hidden=!writtenMock;el('written').hidden=writtenMock;
   heading.textContent=writtenMock?'Письменные ответы':legacyTitle;
-  guidance.textContent=writtenMock?'Напишите три короткие записки своими словами. Автоматически проверяются только расчеты и тест. Записки оцениваются отдельно по критериям после завершения.':legacyText;
+  guidance.textContent=writtenMock?'Напишите три короткие записки своими словами. Тренажер проверит ответы на тест и расчеты. Записки проверяются отдельно по указанным критериям после завершения попытки.':legacyText;
   if(test){const done=el('items').querySelectorAll('input:checked').length;overview.textContent='Дано ответов: '+done+' из 30.';}
   el('next').hidden=!!test;
   el('next').textContent='Перейти к кейсу';
