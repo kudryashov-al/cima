@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PERT: how the critical path changes | E2 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/en/case-e2-pert-critical-path.html"><link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-e2-pert-critical-path.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-e2-pert-critical-path.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-e2-pert-critical-path.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-e2-pert-critical-path.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-e2-pert-critical-path.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css"><script src="../study-copy.js" defer></script><script src="../cima-management-case-language.js" defer></script><meta name="description" content="Author-created E2 practice case with a scenario, worked answer and self-check."></head><body><a class="skip" href="#main">Skip to content</a><header id="top" class="head cima-case-head"><div class="wrap mast"><a class="brand" href="./"><span>Study <b>CIMA</b></span><small>Alexander Kudryashov</small></a><nav class="nav" aria-label="Main navigation"><details class="cima-menugroup" name="cima-menu"><summary>CIMA levels</summary><div class="cima-menupanel"><a href="./cima-operational.html">Operational · E1, P1, F1</a><a href="./cima-management.html">Management · E2, P2, F2</a><a href="./cima-strategic.html">Strategic · E3, P3, F3</a></div></details><a href="./start.html">How to study</a><details class="cima-menugroup" name="cima-menu"><summary>Library</summary><div class="cima-menupanel"><a href="./materials.html">All materials</a><a href="./videos.html">Video lectures</a><a href="./ethics-theory.html">Ethics</a><a href="./slides.html">Slides</a><a href="./resources.html">Sources</a></div></details><a href="./trainer.html">Practice tests</a></nav></div><nav class="wrap cima-case-context" aria-label="Case navigation"><a href="./cima-e2.html" class="cima-case-return">← Back to E2</a><a href="./theory-e2.html#e2c-pert">Chapter E2</a><a href="./cima-cases-mcs.html">Case bank</a></nav><nav class="wrap course-locale" id="case-language" aria-label="Case language"><a data-case-locale="ru" lang="ru" hreflang="ru" href="../case-e2-pert-critical-path.html" aria-label="Русский">RU</a> <a data-case-locale="en" lang="en" hreflang="en" href="./case-e2-pert-critical-path.html" aria-label="English" aria-current="page">EN</a> <a data-case-locale="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/case-e2-pert-critical-path.html" aria-label="简体中文">ZH</a> <a data-case-locale="vi" lang="vi" hreflang="vi" href="../vi/case-e2-pert-critical-path.html" aria-label="Tiếng Việt">VI</a> </nav></header><main class="wrap" id="main" data-study-material><p class="tag">Management level · E2</p><h1>PERT: how the critical path changes</h1><p>Author-created practice case. Not an official AICPA &amp; CIMA exam question.</p><h2>Scenario</h2><p>A company is introducing barcode tracking in its warehouse. The team first documents current operations (A). It then configures data exchange (B) and tests scanners in the receiving areas (C) in parallel. Final testing (D) starts after both activities are complete. The team has enough resources to carry out B and C concurrently.</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Activity</th>
+<th style="text-align: right;">Optimistic estimate, days</th>
+<th style="text-align: right;">Most likely estimate, days</th>
+<th style="text-align: right;">Pessimistic estimate, days</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Activity">A. Document current operations</td>
+<td style="text-align: right;" data-label="Optimistic estimate, days">1</td>
+<td style="text-align: right;" data-label="Most likely estimate, days">2</td>
+<td style="text-align: right;" data-label="Pessimistic estimate, days">3</td>
+</tr>
+<tr class="even">
+<td data-label="Activity">B. Configure data exchange</td>
+<td style="text-align: right;" data-label="Optimistic estimate, days">4</td>
+<td style="text-align: right;" data-label="Most likely estimate, days">5</td>
+<td style="text-align: right;" data-label="Pessimistic estimate, days">6</td>
+</tr>
+<tr class="odd">
+<td data-label="Activity">C. Test scanners</td>
+<td style="text-align: right;" data-label="Optimistic estimate, days">3</td>
+<td style="text-align: right;" data-label="Most likely estimate, days">4</td>
+<td style="text-align: right;" data-label="Pessimistic estimate, days">5</td>
+</tr>
+<tr class="even">
+<td data-label="Activity">D. Perform final testing</td>
+<td style="text-align: right;" data-label="Optimistic estimate, days">1</td>
+<td style="text-align: right;" data-label="Most likely estimate, days">2</td>
+<td style="text-align: right;" data-label="Pessimistic estimate, days">3</td>
+</tr>
+</tbody>
+</table>
+<p>After inspecting the warehouse, the team finds that in the worst-case scenario the scanner team will have to wait for replacement scanners and repeat its tests. The pessimistic estimate for C rises from 5 to 17 working days; the other two estimates are unchanged.</p>
+<ol type="1">
+<li>Use PERT to calculate each activity’s duration and find the critical path before the inspection.</li>
+<li>Recalculate the project schedule after revising the estimate for C. Which risk should be addressed first? Would speeding up B alone shorten the project?</li>
+</ol>
+<details class="panel"><summary>Show worked solution</summary><h3 id="исходный-план">Original schedule</h3>
+<p>PERT uses three duration estimates. The estimated duration of an activity is <strong>t = (a + 4m + b) / 6</strong>, where a is the optimistic duration, m the most likely duration and b the pessimistic duration. The resulting estimates are 2 days for A, 5 for B, 4 for C and 2 for D.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th style="text-align: right;">Initial duration</th>
+<th style="text-align: right;">Duration after revising C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Path">A → B → D</td>
+<td style="text-align: right;" data-label="Initial duration">2 + 5 + 2 = 9 days</td>
+<td style="text-align: right;" data-label="Duration after revising C">9 days</td>
+</tr>
+<tr class="even">
+<td data-label="Path">A → C → D</td>
+<td style="text-align: right;" data-label="Initial duration">2 + 4 + 2 = 8 days</td>
+<td style="text-align: right;" data-label="Duration after revising C">2 + 6 + 2 = 10 days</td>
+</tr>
+</tbody>
+</table>
+<p>Activity D cannot begin until both parallel activities finish. Before the inspection, the critical path is <strong>A → B → D</strong>, and the project duration is
+<strong>9 days</strong>. Activity C has one day of total float.</p>
+<h3 id="новый-план">Revised schedule</h3>
+<p>The estimate for C rises to (3 + 4 × 4 + 17) / 6 = <strong>6 days</strong>. The critical path becomes <strong>A → C → D</strong>, and the project network now gives a duration of <strong>10 days</strong>. Activity B now has one day of total float. Shortening B alone will not change the length of the critical path. The project manager should check when spare scanners are available and arrange time for retesting in advance.</p>
+<p>Ten days is the project duration calculated from the activity estimates in the network. It is neither a guaranteed completion time nor an exact estimate of the project’s mean duration: the expected maximum of two variable durations can differ from the maximum of their expected values.</p>
+</details><h2>Self-check</h2><p>What pessimistic estimate for C would make both paths critical?</p>
+<details><summary>Check answer</summary><p>With a pessimistic estimate of 11 days, (3 + 4 × 4 + 11) / 6 = 5, the same duration as B. Each path would then take nine days.</p>
+</details><h2>Primary sources</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/6tYpnPLTkIuUWp6LaXKzaN/5973800907bcd9f33be4950b9756b76a/2601-067931_Mgt_Blueprint_Document_Update_-_Final.pdf#page=16">Management
+Level Examination Blueprint 2026/27, E2C 2(a)</a>. <a href="https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Scheduling%20Guide%20for%20Program%20Managers%20Oct%202001.pdf#page=45">Scheduling Guide for Program Managers, PERT method</a>.</p>
+</main><footer><div class="wrap">© 2026 Alexander Kudryashov. Independent learning site.</div></footer></body></html>
