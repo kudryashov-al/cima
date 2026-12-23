@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>供应商发票处理自动化：技术选择与控制 | E1 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/zh/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-e1-digital-invoice-controls.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css"><script src="../study-copy.js" defer></script><meta name="description" content="E1 教学案例：供应商发票自动化、技术选择、例外控制与试点评估。"></head><body><a class="skip" href="#main">跳转到正文</a><header id="top" class="head cima-case-head"><div class="wrap mast"><a class="brand" href="./"><span>实训 <b>CIMA</b></span><small>亚历山大·库德里亚绍夫</small></a><nav class="nav" aria-label="网站导航"><details class="cima-menugroup" name="cima-menu"><summary>CIMA级别</summary><div class="cima-menupanel"><a href="./cima-operational.html">运营级 · E1、P1、F1</a><a href="./cima-management.html">管理级 · E2、P2、F2</a><a href="./cima-strategic.html">战略级 · E3、P3、F3</a></div></details><a href="./start.html">学习指南</a><details class="cima-menugroup" name="cima-menu"><summary>资料库</summary><div class="cima-menupanel"><a href="./materials.html">全部资料</a><a href="./videos.html">视频课程</a><a href="./ethics-theory.html">职业道德</a><a href="./slides.html">演示文稿</a><a href="./resources.html">参考资料</a></div></details><a href="./trainer.html">练习系统</a></nav></div><nav class="wrap cima-case-context" aria-label="案例导航"><a href="./cima-e1.html" class="cima-case-return">← 返回 E1</a><a href="./theory-e1.html">E1 理论章节</a><a href="./cima-cases-ocs.html">案例库</a></nav><nav class="wrap course-locale" aria-label="页面语言"><a href="../case-e1-digital-invoice-controls.html" lang="ru" hreflang="ru">Русский</a> <a href="../en/case-e1-digital-invoice-controls.html" lang="en" hreflang="en">English</a> <a href="./case-e1-digital-invoice-controls.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a> <a href="../vi/case-e1-digital-invoice-controls.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav></header><main class="wrap" id="main" data-study-material><p class="tag">运营级 · E1</p><h1>供应商发票处理自动化：技术选择与控制</h1><p>原创教学案例，并非 AICPA &amp; CIMA 官方考试题目。</p><h2>题设</h2><p>“灯塔配套”公司每月处理2 000张供应商发票。资金管理部门每周两次编制付款清单。员工手工逐张核对发票、采购订单和仓库收货数据。在业务高峰日，审批最多需三天。第一阶段实施预算为550千卢布。</p>
+<p>1 500张发票的采购订单编号记录在独立字段中，仓库在会计信息系统中确认收货。另外500张发票以图片或任意格式的 PDF 文件提交，其中部分没有订单编号。手工处理结构化发票平均需要6分钟，处理非结构化发票需要10分钟。每个工时的全成本为700卢布。公司并不计划裁员或减少有薪班次。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>实施后的变化</th>
+<th style="text-align: right;">实施成本（千卢布）</th>
+<th style="text-align: right;">每月维护费用（千卢布）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="方案">A. 自动核对规则</td>
+<td data-label="实施后的变化">系统将结构化发票与采购订单及收货记录进行匹配。计入异常事项人工核查所需时间后，平均处理时间降至2分钟。</td>
+<td style="text-align: right;" data-label="实施成本（千卢布）">480</td>
+<td style="text-align: right;" data-label="每月维护费用（千卢布）">20</td>
+</tr>
+<tr class="even">
+<td data-label="方案">B. 云端识别</td>
+<td data-label="实施后的变化">该服务从非结构化发票中提取字段。计入核查时间后，平均处理时间降至6分钟。该服务不确认收货情况。</td>
+<td style="text-align: right;" data-label="实施成本（千卢布）">290</td>
+<td style="text-align: right;" data-label="每月维护费用（千卢布）">28</td>
+</tr>
+<tr class="odd">
+<td data-label="方案">C. 商业智能（BI）仪表板</td>
+<td data-label="实施后的变化">仪表板显示各部门待处理发票的数量和逾期发票的数量。它不进行发票核对，也不对发票过账。尚未估算节约的工时。</td>
+<td style="text-align: right;" data-label="实施成本（千卢布）">130</td>
+<td style="text-align: right;" data-label="每月维护费用（千卢布）">8</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>请选择第一阶段的实施方案。针对 A 和 B 两种方案，分别计算释放的工时、其货币价值，以及扣除维护费用后的金额。</li>
+<li>请确定系统对两项事件的处理方式。采购订单编号314的供应商发票列示120件商品，而仓库确认收货100件。另一情形中，系统收到与已登记文件具有相同供应商标识及发票编号的文件，但金额为95 000卢布，而不是96 000卢布。</li>
+<li>提出两个试点成效评价指标，并注明数据来源。哪些信息不应显示在公共仪表板上？向云服务提供商传输真实发票之前，需要核验哪些条件？</li>
+</ol>
+<details class="panel"><summary>查看完整解析</summary><h3 id="выбор-первого-этапа">第一阶段方案选择</h3>
+<p>方案 A 合适：其实施成本在限额内，能够在拥有核对数据的情况下减少人工工作。公司每月释放的工时为1 500 × (6 − 2) / 60 = <strong>100小时</strong>。其货币价值为70千卢布。扣除20千卢布维护费用后，估算效益为 <strong>每月50千卢布</strong>。</p>
+<p>公司工资总额不会减少。因此，不能将50千卢布确认为现金节约，480 / 50 = 9.6个月也不是基于现金流量的投资回收期。这一指标仅表示释放工时的货币价值扣除维护费用之后，需要多长时间才能累计达到实施成本。财务部门须事先决定如何利用这些工时，例如核对有争议的交付，或者加快月末结账。</p>
+<p>方案 B 释放500 × (10 − 6) / 60 ≈ <strong>33.3小时</strong>。其货币价值约为23.3千卢布，比每月维护费用低 <strong>4.7千卢布。</strong> 若公司能单独衡量延迟成本，并核验关键凭证字段的识别准确性，则可在试点之后重新评估识别方案。商业智能（BI）仪表板有助于识别积压，但并不处理发票。同时实施 A 和 C 的成本为610千卢布，超过预算限额。</p>
+<h3 id="контроль-исключений">发票差异的处理</h3>
+<p>对于编号314的采购订单，系统应将发票排除在自动生成的付款清单之外，并将差异转交采购人员和收货负责人。须确认尚未证实的20件商品已收货，或取得更正后的发票。在第二种情形中，核对原始文件以前系统不允许自动付款。供应商和发票编号相同但金额不同，并不能证实它们是两张不同的发票。</p>
+<p>会计人员记录被冻结付款的原因并附上相关文件，由另一名获得授权的员工审批更正。资金管理部门仅依据已批准的付款清单付款。日志保留原始数据、修改记录、决策人员及决策时间。试点期间，系统不得修改供应商主数据或发起付款。</p>
+<h3 id="как-проверить-пилот">试点效果评价</h3>
+<p>第一个指标是从完整文件登记到批准付款所需时间的中位数。发票处理部门负责人使用会计信息系统的数据，分别计算结构化发票和非结构化发票的指标。第二个指标是核验样本中的错误放行比例。控制人员将审批日志与采购订单、收货记录及原始发票进行比较。核验样本中应包含已知重复的发票，以及发票数量超过已确认收货数量的情形。每张此类发票都必须转入人工核查。</p>
+<p>向 BI 导入数据时，应将发票数量和金额与会计登记记录核对。无法匹配的记录应作为异常事项纳入处理，而非从计算中删除。公共仪表板仅需显示积压情况和处理期限，不应显示银行账户资料、个人联系方式和凭证图像。向云服务提供商传输真实发票前，应核验合同规定的访问权限、存储地点及期限、删除和重复使用规则。试点初期应使用合成数据或经过适当去标识化处理的样例。</p>
+</details><h2>自测</h2><p>若识别系统以较高置信度提取了数量，能否仅据此解除编号314发票的付款冻结？</p>
+<details><summary>查看答案</summary><p>不能。字段提取的准确性不能证明商品实际已收货。只有在凭证确认收货或发票完成更正，并通过独立审批后，方可解除冻结。</p>
+</details><h2>原始资料来源</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=28">Operational Level Exam Blueprint 2027/28，第27–28页</a>，E1B 2(a)、2(c)、2(d)，E1C 1(a)、2(b)–2(d)。本原创案例展示知识在财务部门工作中的应用，并非复现官方考试的要求水平或题型。</p>
+<p><a href="./theory-e1.html">← 返回 E1 理论章节</a></p><p>备考 2026/27 年度考试时，请参阅<a href="https://assets.ctfassets.net/rb9cdnjh59cm/3refqwO2Li0jmeeRwGXTPc/638cac5832f8e05193270cc77986cfc2/operational-level-exam-blueprints-2026-2027.pdf#page=28">该年度适用的 E1B 和 E1C 大纲</a>；上述主题在两个版本中均有列出。</p>
+</main><footer><div class="wrap">© 2026 亚历山大·库德里亚绍夫。独立学习网站。</div></footer></body></html>

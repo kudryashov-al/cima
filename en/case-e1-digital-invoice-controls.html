@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supplier invoice automation: options and controls | E1 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/en/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-e1-digital-invoice-controls.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css"><script src="../study-copy.js" defer></script><script src="../cima-stacked-case-language.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
+<header id="top" class="head cima-case-head"><div class="wrap mast"><a class="brand" href="./"><span>Study <b>CIMA</b></span><small>Alexander Kudryashov</small></a><nav class="nav" aria-label="Main navigation"><details class="cima-menugroup" name="cima-menu"><summary>CIMA levels</summary><div class="cima-menupanel"><a href="./cima-operational.html">Operational · E1, P1, F1</a><a href="./cima-management.html">Management · E2, P2, F2</a><a href="./cima-strategic.html">Strategic · E3, P3, F3</a></div></details><a href="./start.html">How to study</a><details class="cima-menugroup" name="cima-menu"><summary>Library</summary><div class="cima-menupanel"><a href="./materials.html">All materials</a><a href="./videos.html">Video lectures</a><a href="./ethics-theory.html">Ethics</a><a href="./slides.html">Slides</a><a href="./resources.html">Sources</a></div></details><a href="./trainer.html">Practice tests</a></nav></div><nav class="wrap cima-case-context" aria-label="Case navigation"><a href="./cima-e1.html" class="cima-case-return">← Back to E1</a><a href="./theory-e1.html">Chapter E1</a><a href="./cima-cases-ocs.html">Case bank</a></nav><nav class="wrap course-locale" id="case-language" aria-label="Case language"><a data-case-locale="ru" lang="ru" hreflang="ru" href="../case-e1-digital-invoice-controls.html" aria-label="Русский">RU</a> <a data-case-locale="en" lang="en" hreflang="en" href="./case-e1-digital-invoice-controls.html" aria-label="English" aria-current="page">EN</a> <a data-case-locale="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/case-e1-digital-invoice-controls.html" aria-label="简体中文">ZH</a> <a data-case-locale="vi" lang="vi" hreflang="vi" href="../vi/case-e1-digital-invoice-controls.html" aria-label="Tiếng Việt">VI</a> </nav></header><main class="wrap" id="main" data-study-material><p class="tag">Operational level · E1</p><h1>Supplier invoice automation: options and controls</h1><p>Author-created practice case. Not an official AICPA &amp; CIMA exam question.</p><h2>Scenario</h2><p>Mayak Supply processes 2,000 supplier invoices each month. Treasury prepares a payment register twice a week. Staff manually match each invoice to the purchase order and goods receipt data. At peak times, approval takes up to three days. The budget for the first phase is RUB 550 thousand.</p>
+<p>For 1,500 invoices, the purchase order number appears in a dedicated field and the warehouse confirms receipt in the accounting system. Another 500 arrive as images or non-standard PDFs; some do not show a purchase order number. Manual processing takes an average of 6 minutes for a structured invoice and 10 minutes for an unstructured invoice. The fully loaded labour cost is RUB 700 per hour. The company does not plan to cut headcount or paid shifts.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What changes</th>
+<th style="text-align: right;">Implementation, RUB thousands</th>
+<th style="text-align: right;">Monthly support, RUB thousands</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Option">A. Matching rules</td>
+<td data-label="What changes">The system matches a structured invoice to the purchase order and goods receipt. Average processing time, including manual review of exceptions, falls to 2 minutes.</td>
+<td style="text-align: right;" data-label="Implementation, RUB thousands">480</td>
+<td style="text-align: right;" data-label="Monthly support, RUB thousands">20</td>
+</tr>
+<tr class="even">
+<td data-label="Option">B. Cloud-based document recognition</td>
+<td data-label="What changes">The service extracts fields from unstructured invoices. Average processing time, including verification, falls to 6 minutes. The service does not confirm receipt of goods.</td>
+<td style="text-align: right;" data-label="Implementation, RUB thousands">290</td>
+<td style="text-align: right;" data-label="Monthly support, RUB thousands">28</td>
+</tr>
+<tr class="odd">
+<td data-label="Option">C. Business intelligence (BI) dashboard</td>
+<td data-label="What changes">The dashboard shows the number of invoices awaiting processing and overdue in each department. It neither matches nor posts invoices. No estimate of labour time saved was made.</td>
+<td style="text-align: right;" data-label="Implementation, RUB thousands">130</td>
+<td style="text-align: right;" data-label="Monthly support, RUB thousands">8</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Choose the first phase. For options A and B, calculate the hours freed up, their monetary value and what remains after deducting support costs.</li>
+<li>Decide how the system should respond to two events. Under purchase order No. 314, the supplier bills for 120 units but the warehouse has received 100. In the other case, a document arrives with the same supplier ID and invoice number as a document already recorded, but for RUB 95,000 instead of RUB 96,000.</li>
+<li>Propose two measures for evaluating the pilot and identify the data sources. What information should be kept off a shared dashboard? What should the company check before sending a real invoice to the cloud provider?</li>
+</ol>
+<details class="panel"><summary>Show full solution</summary><h3 id="выбор-первого-этапа">Choosing the first phase</h3>
+<p>Option A fits the budget and reduces manual work where the matching data are already available. It frees up 1,500 × (6 − 2) / 60 = <strong>100 hours a month</strong>. At the stated hourly rate, this time is worth RUB 70 thousand. After deducting RUB 20 thousand in support costs, the estimated net benefit is <strong>RUB 50 thousand a month</strong>.</p>
+<p>The payroll bill will not fall. The RUB 50 thousand is therefore not a cash saving, and 480 / 50 = 9.6 months is not a cash payback period. It indicates how long the estimated value of the time freed up, net of support costs, would take to match the implementation cost. Finance should decide in advance how to use that time, for example to resolve discrepancies in deliveries or close the month faster.</p>
+<p>Option B frees up 500 × (10 − 6) / 60 ≈ <strong>33.3 hours</strong>. This time is worth approximately RUB 23.3 thousand, below the monthly support charge by <strong>RUB 4.7 thousand.</strong> Reconsider document recognition after the pilot if the company separately measures the cost of delays and tests whether the key fields are captured accurately. A business intelligence dashboard makes the backlog visible but does not process invoices. Implementing A and C together costs RUB 610 thousand, above the budget.</p>
+<h3 id="контроль-исключений">Handling invoice discrepancies</h3>
+<p>For order No. 314, the system excludes the invoice from the automated payment register and refers the discrepancy to procurement and the employee responsible for goods receipt. Confirm receipt of the remaining 20 units or obtain a corrected invoice. In the second case, the system blocks automatic payment pending a check of the original documents. A difference in amount does not prove the invoices are different when the supplier and invoice number match.</p>
+<p>The accountant records the reason for the hold and attaches supporting documents. A different authorised employee approves the correction. Treasury pays only from an approved register. The audit log retains the original data, the changes, who made the decision and when it was made. During the pilot the system should not change supplier master records or initiate payments.</p>
+<h3 id="как-проверить-пилот">How to evaluate the pilot</h3>
+<p>The first measure is the median time from registration of a complete set of documents to release for payment. The accounts payable manager uses system records to calculate it separately for structured and unstructured invoices. The second measure is the proportion of invoices incorrectly released for payment in the test sample. The controller checks the decision log against purchase orders, goods receipts and original invoices. Include known duplicates and invoices for quantities above confirmed receipts in the test set. Each of those documents should be routed for manual review.</p>
+<p>When loading data into BI, reconcile the number and value of invoices to the accounting register. Treat unmatched records as exceptions rather than deleting them from the calculation. A shared dashboard only needs backlog and timing information. Do not display bank details, personal contact details or images of documents. Before disclosing real invoices to the cloud provider, check contractual terms on access, storage location and retention, deletion and reuse. At the start of the pilot, use synthetic or properly anonymised examples.</p>
+</details><h2>Self-check</h2><p>Can invoice No. 314 be released because the document recognition system identified the quantity with high confidence?</p>
+<details><summary>Check answer</summary><p>No. Accurate extraction of the invoice quantity says nothing about how much stock actually arrived. Release the invoice only after documentary confirmation of receipt or an invoice correction, and independent approval.</p>
+</details><h2>Primary sources</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=28">Operational Level Exam Blueprint 2027/28, pp. 27–28</a>, E1B 2(a), 2(c), 2(d), E1C 1(a), 2(b)–2(d). This original case shows how finance applies the subject matter in practice. It does not replicate the standard of performance or format of an official test.</p>
+<p>For the 2026/27 exam, see the <a href="https://assets.ctfassets.net/rb9cdnjh59cm/3refqwO2Li0jmeeRwGXTPc/638cac5832f8e05193270cc77986cfc2/operational-level-exam-blueprints-2026-2027.pdf#page=28">applicable E1B and E1C blueprint</a>; these topics appear in both editions.</p>
+</main><footer><div class="wrap">© 2026 Alexander Kudryashov. Independent learning site.</div></footer></body></html>

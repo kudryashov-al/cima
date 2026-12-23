@@ -1,0 +1,59 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tự động hóa xử lý hóa đơn nhà cung cấp: lựa chọn công nghệ và kiểm soát | E1 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/vi/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-e1-digital-invoice-controls.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-e1-digital-invoice-controls.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css"><script src="../study-copy.js" defer></script><script src="../cima-stacked-case-language.js" defer></script></head><body><a class="skip" href="#main">Đến nội dung</a>
+<header id="top" class="head cima-case-head"><div class="wrap mast"><a class="brand" href="./"><span>Thực hành <b>CIMA</b></span><small>Alexander Kudryashov</small></a><nav class="nav" aria-label="Điều hướng trang"><details class="cima-menugroup" name="cima-menu"><summary>Các cấp độ CIMA</summary><div class="cima-menupanel"><a href="./cima-operational.html">Vận hành · E1, P1, F1</a><a href="./cima-management.html">Quản lý · E2, P2, F2</a><a href="./cima-strategic.html">Chiến lược · E3, P3, F3</a></div></details><a href="./start.html">Cách học</a><details class="cima-menugroup" name="cima-menu"><summary>Thư viện</summary><div class="cima-menupanel"><a href="./materials.html">Tất cả tài liệu</a><a href="./videos.html">Video bài giảng</a><a href="./ethics-theory.html">Đạo đức nghề nghiệp</a><a href="./slides.html">Slide bài giảng</a><a href="./resources.html">Tài liệu tham khảo</a></div></details><a href="./trainer.html">Luyện tập</a></nav></div><nav class="wrap cima-case-context" aria-label="Điều hướng tình huống"><a href="./cima-e1.html" class="cima-case-return">← Quay lại E1</a><a href="./theory-e1.html">Chương E1</a><a href="./cima-cases-ocs.html">Kho tình huống</a></nav><nav class="wrap course-locale" id="case-language" aria-label="Ngôn ngữ của tình huống"><a data-case-locale="ru" lang="ru" hreflang="ru" href="../case-e1-digital-invoice-controls.html" aria-label="Русский">RU</a> <a data-case-locale="en" lang="en" hreflang="en" href="../en/case-e1-digital-invoice-controls.html" aria-label="English">EN</a> <a data-case-locale="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/case-e1-digital-invoice-controls.html" aria-label="简体中文">ZH</a> <a data-case-locale="vi" lang="vi" hreflang="vi" href="./case-e1-digital-invoice-controls.html" aria-label="Tiếng Việt" aria-current="page">VI</a> </nav></header><main class="wrap" id="main" data-study-material><p class="tag">Cấp độ Vận hành · E1</p><h1>Tự động hóa xử lý hóa đơn nhà cung cấp: lựa chọn công nghệ và kiểm soát</h1><p>Bài thực hành do tác giả biên soạn, không phải câu hỏi thi chính thức của AICPA &amp; CIMA.</p><h2>Tình huống</h2><p>Công ty Mayak Komplekt xử lý 2 000 hóa đơn nhà cung cấp mỗi tháng. Bộ phận ngân quỹ lập danh sách thanh toán hai lần mỗi tuần. Nhân viên đối chiếu thủ công từng hóa đơn với đơn đặt hàng và dữ liệu nhập kho. Vào các ngày cao điểm, việc phê duyệt mất đến ba ngày. Ngân sách triển khai giai đoạn đầu là 550 nghìn RUB.</p>
+<p>Trong 1 500 hóa đơn, số đơn đặt hàng nằm ở một trường riêng và bộ phận kho xác nhận nhập hàng trong hệ thống kế toán. 500 hóa đơn còn lại đến dưới dạng ảnh hoặc PDF không theo mẫu; một số không có số đơn đặt hàng. Xử lý thủ công một hóa đơn có cấu trúc mất trung bình 6 phút, còn hóa đơn phi cấu trúc mất 10 phút. Tổng chi phí lao động là 700 RUB mỗi giờ. Công ty không có kế hoạch giảm nhân sự hoặc cắt ca làm việc có trả lương.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phương án</th>
+<th>Nội dung thay đổi</th>
+<th style="text-align: right;">Triển khai, nghìn RUB</th>
+<th style="text-align: right;">Hỗ trợ hàng tháng, nghìn RUB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Phương án">A. Quy tắc đối chiếu</td>
+<td data-label="Nội dung thay đổi">Hệ thống đối chiếu hóa đơn có cấu trúc với đơn đặt hàng và chứng từ nhập kho. Thời gian trung bình, kể cả kiểm tra thủ công các ngoại lệ, giảm còn 2 phút.</td>
+<td style="text-align: right;" data-label="Triển khai, nghìn RUB">480</td>
+<td style="text-align: right;" data-label="Hỗ trợ hàng tháng, nghìn RUB">20</td>
+</tr>
+<tr class="even">
+<td data-label="Phương án">B. Nhận dạng chứng từ trên nền tảng đám mây</td>
+<td data-label="Nội dung thay đổi">Dịch vụ trích xuất các trường dữ liệu từ hóa đơn phi cấu trúc. Thời gian trung bình, kể cả kiểm tra, giảm còn 6 phút. Dịch vụ không xác nhận việc nhập hàng.</td>
+<td style="text-align: right;" data-label="Triển khai, nghìn RUB">290</td>
+<td style="text-align: right;" data-label="Hỗ trợ hàng tháng, nghìn RUB">28</td>
+</tr>
+<tr class="odd">
+<td data-label="Phương án">C. Bảng điều khiển phân tích kinh doanh (BI)</td>
+<td data-label="Nội dung thay đổi">Bảng điều khiển cho biết số hóa đơn đang chờ xử lý và số hóa đơn quá hạn tại từng bộ phận. Công cụ không đối chiếu hoặc ghi sổ hóa đơn. Chưa ước tính số giờ lao động tiết kiệm được.</td>
+<td style="text-align: right;" data-label="Triển khai, nghìn RUB">130</td>
+<td style="text-align: right;" data-label="Hỗ trợ hàng tháng, nghìn RUB">8</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Chọn phương án cho giai đoạn đầu. Với A và B, hãy tính số giờ lao động được giải phóng, giá trị quy đổi thành tiền và số tiền còn lại sau khi trừ chi phí hỗ trợ.</li>
+<li>Xác định cách hệ thống cần xử lý hai tình huống. Theo đơn đặt hàng số 314, nhà cung cấp lập hóa đơn cho 120 đơn vị nhưng kho chỉ nhận 100. Trong trường hợp còn lại, một chứng từ có cùng mã nhà cung cấp và số hóa đơn với chứng từ đã đăng ký, nhưng có giá trị 95 000 RUB thay vì 96 000 RUB.</li>
+<li>Đề xuất hai chỉ tiêu đánh giá đợt thí điểm và nêu nguồn dữ liệu. Không nên hiển thị thông tin nào trên bảng điều khiển dùng chung? Cần kiểm tra điều gì trước khi gửi hóa đơn thật cho nhà cung cấp dịch vụ đám mây?</li>
+</ol>
+<details class="panel"><summary>Xem lời giải đầy đủ</summary><h3 id="выбор-первого-этапа">Lựa chọn cho giai đoạn đầu</h3>
+<p>Phương án A nằm trong ngân sách và giảm công việc thủ công ở những khâu đã có dữ liệu để đối chiếu. Số giờ được giải phóng là 1 500 × (6 − 2) / 60 = <strong>100 giờ mỗi tháng</strong>. Giá trị quy đổi là 70 nghìn RUB. Sau khi trừ 20 nghìn RUB chi phí hỗ trợ, lợi ích ròng ước tính là <strong>50 nghìn RUB mỗi tháng</strong>.</p>
+<p>Quỹ lương không giảm. Vì vậy, 50 nghìn RUB không phải là khoản tiết kiệm tiền mặt, và 480 / 50 = 9,6 tháng cũng không phải là thời gian hoàn vốn theo dòng tiền. Con số này chỉ cho biết thời gian để tổng giá trị quy đổi của số giờ được giải phóng, sau khi trừ chi phí hỗ trợ, đạt mức chi phí triển khai. Bộ phận tài chính cần xác định trước sẽ dùng số giờ đó vào việc gì, chẳng hạn đối chiếu các lô hàng có sai lệch hoặc rút ngắn thời gian khóa sổ tháng.</p>
+<p>Phương án B giải phóng 500 × (10 − 6) / 60 ≈ <strong>33,3 giờ</strong>. Giá trị quy đổi khoảng 23,3 nghìn RUB, thấp hơn phí hỗ trợ hàng tháng <strong>4,7 nghìn RUB.</strong> Có thể xem xét lại việc áp dụng công nghệ nhận dạng sau đợt thí điểm nếu công ty đo riêng chi phí do chậm trễ và kiểm tra độ chính xác khi trích xuất các trường quan trọng. Bảng điều khiển BI giúp theo dõi số hóa đơn đang chờ nhưng không xử lý chúng. Triển khai đồng thời A và C tốn 610 nghìn RUB, vượt ngân sách.</p>
+<h3 id="контроль-исключений">Xử lý hóa đơn có sai lệch</h3>
+<p>Với đơn đặt hàng số 314, hệ thống loại hóa đơn khỏi danh sách thanh toán tự động và chuyển sai lệch cho nhân viên mua hàng cùng người phụ trách nhập kho. Cần xác nhận đã nhận 20 đơn vị còn lại hoặc yêu cầu hóa đơn điều chỉnh. Trong tình huống thứ hai, hệ thống chặn thanh toán tự động cho đến khi đối chiếu chứng từ gốc. Khi mã nhà cung cấp và số hóa đơn trùng nhau, chênh lệch số tiền không chứng minh rằng đó là hai hóa đơn khác nhau.</p>
+<p>Kế toán ghi lại lý do tạm giữ và đính kèm chứng từ; một nhân viên có thẩm quyền khác phê duyệt việc điều chỉnh. Bộ phận ngân quỹ chỉ thanh toán theo danh sách đã được phê duyệt. Nhật ký lưu dữ liệu gốc, các thay đổi, người ra quyết định và thời điểm ra quyết định. Trong giai đoạn thí điểm, hệ thống không được thay đổi dữ liệu danh mục nhà cung cấp hoặc khởi tạo thanh toán.</p>
+<h3 id="как-проверить-пилот">Đánh giá kết quả thí điểm</h3>
+<p>Chỉ tiêu thứ nhất là trung vị thời gian từ lúc đăng ký đầy đủ bộ chứng từ đến khi hóa đơn được duyệt thanh toán. Người phụ trách công nợ phải trả dùng dữ liệu hệ thống để tính riêng cho hóa đơn có cấu trúc và phi cấu trúc. Chỉ tiêu thứ hai là tỷ lệ hóa đơn được duyệt thanh toán sai trong mẫu kiểm tra. Kiểm soát viên đối chiếu nhật ký quyết định với đơn đặt hàng, chứng từ nhập kho và hóa đơn gốc. Đưa vào mẫu các hóa đơn biết chắc là trùng và các hóa đơn có số lượng vượt mức đã xác nhận nhập kho. Tất cả các chứng từ này phải được chuyển sang kiểm tra thủ công.</p>
+<p>Khi đưa dữ liệu vào BI, cần đối chiếu số lượng và tổng giá trị hóa đơn với sổ kế toán. Xử lý các bản ghi không khớp như ngoại lệ thay vì loại khỏi phép tính. Bảng điều khiển dùng chung chỉ cần thông tin về số hồ sơ đang chờ và thời hạn xử lý. Không hiển thị thông tin tài khoản ngân hàng, thông tin liên hệ cá nhân hoặc ảnh chứng từ. Trước khi chuyển hóa đơn thật cho nhà cung cấp đám mây, kiểm tra điều khoản hợp đồng về quyền truy cập, địa điểm và thời hạn lưu trữ, việc xóa và sử dụng lại dữ liệu. Khi bắt đầu thí điểm, dùng mẫu tổng hợp hoặc mẫu đã được ẩn danh đúng cách.</p>
+</details><h2>Tự kiểm tra</h2><p>Có thể bỏ chặn hóa đơn số 314 vì hệ thống nhận dạng xác định số lượng với độ tin cậy cao không?</p>
+<details><summary>Xem đáp án</summary><p>Không. Trích xuất đúng số lượng ghi trên hóa đơn không cho biết số hàng thực tế đã nhận. Chỉ bỏ chặn sau khi có chứng từ xác nhận nhập hàng hoặc hóa đơn đã điều chỉnh, đồng thời có phê duyệt độc lập.</p>
+</details><h2>Nguồn tham khảo chính thức</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=28">Đề cương kỳ thi cấp độ Vận hành 2027/28, tr. 27–28</a>, E1B 2(a), 2(c), 2(d), E1C 1(a), 2(b)–2(d). Tình huống do tác giả biên soạn để minh họa cách áp dụng kiến thức trong bộ phận tài chính; không mô phỏng mức yêu cầu hoặc định dạng bài thi chính thức.</p>
+<p>Khi ôn thi năm 2026/27, xem <a href="https://assets.ctfassets.net/rb9cdnjh59cm/3refqwO2Li0jmeeRwGXTPc/638cac5832f8e05193270cc77986cfc2/operational-level-exam-blueprints-2026-2027.pdf#page=28">đề cương E1B và E1C áp dụng cho kỳ thi này</a>; các chủ đề nêu trên có trong cả hai phiên bản.</p>
+</main><footer><div class="wrap">© 2026 Alexander Kudryashov. Trang học tập độc lập.</div></footer></body></html>
