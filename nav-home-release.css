@@ -11,3 +11,37 @@
  .hero .home-route-actions{margin-block-start:.7rem}
  .hero .home-route-actions>.primary{margin-inline-end:calc(8% + .25rem)}
 }
+
+/* Russian landing, levels and slide library. Study routes precede supporting details. */
+html[lang="ru"] body.cima-course-home #top .mast{min-height:58px;padding-block:.4rem;gap:.45rem 1rem}
+html[lang="ru"] body.cima-course-home #top .course-locale{min-height:0;justify-content:flex-start;gap:.3rem .55rem;padding-block:.15rem .4rem}
+html[lang="ru"] body.cima-course-home .hero.cima-cover.video-catalog-cover{min-height:0!important;padding-block:0!important}
+html[lang="ru"] body.cima-course-home .hero.cima-cover.video-catalog-cover>.wrap{min-height:0!important;padding-block:2.15rem!important}
+html[lang="ru"] body.cima-course-home .hero h1{font-size:clamp(2.3rem,4.3vw,3.65rem);margin-block:.2em;line-height:1.05}
+html[lang="ru"] body.cima-course-home .hero .lead{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.45;max-width:55ch;margin-block:.7rem}
+html[lang="ru"] body.cima-course-home .hero .actions{margin-block-start:.8rem}
+html[lang="ru"] body.cima-course-home #levels.section{padding-block:1.15rem 1.4rem}
+html[lang="ru"] body.cima-course-home #levels .kicker{margin-block:0 .3rem}
+html[lang="ru"] body.cima-course-home #levels h2{margin-block:.2rem .45rem}
+html[lang="ru"] body.cima-course-home #levels .sectionIntro{max-width:none;margin-block:0 .85rem;font-size:1rem;line-height:1.5}
+html[lang="ru"] body.cima-course-home #levels .level-grid article{display:flex;flex-direction:column;align-items:flex-start;padding:1rem;min-width:0;overflow-wrap:anywhere}
+html[lang="ru"] body.cima-course-home #levels .level-grid article .button{margin-top:auto;min-height:44px;max-width:100%;white-space:normal}
+html[lang="ru"] body.cima-course-home #levels .level-grid p{margin-block:.15rem .65rem}
+html[lang="ru"] body.cima-course-home .home-p1-details{width:min(100%,1180px);margin-block:1rem 1.5rem;border:1px solid #d7c8b8;border-radius:.75rem;background:#fffaf1;overflow:hidden}
+html[lang="ru"] body.cima-course-home .home-p1-details>summary{font-weight:700;padding:.85rem 1rem;min-height:44px;cursor:pointer;line-height:1.45;color:#723117}
+html[lang="ru"] body.cima-course-home .home-p1-details>section>.wrap{width:calc(100% - 2rem)}
+body.cima-design-levels main .level-grid.level-papers>article{display:flex;flex-direction:column;align-items:flex-start}
+body.cima-design-levels main .level-grid.level-papers>article>.button{margin-top:auto;min-height:44px}
+body.cima-design-levels main .level-grid.level-papers>article>.cima-card-actions{margin-top:auto}
+body.cima-design-levels main section[aria-labelledby$="-written-practice"]{padding-block:1.3rem}
+body.cima-design-slides .mat-grid>.mat-case-card{grid-column:1/-1}
+body.cima-design-slides #p1-topics .mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:761px){html[lang="ru"] body.cima-course-home #levels .level-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ html[lang="ru"] body.cima-course-home .hero.cima-cover.video-catalog-cover>.wrap{padding-block:1.2rem!important;gap:.5rem}
+ html[lang="ru"] body.cima-course-home .hero h1{font-size:clamp(2.05rem,8.5vw,2.8rem)}
+ html[lang="ru"] body.cima-course-home .hero .lead{font-size:1rem;line-height:1.45}
+ html[lang="ru"] body.cima-course-home #levels .level-grid{grid-template-columns:minmax(0,1fr);gap:.6rem}
+ html[lang="ru"] body.cima-course-home #levels .level-grid article{padding:.8rem}
+ body.cima-design-slides #p1-topics .mat-grid{grid-template-columns:minmax(0,1fr)}
+}

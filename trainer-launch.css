@@ -84,3 +84,10 @@ main .trainer-cover .trainer-hero-actions + .lead { margin-block-start: .75rem; 
 
 .trainer-p2 { margin-block-end: 1.75rem; }
 .trainer-p2 .trainer-hero-actions { margin-block-end: 0; }
+
+/* Keep written exams distinct from subject self-checks. */
+.trainer-case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin-block:1rem}
+.trainer-case-card{min-width:0;border:1px solid #d8c8b6;border-radius:.5rem;background:#fffcf6;padding:1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.65rem}
+.trainer-case-card h3{font-size:1.25rem;margin:0 0 .4rem;flex:1}
+.trainer-case-card p{margin:.35rem 0 0}
+.trainer-case-card .button{max-width:100%;text-align:center}
