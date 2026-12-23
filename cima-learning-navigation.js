@@ -414,6 +414,158 @@
     }
   }
 
+  // Case study preparation is not a subject quiz, and a short case is not a timed mock.
+  const caseText={
+    ru:{heading:'Подготовка к ситуационным экзаменам',intro:'После изучения трех предметов начните с формата экзамена и примера с разбором. Затем выполните короткие кейсы без таймера. Полный письменный вариант оставьте для проверки готовности.',overview:'Формат экзамена и учебная глава',example:'Пример с разбором',short:'Короткие кейсы без таймера',written:'Письменная тренировка (после коротких кейсов)',pre:'1. Предварительные материалы',start:'2. Начать письменную тренировку',variantA:'Вариант A',variantB:'Вариант B',extra:'Дополнительное письменное упражнение',ready:'Решите короткую задачу самостоятельно, затем откройте разбор. Когда сможете обосновать ответ, переходите к письменной тренировке.',first:'К первому кейсу',back:'К маршруту подготовки',bank:'К банку коротких кейсов',continue:'После коротких кейсов',options:'Варианты для письменной тренировки',read:'Сначала изучите материалы именно выбранного варианта. Затем откройте тренировку с тем же обозначением.',chapter:'Учебная глава',practice:'Примеры и задачи',slides:'Презентация (дополнительно)',library:'Выберите предмет, изучите учебную главу, затем разберите примеры и выполните задания. Презентации предназначены для повторения.'},
+    en:{heading:'Case study exam preparation',intro:'After studying all three subjects, start with the exam format and a worked example. Then solve short untimed cases. Save a full written practice variant to check your readiness.',overview:'Exam format and study chapter',example:'Worked example',short:'Short untimed cases',written:'Written practice (after short cases)',pre:'1. Read pre-seen information',start:'2. Start written practice',variantA:'Variant A',variantB:'Variant B',extra:'Additional written exercise',ready:'Solve a short case yourself, then compare your answer with the worked solution. Once you can justify your answer, move to written practice.',first:'Go to the first case',back:'Back to preparation route',bank:'Back to short cases',continue:'After short cases',options:'Written practice variants',read:'First read the information for your chosen variant. Then open the written practice with the matching variant label.',chapter:'Study chapter',practice:'Examples and exercises',slides:'Slides (optional)',library:'Choose a subject, study the chapter, then review examples and complete exercises. Slides are for revision.'},
+    zh:{heading:'案例分析考试准备',intro:'学完三个科目后，先了解考试形式并阅读例题解析，再完成不限时的短案例。完整笔试练习用于检验备考效果。',overview:'考试形式与学习章节',example:'例题解析',short:'不限时短案例',written:'笔试练习（短案例之后）',pre:'1. 阅读预读资料',start:'2. 开始笔试练习',variantA:'A 卷',variantB:'B 卷',extra:'拓展笔试练习',ready:'先独立完成短案例，再对照解析。能够说明答案的理由后，再进入笔试练习。',first:'进入第一个案例',back:'返回备考路线',bank:'返回短案例库',continue:'完成短案例后',options:'笔试练习版本',read:'先阅读所选版本的预读资料，再打开对应版本的笔试练习。',chapter:'学习章节',practice:'例题与练习',slides:'幻灯片（选学）',library:'选择科目，学习章节，再阅读例题并完成练习。幻灯片用于复习。'},
+    vi:{heading:'Chuẩn bị cho kỳ thi tình huống',intro:'Sau khi học xong ba môn, hãy tìm hiểu hình thức thi và đọc ví dụ có lời giải. Tiếp đó, tự làm các tình huống ngắn không giới hạn thời gian. Dùng đề luyện viết đầy đủ để đánh giá mức độ sẵn sàng.',overview:'Hình thức thi và chương lý thuyết',example:'Ví dụ có lời giải',short:'Tình huống ngắn không giới hạn thời gian',written:'Luyện viết (sau tình huống ngắn)',pre:'1. Đọc tài liệu trước',start:'2. Bắt đầu luyện viết',variantA:'Đề A',variantB:'Đề B',extra:'Bài luyện viết bổ sung',ready:'Tự giải tình huống ngắn rồi đối chiếu lời giải. Khi có thể giải thích câu trả lời, hãy chuyển sang luyện viết.',first:'Đến tình huống đầu tiên',back:'Quay lại lộ trình chuẩn bị',bank:'Quay lại kho tình huống ngắn',continue:'Sau khi làm các tình huống ngắn',options:'Các đề luyện viết',read:'Đọc trước tài liệu của đề đã chọn, sau đó mở đúng đề luyện viết tương ứng.',chapter:'Chương lý thuyết',practice:'Ví dụ và bài tập',slides:'Trang chiếu (tùy chọn)',library:'Chọn môn học, học chương lý thuyết, đọc ví dụ rồi làm bài tập. Trang chiếu dùng để ôn tập.'}
+  };
+  const ct=caseText[lang]||caseText.ru;
+  const caseCodes=['ocs','mcs','scs'];
+  function variants(code){
+    const base=lang==='ru';
+    if(code==='ocs')return [{title:'OCS',href:base?'./ocs-pismennaya-trenirovka.html':'./ocs-written-practice.html'}];
+    if(code==='mcs'){
+      const a=lang==='en'?'./mcs-written-practice.html':'./mcs-loopline-a.html';
+      const b=lang==='en'?'./mcs-written-practice-b.html':'./mcs-loopline-b.html';
+      return [...(base?[{title:'РегионТех Сервис',href:'./mcs-pismennaya-trenirovka.html'}]:[]),{title:'LoopLine · '+ct.variantA,href:a},{title:'LoopLine · '+ct.variantB,href:b}];
+    }
+    return [{title:(base?'«Орбита Сервис»':'Orbita')+' · '+ct.variantA,pre:base?'./scs-predvaritelnye-materialy.html':'./scs-preseen.html',href:base?'./scs-pismennaya-trenirovka.html?mode=strict':'./scs-written-practice.html'},{title:(base?'«НордЛайн»':'Northline')+' · '+ct.variantB,pre:'./scs-northline-b-preseen.html',href:'./scs-northline-b.html'},{title:ct.extra,href:'./scs-ecosystem-exercise.html',extra:true}];
+  }
+  function variantLinks(code){
+    const list=el('div','cima-case-variants');
+    if(code==='scs')list.append(el('p','cima-case-note',ct.read));
+    for(const v of variants(code)){
+      const block=el('div','cima-case-variant');
+      block.append(el('strong',null,v.title));
+      if(v.pre)block.append(link(v.pre,ct.pre,'cima-flow-secondary'));
+      block.append(link(v.href,v.pre?ct.start:(v.extra?ct.extra:ct.written),'cima-flow-secondary'));
+      list.append(block);
+    }
+    return list;
+  }
+  function caseSteps(code,withWritten=true){
+    const wrap=el('div','cima-case-steps');
+    const ordered=el('ol');
+    for(const [href,label] of [['./cima-'+code+'.html',ct.overview],['./unit-'+code+'.html#worked',ct.example],['./cima-cases-'+code+'.html',ct.short]]){
+      const li=el('li');li.append(link(href,label));ordered.append(li);
+    }
+    wrap.append(ordered);
+    if(withWritten){
+      const details=el('details','cima-case-options');
+      details.append(el('summary',null,'4. '+ct.written),variantLinks(code));
+      if(lang==='ru')details.append(link('./cima-'+code+'.html#'+code+'-writing-title','Условия письменной тренировки','cima-flow-secondary'));
+      wrap.append(details);
+    }
+    return wrap;
+  }
+  function caseRouting(){
+    const main=document.querySelector('main');
+    if(!main)return;
+    if(slug==='materials.html'){
+      const lead=main.querySelector('.mat-lead');
+      if(lead)lead.textContent=ct.library;
+      const stale=main.querySelector('.mat-hero a[href="../course-theory.html"]');
+      if(stale&&stale.parentElement){const parent=stale.parentElement;parent.replaceChildren(link('./course-theory.html',ct.chapter));}
+      for(const card of main.querySelectorAll('.mat-card')){
+        const code=card.querySelector('.mat-tag')?.textContent.trim().toLowerCase();
+        if(!/^(?:[epf][123]|[oms]cs)$/.test(code||''))continue;
+        const head=card.querySelector('h3 a'), actions=card.querySelector('.mat-actions');
+        if(!actions)continue;
+        if(head)head.href='./theory-'+code+'.html';
+        for(const [prefix,label] of [['theory',ct.chapter],['unit',ct.practice],['course-deck',ct.slides]]){
+          let a=[...actions.querySelectorAll('a')].find(a=>a.getAttribute('href')?.includes(prefix+'-'+code+'.html'));
+          if(!a)a=link('./'+prefix+'-'+code+'.html',label,'mat-link');
+          a.textContent=label;a.className=prefix==='theory'?'cima-flow-primary':'cima-flow-secondary';actions.append(a);
+        }
+        actions.classList.add('cima-library-steps');
+      }
+    }
+    if(slug==='trainer.html'){
+      const subject=main.querySelector('#subject-practice');
+      if(subject){
+        // Localized pages had written exercises scattered among subject quizzes. Keep nine subject links there.
+        for(const a of [...subject.querySelectorAll('a')]){
+          const href=a.getAttribute('href')||'';
+          if(/(?:ocs|mcs|scs)/.test(href)){const li=a.closest('li');if(li)li.remove();}
+        }
+        const former=main.querySelector('#case-study-practice');
+        const section=el('section','trainer-topic-section cima-case-route');section.id='case-study-practice';
+        section.setAttribute('aria-labelledby','case-study-practice-title');
+        const h=el('h2',null,ct.heading);h.id='case-study-practice-title';
+        section.append(h,el('p','trainer-instructions',ct.intro));
+        const grid=el('div','trainer-case-grid');
+        for(const [i,code] of caseCodes.entries()){
+          const card=el('article','trainer-case-card');
+          card.append(el('h3',null,code.toUpperCase()+' · '+flow.levels[i]),caseSteps(code));
+          grid.append(card);
+        }
+        section.append(grid);
+        if(former)former.replaceWith(section);else subject.after(section);
+        if(location.hash==='#case-study-practice')requestAnimationFrame(()=>section.scrollIntoView({block:'start',behavior:'instant'}));
+        const top=main.querySelector('.trainer-hero-actions');
+        if(top&&!top.querySelector('a[href="#case-study-practice"]')){
+          const a=link('#case-study-practice',ct.heading,'trainer-secondary-link');
+          top.firstElementChild?.after(a);
+        }
+      }
+    }
+    if(slug==='cima-cases.html'){
+      const hero=main.querySelector('.inner:has(h1)');
+      const extra=main.querySelector('#strategic-written-cases')?.closest('section');
+      if(extra&&hero&&extra!==hero)main.append(extra);
+      const lead=hero?.querySelector('.lead');if(lead)lead.append(document.createTextNode(' '+ct.ready));
+      for(const card of main.querySelectorAll('.case-bank-catalog article')){
+        const a=card.querySelector('a[href^="./cima-cases-"]');
+        const code=a?.getAttribute('href')?.match(/cima-cases-(ocs|mcs|scs)/)?.[1];
+        if(!code)continue;
+        // Retain existing descriptions; group variants separately from untimed cases.
+        for(const list of [...card.querySelectorAll('ul')])if(list.querySelector('a[href*="practice"],a[href*="loopline"],a[href*="pismennaya"],a[href*="preseen"],a[href*="predvaritelnye"],a[href*="northline"]'))list.remove();
+        const previous=a.parentElement;
+        if(previous?.tagName==='P'&&previous.childElementCount===1)previous.remove();else a.remove();
+        card.append(caseSteps(code));
+      }
+    }
+    const bank=slug.match(/^cima-cases-(ocs|mcs|scs)\.html$/);
+    if(bank){
+      const code=bank[1],hero=main.querySelector('.inner:has(h1)'),first=main.querySelector('article.management-unit[id]');
+      if(hero&&first){
+        // Move direct timed-training links out of the hero into the post-practice section.
+        for(const p of [...hero.querySelectorAll('p')])if(p.querySelector('a[href*="practice"],a[href*="loopline"],a[href*="pismennaya"],a[href*="preseen"],a[href*="predvaritelnye"],a[href*="northline"]'))p.remove();
+        const box=el('div','cima-study-flow');
+        box.append(el('p',null,ct.ready));
+        const actions=el('div','cima-study-flow-actions');
+        actions.append(link('#'+first.id,ct.first,'cima-flow-primary'),link('./cima-'+code+'.html',ct.back,'cima-flow-secondary'),link('./unit-'+code+'.html#worked',ct.example,'cima-flow-secondary'));
+        box.append(actions);hero.querySelector('.wrap')?.append(box);
+        const end=el('section','cima-case-route');end.id='case-writing-next';
+        end.append(el('h2',null,ct.continue),variantLinks(code),link('./cima-'+code+'.html',ct.back,'cima-flow-secondary'));
+        first.parentElement.append(end);
+        if(location.hash==='#case-writing-next')requestAnimationFrame(()=>end.scrollIntoView({block:'start',behavior:'instant'}));
+      }
+    }
+    const unitCode=slug.match(/^unit-(ocs|mcs|scs)\.html$/)?.[1];
+    if(unitCode){
+      const exam=main.querySelector('#cima-exam-next');
+      if(exam){
+        const next=el('div','cima-case-route');
+        next.append(el('p',null,ct.ready),link('./cima-cases-'+unitCode+'.html',ct.short,'cima-flow-primary'));
+        const variantsBox=el('details','cima-case-options');
+        variantsBox.append(el('summary',null,ct.options));
+        const old=exam.querySelector('.mat-actions');
+        if(old)variantsBox.append(old);
+        next.append(variantsBox);exam.append(next);
+      }
+    }
+    const preseen=/^scs-(?:predvaritelnye-materialy|preseen|northline-b-preseen)\.html$/.test(slug);
+    if(preseen){
+      const v=variants('scs')[slug.includes('northline')?1:0];
+      const next=el('div','cima-study-flow cima-no-print');
+      next.append(el('p',null,ct.read),link(v.href,ct.start+' · '+v.title,'cima-flow-primary'),link('./cima-cases-scs.html',ct.bank,'cima-flow-secondary'));
+      main.append(next);
+    }
+  }
+
   function commonPageToc(){
     const main=document.querySelector('main');
     if(!main || slug==='index.html' || main.querySelector('.cima-page-toc') || assessmentPage ||
@@ -479,6 +631,7 @@
     solutionLabels();
     learningFlow();
     homeLevelRoute();
+    caseRouting();
     if(/^theory-/.test(slug)) chapter();
     if(/^unit-/.test(slug)) unit();
     if(/^course-deck-/.test(slug)) deck();

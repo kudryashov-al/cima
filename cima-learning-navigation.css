@@ -103,3 +103,22 @@ body.cima-study-module main .cima-module-formats > a:last-child { font-weight:50
   body.cima-study-module main .cima-module-formats>a { min-width:0; width:100%; max-width:100%; box-sizing:border-box; white-space:normal; overflow-wrap:anywhere; }
 }
 .reader-actions .cima-flow-primary { background:#214e70; color:#fff !important; }
+
+/* Distinguish untimed learning and exam preparation from subject self-checks. */
+.cima-case-route { margin-block:1.1rem; padding:1rem; border:1px solid #b9cddb; border-radius:.55rem; background:#f5f8fb; color:#17354c; min-width:0; }
+.cima-case-route h2 { margin-top:0; }
+.cima-case-steps { margin-block:.7rem; min-width:0; }
+.cima-case-steps ol { margin:.5rem 0; padding-inline-start:1.4rem; }
+.cima-case-steps li { margin-block:.25rem; }
+.cima-case-steps li a { display:inline-flex; min-height:44px; align-items:center; overflow-wrap:anywhere; }
+.cima-case-options { margin-top:.65rem; }
+.cima-case-options summary { cursor:pointer; min-height:44px; padding:.45rem .55rem; font-weight:700; line-height:1.4; color:#214e70; border:1px solid #b9cddb; border-radius:.35rem; background:#fff; }
+.cima-case-variants { display:grid; gap:.75rem; margin-block:.5rem 1rem; }
+.cima-case-variant { display:grid; min-width:0; gap:.4rem; padding:.65rem; border:1px solid #cbd6dd; border-radius:.4rem; background:#fff; }
+.cima-case-note { grid-column:1/-1; margin:0; }
+.cima-case-variant .cima-flow-secondary { min-width:0; text-align:start; justify-content:flex-start; }
+.cima-library-steps { display:grid !important; grid-template-columns:minmax(0,1fr); align-items:stretch; gap:.45rem; }
+.cima-library-steps a { min-width:0; text-align:center; margin:0; }
+.cima-no-print a { margin:.3rem .4rem .3rem 0; }
+@media(min-width:850px) { .cima-case-route > .cima-case-variants { grid-template-columns:repeat(3,minmax(0,1fr)); }}
+@media print { .cima-no-print { display:none !important; } }
