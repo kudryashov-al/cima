@@ -24,7 +24,11 @@
   };
   const stylesheet=(name)=>{
     const href=new URL(name,src).href;
-    if([...document.querySelectorAll('link[rel="stylesheet"]')].some(x=>x.href===href)) return;
+    const target=new URL(href);
+    if([...document.querySelectorAll('link[rel="stylesheet"]')].some(x=>{
+      const current=new URL(x.href);
+      return current.origin===target.origin && current.pathname===target.pathname;
+    })) return;
     const node=document.createElement('link');
     node.rel='stylesheet'; node.href=href; document.head.append(node);
   };
