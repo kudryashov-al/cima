@@ -45,3 +45,28 @@ body.cima-design-slides #p1-topics .mat-grid{grid-template-columns:repeat(2,minm
  html[lang="ru"] body.cima-course-home #levels .level-grid article{padding:.8rem}
  body.cima-design-slides #p1-topics .mat-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* CIMA home only: keep the seasonal invitation in normal layout, never over a lesson card. */
+body.cima-course-home .home-route-actions>#ak-fortune-widget{
+ position:static;display:inline-flex;align-items:center;gap:.15rem;max-width:100%;width:auto;
+ margin-block:.2rem;z-index:auto;min-width:0;flex:0 1 auto
+}
+body.cima-course-home .home-route-actions #ak-fortune-trigger{
+ display:flex;flex-direction:row-reverse;align-items:center;gap:.15rem;inline-size:auto;max-inline-size:100%;
+ min-block-size:48px;padding:.15rem .35rem;background:#fffdf4;border:1px solid #d8b58a;
+ border-radius:.8rem;box-shadow:0 2px 8px #173c351a
+}
+body.cima-course-home .home-route-actions #ak-fortune-trigger svg{inline-size:54px;block-size:auto}
+body.cima-course-home .home-route-actions #ak-fortune-lettering{
+ padding:.2rem .3rem;box-shadow:none;background:transparent;border-radius:0;text-align:left
+}
+body.cima-course-home .home-route-actions #ak-fortune-badge,
+body.cima-course-home .home-route-actions #ak-fortune-action{font-size:.8rem}
+body.cima-course-home .home-route-actions #ak-fortune-hide{position:static;flex:0 0 44px}
+body.cima-course-home .home-route-actions #ak-fortune-snow{top:4%;right:5%;font-size:.8rem}
+body.cima-course-home .home-route-actions #ak-fortune-star{left:4%;top:4%;font-size:.7rem}
+body.cima-course-home .home-route-actions #ak-fortune-star-small{right:8%;bottom:4%;font-size:.65rem}
+@media(max-width:600px){
+ body.cima-course-home .home-route-actions>#ak-fortune-widget{flex-basis:100%;width:fit-content}
+ body.cima-course-home .home-route-actions #ak-fortune-trigger svg{inline-size:42px}
+}
