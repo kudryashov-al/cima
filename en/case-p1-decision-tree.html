@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Decision tree: what is information about demand worth? | P1 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/en/case-p1-decision-tree.html"><link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-p1-decision-tree.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-p1-decision-tree.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-p1-decision-tree.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-p1-decision-tree.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-p1-decision-tree.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css"><script src="../study-copy.js" defer></script><script src="../cima-stacked-case-language.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
+<header id="top" class="head cima-case-head"><div class="wrap mast"><a class="brand" href="./"><span>Study <b>CIMA</b></span><small>Alexander Kudryashov</small></a><nav class="nav" aria-label="Main navigation"><details class="cima-menugroup" name="cima-menu"><summary>CIMA levels</summary><div class="cima-menupanel"><a href="./cima-operational.html">Operational · E1, P1, F1</a><a href="./cima-management.html">Management · E2, P2, F2</a><a href="./cima-strategic.html">Strategic · E3, P3, F3</a></div></details><a href="./start.html">How to study</a><details class="cima-menugroup" name="cima-menu"><summary>Library</summary><div class="cima-menupanel"><a href="./materials.html">All materials</a><a href="./videos.html">Video lectures</a><a href="./ethics-theory.html">Ethics</a><a href="./slides.html">Slides</a><a href="./resources.html">Sources</a></div></details><a href="./trainer.html">Practice tests</a></nav></div><nav class="wrap cima-case-context" aria-label="Case navigation"><a href="./cima-p1.html" class="cima-case-return">← Back to P1</a><a href="./theory-p1.html">Chapter P1</a><a href="./cima-cases-ocs.html">Case bank</a></nav><nav class="wrap course-locale" id="case-language" aria-label="Case language"><a data-case-locale="ru" lang="ru" hreflang="ru" href="../case-p1-decision-tree.html" aria-label="Русский">RU</a> <a data-case-locale="en" lang="en" hreflang="en" href="./case-p1-decision-tree.html" aria-label="English" aria-current="page">EN</a> <a data-case-locale="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/case-p1-decision-tree.html" aria-label="简体中文">ZH</a> <a data-case-locale="vi" lang="vi" hreflang="vi" href="../vi/case-p1-decision-tree.html" aria-label="Tiếng Việt">VI</a> </nav></header><main class="wrap" id="main" data-study-material><p class="tag">Operational level · P1</p><h1>Decision tree: what is information about demand worth?</h1><p>Original teaching case. Not an official AICPA &amp; CIMA exam question.</p><h2>Scenario</h2><p>A network of repair shops is deciding whether to launch an equipment maintenance subscription. Financial outcomes are in RUB thousands relative to not launching. The outcomes include launch costs but exclude the fee for preliminary market research. All cash flows occur in one period and are not discounted in this exercise.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Demand</th>
+<th style="text-align: right;">Probability</th>
+<th style="text-align: right;">Outcome if launched</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Demand">High</td>
+<td style="text-align: right;" data-label="Probability">40%</td>
+<td style="text-align: right;" data-label="Outcome if launched">+180</td>
+</tr>
+<tr class="even">
+<td data-label="Demand">Low</td>
+<td style="text-align: right;" data-label="Probability">60%</td>
+<td style="text-align: right;" data-label="Outcome if launched">−100</td>
+</tr>
+</tbody>
+</table>
+<p>The company can commission research before making the decision for RUB 12 thousand. The research gives a positive signal in 75% of cases when demand is high and in 25% when demand is low. After receiving the result, the company can decide whether to launch. Not launching gives a payoff of 0 before the research fee.</p>
+<ol type="1">
+<li>Draw a decision tree. Determine the best choice without research.</li>
+<li>Find the probability of each signal and the expected payoff from launching after each. What should the company do after each signal?</li>
+<li>Calculate the value of the information before deducting the research fee and determine the maximum price the company should pay.</li>
+</ol>
+<details class="panel"><summary>Show full solution</summary><h3 id="как-построить-дерево">Building the tree</h3>
+<p>The first decision node compares proceeding without research against commissioning research. On the first branch, the company decides whether to launch. On the second branch, the result of the research is uncertain: it may give a positive or a negative signal. After either signal, the company again decides whether to launch. If it launches, high or low demand is a chance outcome. Work backwards through the tree: at a chance node calculate the probability-weighted expected payoff, and at a decision node choose the better option.</p>
+<p>Without research, the expected payoff from launching is 0.40 × 180 + 0.60 × (−100) = <strong>12</strong>. This is higher than the payoff of zero from not launching.</p>
+<h3 id="ветви-после-исследования">Branches after research</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Demand and signal</th>
+<th style="text-align: right;">Joint probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Demand and signal">High, positive</td>
+<td style="text-align: right;" data-label="Joint probability">0,40 × 0,75 = 0,30</td>
+</tr>
+<tr class="even">
+<td data-label="Demand and signal">Low, positive</td>
+<td style="text-align: right;" data-label="Joint probability">0,60 × 0,25 = 0,15</td>
+</tr>
+<tr class="odd">
+<td data-label="Demand and signal">High, negative</td>
+<td style="text-align: right;" data-label="Joint probability">0,40 × 0,25 = 0,10</td>
+</tr>
+<tr class="even">
+<td data-label="Demand and signal">Low, negative</td>
+<td style="text-align: right;" data-label="Joint probability">0,60 × 0,75 = 0,45</td>
+</tr>
+</tbody>
+</table>
+<p>The probabilities of a positive and negative signal are
+<strong>0,45</strong> and <strong>0,55</strong>. The probability of high demand after a positive signal is 0.30 / 0.45 = 2/3. The expected payoff from launching is (0.30 × 180 − 0.15 × 100) / 0.45 ≈
+<strong>86,67</strong>. After a negative signal, the probability of high demand is 0.10 / 0.55 = 2/11 and the expected payoff from launching is (0.10 × 180 − 0.45 × 100) / 0.55 ≈ <strong>−49,09</strong>. The company launches only after a positive signal. By then it has already incurred the research fee, which does not affect the choice between launching and not launching.</p>
+<h3 id="дерево-после-обратного-расчета">Working backwards through the decision tree</h3><table><thead><tr><th scope="col">Branch</th><th scope="col">Node</th><th scope="col">Chance outcomes if launched, RUB thousands</th><th scope="col">Decision and expected payoff, RUB thousands</th></tr></thead><tbody><tr><td data-label="Branch">No research</td><td data-label="Node">Launch decision</td><td data-label="Chance outcomes if launched, RUB thousands">High 0.40: +180. Low 0.60: −100.</td><td data-label="Decision and expected payoff, RUB thousands">Launch: +12. Do not launch: 0. Choose launch.</td></tr><tr><td data-label="Branch">Positive signal (45%)</td><td data-label="Node">Decision after the signal</td><td data-label="Chance outcomes if launched, RUB thousands">High 2/3: +180. Low 1/3: −100.</td><td data-label="Decision and expected payoff, RUB thousands">Launch: +86.67. Do not launch: 0. Choose launch.</td></tr><tr><td data-label="Branch">Negative signal (55%)</td><td data-label="Node">Decision after the signal</td><td data-label="Chance outcomes if launched, RUB thousands">High 2/11: +180. Low 9/11: −100.</td><td data-label="Decision and expected payoff, RUB thousands">Launch: −49.09. Do not launch: 0. Choose not to launch.</td></tr></tbody></table><p>The table shows the order of decisions. Without research, the company decides immediately whether to launch. With research, it decides after seeing the signal. The RUB 12 thousand fee applies to the entire research branch and is deducted once, regardless of the signal.</p>
+<h3 id="ценность-информации">Value of the information</h3>
+<p>Before deducting the research fee, the expected payoff under the optimal policy is
+<strong>39</strong>: only the positive-signal branch gives a non-zero result, 0.30 × 180 − 0.15 × 100. The expected payoff after paying RUB 12 thousand for the research is <strong>27</strong> thousand roubles. Compared with launching without research, the company gains 27 − 12 =
+<strong>15</strong> thousand roubles in additional expected payoff. The maximum price for the research is 39 − 12 = <strong>27</strong>. At that price, the two options have the same expected payoff.</p>
+<p>Maximising expected payoff assumes risk neutrality: the company does not prefer a smaller spread of outcomes when the mean payoff is the same. A positive signal does not eliminate risk: the probability of low demand after a positive signal is 1/3.</p>
+</details><h2>Self-check</h2><p>Why divide 0.30 by 0.45 when finding the probability of high demand given a positive signal?</p>
+<details><summary>Check answer</summary><p>0.30 is the probability that both high demand and a positive signal occur. Once the signal is positive, consider only outcomes with that signal. Their total probability is 0.45.</p>
+</details><h2>Primary sources</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=40">P1D: multi-stage decisions, Operational Level Exam Blueprint 2027/28</a>.</p>
+<p>For the current exam cycle, also refer to the <a href="https://assets.ctfassets.net/rb9cdnjh59cm/3refqwO2Li0jmeeRwGXTPc/638cac5832f8e05193270cc77986cfc2/operational-level-exam-blueprints-2026-2027.pdf#page=40">Operational Level Exam Blueprint 2026/27, P1D 1(b)</a>.</p>
+</main><footer><div class="wrap">© 2026 Alexander Kudryashov. Independent learning site.</div></footer></body></html>

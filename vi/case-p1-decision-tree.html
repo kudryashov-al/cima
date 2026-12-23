@@ -1,0 +1,73 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cây quyết định: thông tin về nhu cầu đáng giá bao nhiêu? | P1 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/vi/case-p1-decision-tree.html"><link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-p1-decision-tree.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-p1-decision-tree.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-p1-decision-tree.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-p1-decision-tree.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-p1-decision-tree.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css"><script src="../study-copy.js" defer></script><script src="../cima-stacked-case-language.js" defer></script></head><body><a class="skip" href="#main">Đến nội dung</a>
+<header id="top" class="head cima-case-head"><div class="wrap mast"><a class="brand" href="./"><span>Thực hành <b>CIMA</b></span><small>Alexander Kudryashov</small></a><nav class="nav" aria-label="Điều hướng trang"><details class="cima-menugroup" name="cima-menu"><summary>Các cấp độ CIMA</summary><div class="cima-menupanel"><a href="./cima-operational.html">Vận hành · E1, P1, F1</a><a href="./cima-management.html">Quản lý · E2, P2, F2</a><a href="./cima-strategic.html">Chiến lược · E3, P3, F3</a></div></details><a href="./start.html">Cách học</a><details class="cima-menugroup" name="cima-menu"><summary>Thư viện</summary><div class="cima-menupanel"><a href="./materials.html">Tất cả tài liệu</a><a href="./videos.html">Video bài giảng</a><a href="./ethics-theory.html">Đạo đức nghề nghiệp</a><a href="./slides.html">Slide bài giảng</a><a href="./resources.html">Tài liệu tham khảo</a></div></details><a href="./trainer.html">Luyện tập</a></nav></div><nav class="wrap cima-case-context" aria-label="Điều hướng tình huống"><a href="./cima-p1.html" class="cima-case-return">← Quay lại P1</a><a href="./theory-p1.html">Chương P1</a><a href="./cima-cases-ocs.html">Kho tình huống</a></nav><nav class="wrap course-locale" id="case-language" aria-label="Ngôn ngữ của tình huống"><a data-case-locale="ru" lang="ru" hreflang="ru" href="../case-p1-decision-tree.html" aria-label="Русский">RU</a> <a data-case-locale="en" lang="en" hreflang="en" href="../en/case-p1-decision-tree.html" aria-label="English">EN</a> <a data-case-locale="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/case-p1-decision-tree.html" aria-label="简体中文">ZH</a> <a data-case-locale="vi" lang="vi" hreflang="vi" href="./case-p1-decision-tree.html" aria-label="Tiếng Việt" aria-current="page">VI</a> </nav></header><main class="wrap" id="main" data-study-material><p class="tag">Cấp độ Vận hành · P1</p><h1>Cây quyết định: thông tin về nhu cầu đáng giá bao nhiêu?</h1><p>Bài thực hành do tác giả biên soạn, không phải câu hỏi thi chính thức của AICPA &amp; CIMA.</p><h2>Tình huống</h2><p>Một mạng lưới xưởng sửa chữa đang cân nhắc triển khai gói thuê bao bảo dưỡng thiết bị. Kết quả tài chính tính bằng nghìn RUB so với phương án không triển khai. Các kết quả đã bao gồm chi phí triển khai nhưng chưa tính phí nghiên cứu thị trường sơ bộ. Tất cả dòng tiền phát sinh trong một kỳ và không được chiết khấu trong bài này.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Nhu cầu</th>
+<th style="text-align: right;">Xác suất</th>
+<th style="text-align: right;">Kết quả nếu triển khai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Nhu cầu">Cao</td>
+<td style="text-align: right;" data-label="Xác suất">40%</td>
+<td style="text-align: right;" data-label="Kết quả nếu triển khai">+180</td>
+</tr>
+<tr class="even">
+<td data-label="Nhu cầu">Thấp</td>
+<td style="text-align: right;" data-label="Xác suất">60%</td>
+<td style="text-align: right;" data-label="Kết quả nếu triển khai">−100</td>
+</tr>
+</tbody>
+</table>
+<p>Công ty có thể chi 12 nghìn RUB để thực hiện nghiên cứu trước khi ra quyết định. Nghiên cứu cho tín hiệu tích cực trong 75% trường hợp nhu cầu cao và 25% trường hợp nhu cầu thấp. Sau khi nhận kết quả, công ty mới quyết định có triển khai hay không. Phương án không triển khai có kết quả bằng 0 trước khi trừ phí nghiên cứu.</p>
+<ol type="1">
+<li>Vẽ cây quyết định. Xác định phương án tối ưu nếu không nghiên cứu.</li>
+<li>Tính xác suất của từng tín hiệu và kết quả kỳ vọng nếu triển khai sau mỗi tín hiệu. Công ty nên quyết định thế nào sau khi nhận từng tín hiệu?</li>
+<li>Tính giá trị thông tin trước khi trừ phí nghiên cứu và xác định mức phí tối đa công ty nên trả.</li>
+</ol>
+<details class="panel"><summary>Xem lời giải đầy đủ</summary><h3 id="как-построить-дерево">Lập cây quyết định</h3>
+<p>Nút quyết định đầu tiên so sánh hai phương án: không nghiên cứu và có nghiên cứu. Ở nhánh thứ nhất, công ty quyết định có triển khai hay không. Ở nhánh thứ hai, kết quả nghiên cứu là ngẫu nhiên: có thể cho tín hiệu tích cực hoặc tiêu cực. Sau mỗi tín hiệu, công ty quyết định có triển khai hay không. Nếu triển khai, nhu cầu cao hay thấp là kết quả ngẫu nhiên. Tính ngược từ cuối cây: tại nút ngẫu nhiên, tính kết quả kỳ vọng theo xác suất; tại nút quyết định, chọn phương án tốt hơn.</p>
+<p>Nếu không nghiên cứu, kết quả kỳ vọng khi triển khai là 0,40 × 180 + 0,60 × (−100) = <strong>12</strong>. Kết quả này cao hơn phương án không triển khai, có giá trị bằng 0.</p>
+<h3 id="ветви-после-исследования">Các nhánh sau nghiên cứu</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Nhu cầu và tín hiệu</th>
+<th style="text-align: right;">Xác suất đồng thời</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Nhu cầu và tín hiệu">Cao, tích cực</td>
+<td style="text-align: right;" data-label="Xác suất đồng thời">0,40 × 0,75 = 0,30</td>
+</tr>
+<tr class="even">
+<td data-label="Nhu cầu và tín hiệu">Thấp, tích cực</td>
+<td style="text-align: right;" data-label="Xác suất đồng thời">0,60 × 0,25 = 0,15</td>
+</tr>
+<tr class="odd">
+<td data-label="Nhu cầu và tín hiệu">Cao, tiêu cực</td>
+<td style="text-align: right;" data-label="Xác suất đồng thời">0,40 × 0,25 = 0,10</td>
+</tr>
+<tr class="even">
+<td data-label="Nhu cầu và tín hiệu">Thấp, tiêu cực</td>
+<td style="text-align: right;" data-label="Xác suất đồng thời">0,60 × 0,75 = 0,45</td>
+</tr>
+</tbody>
+</table>
+<p>Xác suất của tín hiệu tích cực và tín hiệu tiêu cực lần lượt là
+<strong>0,45</strong> và <strong>0,55</strong>. Xác suất nhu cầu cao khi có tín hiệu tích cực là 0,30 / 0,45 = 2/3. Kết quả kỳ vọng nếu triển khai là (0,30 × 180 − 0,15 × 100) / 0,45 ≈
+<strong>86,67</strong>. Sau tín hiệu tiêu cực, xác suất nhu cầu cao là 0,10 / 0,55 = 2/11, và kết quả kỳ vọng nếu triển khai là (0,10 × 180 − 0,45 × 100) / 0,55 ≈ <strong>−49,09</strong>. Công ty chỉ triển khai nếu tín hiệu tích cực. Đến thời điểm nhận tín hiệu, công ty đã chịu phí nghiên cứu, nên khoản phí không ảnh hưởng đến lựa chọn triển khai hay không.</p>
+<h3 id="дерево-после-обратного-расчета">Tính ngược trên cây quyết định</h3><table><thead><tr><th scope="col">Nhánh</th><th scope="col">Nút</th><th scope="col">Kết quả ngẫu nhiên nếu triển khai, nghìn RUB</th><th scope="col">Quyết định và kết quả kỳ vọng, nghìn RUB</th></tr></thead><tbody><tr><td data-label="Nhánh">Không nghiên cứu</td><td data-label="Nút">Quyết định triển khai</td><td data-label="Kết quả ngẫu nhiên nếu triển khai, nghìn RUB">Cao 0,40: +180. Thấp 0,60: −100.</td><td data-label="Quyết định và kết quả kỳ vọng, nghìn RUB">Triển khai: +12. Không triển khai: 0. Chọn triển khai.</td></tr><tr><td data-label="Nhánh">Tín hiệu tích cực (45%)</td><td data-label="Nút">Quyết định sau tín hiệu</td><td data-label="Kết quả ngẫu nhiên nếu triển khai, nghìn RUB">Cao 2/3: +180. Thấp 1/3: −100.</td><td data-label="Quyết định và kết quả kỳ vọng, nghìn RUB">Triển khai: +86,67. Không triển khai: 0. Chọn triển khai.</td></tr><tr><td data-label="Nhánh">Tín hiệu tiêu cực (55%)</td><td data-label="Nút">Quyết định sau tín hiệu</td><td data-label="Kết quả ngẫu nhiên nếu triển khai, nghìn RUB">Cao 2/11: +180. Thấp 9/11: −100.</td><td data-label="Quyết định và kết quả kỳ vọng, nghìn RUB">Triển khai: −49,09. Không triển khai: 0. Chọn không triển khai.</td></tr></tbody></table><p>Bảng trình bày thứ tự ra quyết định. Nếu không nghiên cứu, công ty quyết định ngay có triển khai hay không. Nếu nghiên cứu, công ty quyết định sau khi nhận tín hiệu. Phí 12 nghìn RUB áp dụng cho toàn bộ nhánh có nghiên cứu và chỉ trừ một lần, bất kể tín hiệu nào xuất hiện.</p>
+<h3 id="ценность-информации">Giá trị thông tin</h3>
+<p>Trước khi trừ phí nghiên cứu, kết quả kỳ vọng của chính sách tối ưu là
+<strong>39</strong>: chỉ nhánh tín hiệu tích cực cho kết quả khác 0, bằng 0,30 × 180 − 0,15 × 100. Sau khi trả 12 nghìn RUB cho nghiên cứu, kết quả kỳ vọng là <strong>27</strong> nghìn RUB. So với triển khai mà không nghiên cứu, kết quả kỳ vọng tăng thêm 27 − 12 =
+<strong>15</strong> nghìn RUB. Mức phí tối đa cho nghiên cứu là 39 − 12 = <strong>27</strong>. Tại mức phí đó, hai lựa chọn có cùng kết quả kỳ vọng.</p>
+<p>Tối đa hóa kết quả kỳ vọng giả định công ty trung lập với rủi ro: nếu hai phương án có cùng kết quả kỳ vọng, công ty không ưu tiên phương án có kết quả ít phân tán hơn. Tín hiệu tích cực không loại bỏ rủi ro: xác suất nhu cầu thấp sau tín hiệu tích cực vẫn là 1/3.</p>
+</details><h2>Tự kiểm tra</h2><p>Vì sao chia 0,30 cho 0,45 khi tính xác suất nhu cầu cao sau khi nhận tín hiệu tích cực?</p>
+<details><summary>Xem đáp án</summary><p>0,30 là xác suất đồng thời xảy ra nhu cầu cao và tín hiệu tích cực. Khi đã nhận tín hiệu tích cực, chỉ xét những trường hợp có tín hiệu này. Tổng xác suất của các trường hợp đó là 0,45.</p>
+</details><h2>Nguồn tham khảo chính thức</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/7Jo9WS69kxFFuh0qXDbUmi/935327e26e4c9cc9fb47d82936d5e2d8/2610-278631_Blueprint_2027-28_-_Operational_-_Final.pdf#page=40">P1D: quyết định nhiều giai đoạn, Đề cương kỳ thi cấp độ Vận hành 2027/28</a>.</p>
+<p>Khi ôn thi theo chu kỳ hiện hành, tham khảo thêm <a href="https://assets.ctfassets.net/rb9cdnjh59cm/3refqwO2Li0jmeeRwGXTPc/638cac5832f8e05193270cc77986cfc2/operational-level-exam-blueprints-2026-2027.pdf#page=40">Đề cương kỳ thi cấp độ Vận hành 2026/27, P1D 1(b)</a>.</p>
+</main><footer><div class="wrap">© 2026 Alexander Kudryashov. Trang học tập độc lập.</div></footer></body></html>
