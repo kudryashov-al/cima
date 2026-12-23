@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两阶段 DCF 与最高可接受收购价格 | F3 CIMA</title><link rel="canonical" href="https://kudryashov-al.ru/cima/zh/case-f3-two-stage-dcf.html"><link rel="alternate" hreflang="ru" href="https://kudryashov-al.ru/cima/case-f3-two-stage-dcf.html"><link rel="alternate" hreflang="en" href="https://kudryashov-al.ru/cima/en/case-f3-two-stage-dcf.html"><link rel="alternate" hreflang="zh-Hans" href="https://kudryashov-al.ru/cima/zh/case-f3-two-stage-dcf.html"><link rel="alternate" hreflang="vi" href="https://kudryashov-al.ru/cima/vi/case-f3-two-stage-dcf.html"><link rel="alternate" hreflang="x-default" href="https://kudryashov-al.ru/cima/case-f3-two-stage-dcf.html"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../ocs-writing.css"><link rel="stylesheet" href="../cima-release-menu.css"><link rel="stylesheet" href="../cima-case-header.css"><script src="../study-copy.js" defer></script><meta name="description" content="F3 教学计算案例：两阶段 DCF、市场乘数、协同效益和最高可接受收购价格。"></head><body><a class="skip" href="#main">跳转到正文</a><header id="top" class="head cima-case-head"><div class="wrap mast"><a class="brand" href="./"><span>实训 <b>CIMA</b></span><small>亚历山大·库德里亚绍夫</small></a><nav class="nav" aria-label="网站导航"><details class="cima-menugroup" name="cima-menu"><summary>CIMA级别</summary><div class="cima-menupanel"><a href="./cima-operational.html">运营级 · E1、P1、F1</a><a href="./cima-management.html">管理级 · E2、P2、F2</a><a href="./cima-strategic.html">战略级 · E3、P3、F3</a></div></details><a href="./start.html">学习指南</a><details class="cima-menugroup" name="cima-menu"><summary>资料库</summary><div class="cima-menupanel"><a href="./materials.html">全部资料</a><a href="./videos.html">视频课程</a><a href="./ethics-theory.html">职业道德</a><a href="./slides.html">演示文稿</a><a href="./resources.html">参考资料</a></div></details><a href="./trainer.html">练习系统</a></nav></div><nav class="wrap cima-case-context" aria-label="案例导航"><a href="./cima-f3.html" class="cima-case-return">← 返回 F3</a><a href="./theory-f3.html">F3 理论章节</a><a href="./cima-cases-scs.html">案例库</a></nav><nav class="wrap course-locale" aria-label="页面语言"><a href="../case-f3-two-stage-dcf.html" lang="ru" hreflang="ru">Русский</a> <a href="../en/case-f3-two-stage-dcf.html" lang="en" hreflang="en">English</a> <a href="./case-f3-two-stage-dcf.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a> <a href="../vi/case-f3-two-stage-dcf.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav></header><main class="wrap" id="main" data-study-material><p class="tag">战略级 · F3</p><h1>两阶段 DCF 与最高可接受收购价格</h1><p>原创教学案例，并非 AICPA &amp; CIMA 官方考试题目。</p><p>原创计算案例。依据： <a href="https://assets.ctfassets.net/rb9cdnjh59cm/1xYBpahN547vP6sFmq5Uqm/65209280ab7f04b664069d170101e681/Strategic_level.pdf#page=23">AICPA &amp; CIMA, Strategic Level Examination Blueprint 2026/27, F3D，第43–44页</a>。本案例用于练习企业估值、估值方法的比较及买方收购财务结果分析，并非复现考试试题。</p>
+<h2 id="условия">题设</h2>
+<p>“材料环线”股份有限公司生产防护涂层。公司考虑收购水性分散体配方制造商“Lakoton”，或扩大自有生产线。两项投资互斥，因为均需使用同一实验室和同一工艺技术团队。自有生产线扩建项目扣除投资后的净现值（NPV）为5百万卢布。卖方报价103百万卢布购买“Lakoton”100%的股份，在估值日支付。</p>
+<p>全部金额单位为百万卢布。估值日记为 t = 0；未来现金流量于年末发生。在不考虑交易的情况下，向债权人和股东支付之前、以名义值计量的企业自由现金流量（FCFF）分别为8（第1年）和10（第2年）。从第3年起，每年增长2%。名义加权平均资本成本（WACC）为10%。“Lakoton”的计息债务市场价值为28，另有未包含在经营现金流量中的超额现金6。从经营性企业价值（EV）转换为股权价值无须作其他调整。</p>
+<p>最近12个月内，“Lakoton”的 EBITDA 为15，归属于普通股股东的净利润为9。两项指标均包含同一笔非经常性收入：税前1、税后0.75。三家上市可比公司的产品和市场均具备可比性。它们同一12个月期间的净利润及 EBITDA 已剔除非经常性项目，并采用统一的租赁会计口径。债务以市场价值计量；列示的现金余额均为超额现金。</p>
+<table>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>可比公司</th>
+<th style="text-align: right;">股权市场价值</th>
+<th style="text-align: right;">债务</th>
+<th style="text-align: right;">超额现金</th>
+<th style="text-align: right;">EBITDA</th>
+<th style="text-align: right;">归属于普通股股东的净利润</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="可比公司">A</td>
+<td style="text-align: right;" data-label="股权市场价值">96</td>
+<td style="text-align: right;" data-label="债务">32</td>
+<td style="text-align: right;" data-label="超额现金">8</td>
+<td style="text-align: right;" data-label="EBITDA">15</td>
+<td style="text-align: right;" data-label="归属于普通股股东的净利润">8</td>
+</tr>
+<tr class="even">
+<td data-label="可比公司">B</td>
+<td style="text-align: right;" data-label="股权市场价值">117</td>
+<td style="text-align: right;" data-label="债务">42</td>
+<td style="text-align: right;" data-label="超额现金">6</td>
+<td style="text-align: right;" data-label="EBITDA">17</td>
+<td style="text-align: right;" data-label="归属于普通股股东的净利润">9</td>
+</tr>
+<tr class="odd">
+<td data-label="可比公司">C</td>
+<td style="text-align: right;" data-label="股权市场价值">140</td>
+<td style="text-align: right;" data-label="债务">43</td>
+<td style="text-align: right;" data-label="超额现金">3</td>
+<td style="text-align: right;" data-label="EBITDA">18</td>
+<td style="text-align: right;" data-label="归属于普通股股东的净利润">10</td>
+</tr>
+</tbody>
+</table>
+<p>收购后，整合采购及实验室测试将在连续三年每年年末产生5的税后增量现金流量。整合成本包括收购日支付4、第一年年末再支付1。这些是考虑税收效应后的现金支出。按题设，所有增量现金流量的风险与企业经营风险相当，因此采用10%折现率。第三年之后不再有增量现金流量。上述金额未计入目标公司不考虑交易时的 FCFF。假定收购日无其他交易费用、融资税收效应或债务变动。</p>
+<h2 id="задания">任务</h2>
+<ol type="1">
+<li>使用两阶段现金流量折现法（DCF），计算“Lakoton”的经营性企业价值和100%股权价值。</li>
+<li>独立于 DCF，分别使用 EV/EBITDA 和 P/E 确定股权价值的估值范围及中位数。解释两种结果可能不同的原因。</li>
+<li>计算扣除整合费用现金流出后的协同效益现值。分别确定相对于放弃投资和扩建自有生产线方案时的最高可接受收购价格。论证报价103百万卢布时的投资决策。</li>
+</ol>
+<h2 id="исходные-формулы">所用公式</h2>
+<ul>
+<li>FCFF = EBIT × (1 − 所得税率) + 折旧 − 资本性支出 − 经营性营运资金增加额。本题已经给出 FCFF。</li>
+<li>TV₂ = FCFF₃ / (WACC − g)，其中 FCFF₃ = FCFF₂ × (1 + g)。永续增长公式要求 WACC &gt; g，且名义折现率、计价货币和现金流量的口径一致。</li>
+<li>EV₀ = FCFF₁ / (1 + WACC) + (FCFF₂ + TV₂) / (1 + WACC)²。</li>
+<li>股权价值 = EV − 计息债务市场价值 + 超额现金。</li>
+<li>EV/EBITDA =（股权市场价值 + 债务 − 超额现金）/ 正常化 EBITDA。P/E = 普通股市场价值 / 归属于普通股股东的正常化净利润。</li>
+<li>收购 NPV = 目标公司独立经营时的股权价值 + 净协同效益现值 − 股权收购价。对于互斥项目，最高可接受价格使收购项目的 NPV 等于最佳备选方案的 NPV；若放弃投资优于其他方案，则将放弃投资作为基准。</li>
+</ul>
+<details class="panel"><summary>查看完整解析</summary><h3 id="двухэтапный-dcf">两阶段 DCF</h3>
+<p>FCFF₃ = 10 × 1.02 = 10.20。第3年及以后的现金流量在第2年年末的价值为10.20 / (0.10 − 0.02) = 127.50。该金额已包含第3年的现金流量，但不包含第2年的现金流量。</p>
+<p>EV₀ = 8 / 1.10 + 10 / 1.10² + 127.50 / 1.10² = <strong>120.91百万卢布。</strong> EV 中终值的现值为105.37百万卢布。在不考虑交易时，100%股权价值为120.91 − 28 + 6 =
+<strong>98.91百万卢布。</strong> 日常经营所需的现金余额不再单独加回。</p>
+<h3 id="рыночное-сопоставление">市场乘数估值</h3>
+<p>目标公司的正常化 EBITDA 为15 − 1 = 14，正常化净利润为9 − 0.75 = 8.25。比较应采用过去12个月的财务指标，不能使用预测 FCFF 代替这些指标。</p>
+<table>
+<thead>
+<tr class="header">
+<th>可比公司</th>
+<th style="text-align: right;">EV（百万卢布）</th>
+<th style="text-align: right;">EV/EBITDA（倍）</th>
+<th style="text-align: right;">P/E（倍）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="可比公司">A</td>
+<td style="text-align: right;" data-label="EV（百万卢布）">120</td>
+<td style="text-align: right;" data-label="EV/EBITDA（倍）">8</td>
+<td style="text-align: right;" data-label="P/E（倍）">12</td>
+</tr>
+<tr class="even">
+<td data-label="可比公司">B</td>
+<td style="text-align: right;" data-label="EV（百万卢布）">153</td>
+<td style="text-align: right;" data-label="EV/EBITDA（倍）">9</td>
+<td style="text-align: right;" data-label="P/E（倍）">13</td>
+</tr>
+<tr class="odd">
+<td data-label="可比公司">C</td>
+<td style="text-align: right;" data-label="EV（百万卢布）">180</td>
+<td style="text-align: right;" data-label="EV/EBITDA（倍）">10</td>
+<td style="text-align: right;" data-label="P/E（倍）">14</td>
+</tr>
+</tbody>
+</table>
+<p>按 EV/EBITDA 乘数，目标公司的经营性企业价值为8 × 14 = 112至10 × 14 = 140，中位数估值为9 × 14 = 126。扣除净债务22后，股权价值范围为 <strong>90–118百万卢布</strong>，中位数估值为 <strong>104百万卢布。</strong></p>
+<p>使用 P/E 乘数时，估值范围直接对应股权价值：从12 × 8.25 =
+<strong>99百万卢布</strong> 到14 × 8.25 = <strong>115.50百万卢布。</strong> 中位数估值为13 × 8.25 = <strong>107.25百万卢布。</strong> 无须再针对债务及现金进行调整。</p>
+<p>DCF 的股权估值为98.91百万卢布，位于 EV/EBITDA 的估值范围内，且略低于 P/E 估值范围的下限。EV/EBITDA 并不直接考虑资本性支出的差异，而 P/E 对债务结构、利息费用和税收较为敏感。股票市场报价不能直接确定取得控制权的交易价格。应用市场乘数前，须核验增长前景、资本密集程度及盈利质量是否存在差异。不能在缺乏论证的情况下简单采用三种估值的算术平均值。</p>
+<h3 id="синергия-и-предельная-цена">协同效益与最高可接受价格</h3>
+<p>节约现金流量的现值为5 / 1.10 + 5 / 1.10² + 5 / 1.10³ = 12.43。整合现金支出的现值为4 + 1 / 1.10 = 4.91。使用未作中间舍入的数值计算，两者之差为 <strong>7.53百万卢布的净协同效益</strong>。</p>
+<p>相对于放弃投资，最高可接受价格为98.90909 + 7.52517 = <strong>106.43百万卢布。</strong> 按此价格收购，买方将全部估算的协同增值让渡给卖方。若收购方案不劣于扩建自有生产线方案，其 NPV 必须至少为5百万卢布。因此，相对于最佳备选方案的最高可接受价格为
+<strong>101.43百万卢布。</strong></p>
+<p>按103的报价收购，收购方案相对于放弃投资的 NPV 为 <strong>3.43百万卢布</strong>
+，但低于扩建方案
+<strong>1.57百万卢布。</strong> 在给定假设下，应选择扩建自有生产线。若卖方降价或能够证实额外的节约，可以重新开展收购谈判。若报价不变，还须核验整合延期及整合成本可能上升对交易预期结果的影响。</p>
+<h3 id="типичные-ошибки">常见错误</h3>
+<ul>
+<li>在终值公式中使用 FCFF₂ = 10而不是 FCFF₃ = 10.20，或将 TV₂ 仅折现一年而不是两年。</li>
+<li>对未经正常化调整的利润使用乘数，或在 P/E 估值结果中再次扣除净债务。</li>
+<li>将经营所需现金余额另行加回，或从 FCFF 中扣减利息支出的同时仍用 WACC 折现。</li>
+<li>将协同效益直接估算为未折现且未扣除整合成本的15百万卢布，或将三年节约额不当延续至无限期。</li>
+<li>将106.43百万卢布直接作为谈判中的最高可接受价格，而忽略扩建自有生产项目可获得5百万卢布 NPV 的备选机会。</li>
+</ul>
+<h3 id="независимые-проверки-расчетов">独立核验计算</h3>
+<ul>
+<li><strong>DCF 时间轴。</strong> 在第一年年末，含第一年现金流量在内的剩余现金流量价值为8 + (10 + 127.50) / 1.10 = 133.00。折现至估值日为120.90909。将净债务22加到未舍入的股权价值，可还原 EV。</li>
+<li><strong>市场乘数。</strong> 可比公司 B 的 EV = 117 + 42 − 6 = 153；反向核验9 × 17 = 153以及13 × 9 = 117。目标公司估值的中位数乘数可还原为(104 + 22) / 14 = 9，以及107.25 / 8.25 = 13。</li>
+<li><strong>交易现金流量。</strong> 收购价格与初始整合支出构成107的现金流出；此后各年净增量现金流量为4、5和5。其现值与未考虑交易的股权价值之和，再扣除107，得到 NPV 3.43426。扣除放弃的备选方案的 NPV 5后，结果为−1.56574百万卢布。</li>
+</ul>
+</details><h2>自测</h2><ol type="1">
+<li><strong>DCF 敏感性。</strong> 仅将 WACC 调整为11%，保持增长率及原始现金流量不变。不考虑交易的估值将如何变化？</li>
+</ol>
+<details><summary>查看答案 1</summary><p>TV₂ = 113.33；EV₀ = 107.31；股权价值 = 85.31百万卢布。在基准 WACC 下，经营性企业价值的约87%来自终值的现值。</p>
+</details><ol start="2" type="1">
+<li><strong>在既定报价下所需的节约金额。</strong> 以103收购时，需要多少净协同效益才能使收购与扩建方案等价？若整合成本不变，每年需实现多少相等的增量现金流量？</li>
+</ol>
+<details><summary>查看答案 2</summary><p>103 + 5 − 98.90909 = 9.09091百万卢布的净协同效益。每年所需现金流量为(9.09091 + 4 + 1 / 1.10) / 2.486852 ≈ <strong>5.63百万卢布。</strong> 每年需要比原预测多获得约0.63百万卢布。</p>
+</details><h2>原始资料来源</h2><p><a href="https://assets.ctfassets.net/rb9cdnjh59cm/1xYBpahN547vP6sFmq5Uqm/65209280ab7f04b664069d170101e681/Strategic_level.pdf">Strategic 2026/27 考试大纲</a> · <a href="https://www.aicpa-cima.com/resources/download/strategic-level-exam-blueprints/">现行 Strategic 级别考试大纲</a>。</p>
+<p><a href="./theory-f3.html">← 返回 F3 理论章节</a></p><p>2026/27 年度战略级完整考试大纲: <a href="https://assets.ctfassets.net/rb9cdnjh59cm/17VA2GRaWgchHu2V2MjC9q/efc6131dd072f55942016b1b1cd2bcc2/strategic-level-exam-blueprints-2026-2027.pdf#page=44">F3D 2(a–b)</a>.</p>
+</main><footer><div class="wrap">© 2026 亚历山大·库德里亚绍夫。独立学习网站。</div></footer></body></html>
