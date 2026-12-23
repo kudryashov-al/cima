@@ -235,7 +235,7 @@
 
   function unit(){
     const content=document.querySelector('main > .mat-content:not([data-presentation])');
-    const entries=[['theory',t[5]],['worked',t[6]],['practice',t[7]],['self-check',t[8]]]
+    const entries=[['theory',t[5]],['worked',t[6]],['practice',t[7]],['self-check',t[8]],['cima-exam-next',flow.examNext]]
       .filter(([id])=>content?.querySelector('#'+id)).map(([id,label])=>['#'+id,label]);
     if(entries.length>1) layout(content,toc(entries).aside);
   }
@@ -317,9 +317,106 @@
     if(mirrors.length===2) line.prepend(...mirrors);
   }
 
+  // A subject is studied in three steps. Slides remain an optional revision resource.
+  const flowCopy={
+    ru:{steps:['1. Обзор','2. Учебная глава','3. Примеры и задачи','Презентация (дополнительно)'], hints:['Ознакомьтесь с программой предмета, затем изучите учебную главу.','После изучения главы перейдите к примерам с разбором.','Изучите пример с решением, выполните задания самостоятельно и проверьте себя.','Используйте презентацию для повторения. Затем выполните тренировочные задания.'], next:['Начать изучение главы','Далее: примеры с разбором','К примерам с разбором','К примерам с разбором'], theory:'Назад к учебной главе', self:'К самопроверке', independent:'Далее: решить самостоятельно', after:'Далее: самопроверка', home:'Главная', levels:['Операционный уровень','Управленческий уровень','Стратегический уровень'], subject:'Предмет: теория и практика', exam:'После изучения трех предметов', route:'Порядок обучения: выберите предмет, изучите главу, разберите примеры, решите задачи и проверьте себя. После трех предметов переходите к ситуационному экзамену.', optional:'Презентации служат для повторения и не заменяют учебные главы.', examNext:'Дополнительная подготовка к ситуационному экзамену'},
+    en:{steps:['1. Overview','2. Study chapter','3. Examples and exercises','Slides (optional)'], hints:['Review the subject outline, then study the chapter.','After studying the chapter, move on to worked examples.','Study a worked example, solve exercises independently, and check your understanding.','Use the slides for revision, then complete the practice exercises.'], next:['Start studying the chapter','Next: worked examples','Go to worked examples','Go to worked examples'], theory:'Back to study chapter', self:'Go to self-check', independent:'Next: independent practice', after:'Next: self-check', home:'Home', levels:['Operational level','Management level','Strategic level'], subject:'Subject: theory and practice', exam:'After studying all three subjects', route:'Choose a subject, study the chapter, review worked examples, practise independently and check your understanding. After all three subjects, proceed to the case study exam.', optional:'Slides are optional revision materials, not a substitute for study chapters.', examNext:'Further case study preparation'},
+    zh:{steps:['1. 科目概览','2. 学习章节','3. 例题与练习','幻灯片（选学）'], hints:['先浏览科目大纲，再学习章节。','学完章节后，进入例题解析。','先阅读例题解析，再独立完成练习并进行自测。','使用幻灯片复习，然后完成练习。'], next:['开始学习章节','下一步：例题解析','查看例题解析','查看例题解析'], theory:'返回学习章节', self:'前往自测', independent:'下一步：独立练习', after:'下一步：自测', home:'首页', levels:['运营级','管理级','战略级'], subject:'科目：理论与实践', exam:'学完三个科目后进行', route:'选择科目，学习章节，阅读例题解析，独立完成练习并进行自测。学完三个科目后，再准备案例分析考试。', optional:'幻灯片是选学的复习资料，不代替学习章节。', examNext:'案例分析考试拓展练习'},
+    vi:{steps:['1. Tổng quan','2. Chương lý thuyết','3. Ví dụ và bài tập','Trang chiếu (tùy chọn)'], hints:['Xem đề cương môn học, sau đó học chương lý thuyết.','Sau khi học xong chương, chuyển sang ví dụ có lời giải.','Đọc ví dụ có lời giải, tự làm bài tập rồi kiểm tra kiến thức.','Dùng trang chiếu để ôn tập, sau đó hoàn thành bài tập thực hành.'], next:['Bắt đầu học chương','Tiếp theo: ví dụ có lời giải','Đến ví dụ có lời giải','Đến ví dụ có lời giải'], theory:'Quay lại chương lý thuyết', self:'Đến phần tự kiểm tra', independent:'Tiếp theo: tự làm bài tập', after:'Tiếp theo: tự kiểm tra', home:'Trang chủ', levels:['Cấp độ vận hành','Cấp độ quản lý','Cấp độ chiến lược'], subject:'Môn học: lý thuyết và thực hành', exam:'Sau khi học xong ba môn', route:'Chọn môn học, học chương lý thuyết, đọc ví dụ có lời giải, tự làm bài tập và tự kiểm tra. Sau khi học xong ba môn, chuyển sang kỳ thi tình huống.', optional:'Trang chiếu dùng để ôn tập và không thay thế chương lý thuyết.', examNext:'Luyện thêm cho kỳ thi tình huống'}
+  };
+  const flow=flowCopy[lang]||flowCopy.ru;
+  function learningFlow(){
+    const match=slug.match(/^(cima|theory|unit|course-deck)-(e[123]|p[123]|f[123]|ocs|mcs|scs)\.html$/);
+    const nav=document.querySelector('.cima-module-formats');
+    if(!match||!nav)return;
+    const [,format,code]=match, stage=['cima','theory','unit','course-deck'].indexOf(format);
+    const exam=/cs$/.test(code);
+    const level=exam?['ocs','mcs','scs'].indexOf(code):Number(code[1])-1;
+    const levelHref='./cima-'+['operational','management','strategic'][level]+'.html';
+    const order=['cima','theory','unit','course-deck'];
+    const items=order.map(prefix=>[...nav.querySelectorAll('a')].find(a=>a.getAttribute('href')?.includes(prefix+'-'+code+'.html')));
+    if(items.some(a=>!a))return;
+    items.forEach((a,i)=>{a.textContent=flow.steps[i];nav.append(a);});
+    const box=el('div','cima-study-flow');
+    const row=el('div','cima-study-flow-actions');
+    const nextHref=stage===0?'./theory-'+code+'.html':stage===2?'#worked':'./unit-'+code+'.html#worked';
+    box.append(el('p',null,flow.hints[stage]));
+    row.append(link(nextHref,flow.next[stage],'cima-flow-primary'));
+    const original=nav.parentElement.querySelector('.mat-actions:not(.cima-module-formats)');
+    if(stage===0){
+      // Keep the overview's supplementary links, but give the study chapter sole primary emphasis.
+      for(const a of document.querySelectorAll('main .mat-promo .mat-btn, main > p.wrap .primary, main > nav.wrap .primary, main > .cima-module-detail .primary')){
+        a.classList.remove('primary','mat-btn');a.classList.add('cima-flow-secondary');
+      }
+    }else if(stage===2){
+      const practice=original?.querySelector('a[href="#practice"]');
+      if(practice){practice.className='cima-flow-secondary';row.append(practice);}
+      else row.append(link('#practice',t[7],'cima-flow-secondary'));
+      row.append(link('#self-check',flow.self,'cima-flow-secondary'));
+      row.append(link('./theory-'+code+'.html',flow.theory,'cima-flow-secondary'));
+      const back=original&&[...original.querySelectorAll('a')].find(a=>a.getAttribute('href')===levelHref);
+      if(back){back.className='cima-flow-secondary';row.append(back);}
+      if(original&&!original.children.length)original.remove();
+      else if(exam&&original){
+        const end=el('section','cima-study-flow cima-flow-exam-next');
+        end.id='cima-exam-next';
+        end.append(el('h2',null,flow.examNext),original);
+        document.querySelector('main > .mat-content')?.append(end);
+      }
+      for(const [id,to,label] of [['worked','practice',flow.independent],['practice','self-check',flow.after]]){
+        const section=document.getElementById(id);
+        if(section&&section.tagName==='SECTION'){
+          const next=el('div','cima-study-continuation');
+          next.append(link('#'+to,label,'cima-flow-primary'));section.append(next);
+        }
+      }
+    }else if(stage===1){
+      const next=document.querySelector('.reader-actions a[href^="./unit-"]');
+      if(next){next.textContent=flow.next[1];next.className='cima-flow-primary';}
+      else{const end=el('div','cima-study-continuation');end.append(link('./unit-'+code+'.html#worked',flow.next[1],'cima-flow-primary'));document.querySelector('main > .reader-body')?.append(end);}
+    }else if(stage===3){
+      row.append(link('./theory-'+code+'.html',flow.theory,'cima-flow-secondary'));
+    }
+    box.append(row);nav.after(box);
+    const crumb=document.querySelector('.mat-hero .mat-breadcrumb');
+    if(crumb){
+      crumb.replaceChildren(link('./',flow.home),document.createTextNode(' / '),link(levelHref,flow.levels[level]),document.createTextNode(' / '),link('./cima-'+code+'.html',code.toUpperCase()),document.createTextNode(' / '));
+      const current=el('span',null,flow.steps[stage]);current.setAttribute('aria-current','page');crumb.append(current);
+    }
+    if(stage===0){
+      const main=document.querySelector('main'), detail=main?.querySelector(':scope > .cima-module-detail');
+      if(detail){
+        const early=[...main.children].slice(1,[...main.children].indexOf(detail)).filter(n=>n.matches('.mat-promo,p.wrap,nav.wrap'));
+        if(early.length)detail.after(...early);
+      }
+    }
+  }
+  function homeLevelRoute(){
+    if(slug==='index.html'){
+      const levels=document.querySelector('#levels');
+      const introduction=levels?.querySelector('p.sectionIntro');
+      if(introduction)introduction.append(document.createTextNode(' '+flow.route));
+      const resume=document.querySelector('a[data-resume]'), detail=document.querySelector('.home-p1-details');
+      if(resume&&detail){const row=el('div','cima-resume-optional');row.append(resume);detail.querySelector('summary')?.after(row);}
+    }
+    if(slug==='start.html'){
+      const route=document.querySelector('.student-level-route');
+      const p=route?.querySelector('p');
+      if(p){p.textContent=flow.route; p.after(el('p','cima-route-note',flow.optional));}
+    }
+    if(/^cima-(operational|management|strategic)\.html$/.test(slug)){
+      for(const label of document.querySelectorAll('.level-label')){
+        const card=label.closest('article')||label.parentElement;
+        const href=card.querySelector('a[href*="cima-"]')?.getAttribute('href')||'';
+        if(/cima-(ocs|mcs|scs)\.html/.test(href))label.textContent=flow.exam;
+        else if(/cima-[epf][123]\.html/.test(href))label.textContent=flow.subject;
+      }
+    }
+  }
+
   function commonPageToc(){
     const main=document.querySelector('main');
-    if(!main || main.querySelector('.cima-page-toc') || assessmentPage ||
+    if(!main || slug==='index.html' || main.querySelector('.cima-page-toc') || assessmentPage ||
       main.querySelector('[data-trainer],[data-mock]')) return;
     const old=main.querySelector('.lesson-grid > .lesson-nav');
     if(old){
@@ -380,6 +477,8 @@
     f2();
     e3();
     solutionLabels();
+    learningFlow();
+    homeLevelRoute();
     if(/^theory-/.test(slug)) chapter();
     if(/^unit-/.test(slug)) unit();
     if(/^course-deck-/.test(slug)) deck();

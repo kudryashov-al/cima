@@ -75,3 +75,31 @@ body.cima-study-module main .mat-promo[hidden], body.cima-study-module main .mat
 body.cima-study-slides .mat-deck-controls{margin-block:.5rem}
 @media(max-width:700px){body.cima-study-module main .cima-module-formats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}}
 @media(max-width:480px){body.cima-study-module main :is(.mat-hero,.inner) h1{font-size:clamp(1.6rem,7.2vw,2.05rem);max-width:none}}
+
+/* The study route is distinct from optional formats. */
+.cima-study-flow { margin: .8rem 0 1.1rem; padding: .85rem 1rem; background:#f1f6fa; border:1px solid #b9cddb; border-inline-start:4px solid #234f72; border-radius:.4rem; color:#17354c; }
+.cima-study-flow p { margin:0 0 .6rem; font-weight:500; line-height:1.5; }
+.cima-study-flow-actions { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+.cima-flow-primary,.cima-flow-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.5rem .81rem; border-radius:.35rem; line-height:1.35; text-align:center; font-weight:700; max-width:100%; overflow-wrap:anywhere; border:1px solid #214e70; }
+.cima-flow-primary { background:#214e70; color:#fff !important; text-decoration:none; }
+.cima-flow-secondary { background:white; color:#214e70 !important; text-decoration:none; }
+.cima-flow-primary:hover { background:#143754; }
+.cima-flow-secondary:hover { background:#e3edf4; }
+.cima-flow-primary:focus-visible,.cima-flow-secondary:focus-visible { outline:2px solid #7c3c25; outline-offset:3px; }
+body.cima-study-module main .cima-module-formats { align-items:stretch; }
+body.cima-study-module main .cima-module-formats > a:last-child { font-weight:500; border-style:dashed; }
+.cima-study-continuation { margin:1rem 0; }
+.cima-flow-exam-next h2 { margin-top:0; }
+.cima-resume-optional { margin-block:.6rem; }
+.cima-route-note { font-size:.95em; }
+@media(max-width:600px) {
+  .cima-study-flow { padding:.7rem; }
+  .cima-study-flow-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .cima-study-flow-actions a { width:100%; box-sizing:border-box; }
+}
+
+@media(max-width:420px) {
+  body.cima-study-module main .cima-module-formats { grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; max-width:100%; box-sizing:border-box; }
+  body.cima-study-module main .cima-module-formats>a { min-width:0; width:100%; max-width:100%; box-sizing:border-box; white-space:normal; overflow-wrap:anywhere; }
+}
+.reader-actions .cima-flow-primary { background:#214e70; color:#fff !important; }
