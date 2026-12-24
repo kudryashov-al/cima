@@ -41,25 +41,25 @@
 <tbody>
 <tr class="odd">
 <td data-label="Demand and signal">High, positive</td>
-<td style="text-align: right;" data-label="Joint probability">0,40 × 0,75 = 0,30</td>
+<td style="text-align: right;" data-label="Joint probability">0.40 × 0.75 = 0.30</td>
 </tr>
 <tr class="even">
 <td data-label="Demand and signal">Low, positive</td>
-<td style="text-align: right;" data-label="Joint probability">0,60 × 0,25 = 0,15</td>
+<td style="text-align: right;" data-label="Joint probability">0.60 × 0.25 = 0.15</td>
 </tr>
 <tr class="odd">
 <td data-label="Demand and signal">High, negative</td>
-<td style="text-align: right;" data-label="Joint probability">0,40 × 0,25 = 0,10</td>
+<td style="text-align: right;" data-label="Joint probability">0.40 × 0.25 = 0.10</td>
 </tr>
 <tr class="even">
 <td data-label="Demand and signal">Low, negative</td>
-<td style="text-align: right;" data-label="Joint probability">0,60 × 0,75 = 0,45</td>
+<td style="text-align: right;" data-label="Joint probability">0.60 × 0.75 = 0.45</td>
 </tr>
 </tbody>
 </table>
 <p>The probabilities of a positive and negative signal are
-<strong>0,45</strong> and <strong>0,55</strong>. The probability of high demand after a positive signal is 0.30 / 0.45 = 2/3. The expected payoff from launching is (0.30 × 180 − 0.15 × 100) / 0.45 ≈
-<strong>86,67</strong>. After a negative signal, the probability of high demand is 0.10 / 0.55 = 2/11 and the expected payoff from launching is (0.10 × 180 − 0.45 × 100) / 0.55 ≈ <strong>−49,09</strong>. The company launches only after a positive signal. By then it has already incurred the research fee, which does not affect the choice between launching and not launching.</p>
+<strong>0.45</strong> and <strong>0.55</strong>. The probability of high demand after a positive signal is 0.30 / 0.45 = 2/3. The expected payoff from launching is (0.30 × 180 − 0.15 × 100) / 0.45 ≈
+<strong>86.67</strong>. After a negative signal, the probability of high demand is 0.10 / 0.55 = 2/11 and the expected payoff from launching is (0.10 × 180 − 0.45 × 100) / 0.55 ≈ <strong>−49.09</strong>. The company launches only after a positive signal. By then it has already incurred the research fee, which does not affect the choice between launching and not launching.</p>
 <h3 id="дерево-после-обратного-расчета">Working backwards through the decision tree</h3><table><thead><tr><th scope="col">Branch</th><th scope="col">Node</th><th scope="col">Chance outcomes if launched, RUB thousands</th><th scope="col">Decision and expected payoff, RUB thousands</th></tr></thead><tbody><tr><td data-label="Branch">No research</td><td data-label="Node">Launch decision</td><td data-label="Chance outcomes if launched, RUB thousands">High 0.40: +180. Low 0.60: −100.</td><td data-label="Decision and expected payoff, RUB thousands">Launch: +12. Do not launch: 0. Choose launch.</td></tr><tr><td data-label="Branch">Positive signal (45%)</td><td data-label="Node">Decision after the signal</td><td data-label="Chance outcomes if launched, RUB thousands">High 2/3: +180. Low 1/3: −100.</td><td data-label="Decision and expected payoff, RUB thousands">Launch: +86.67. Do not launch: 0. Choose launch.</td></tr><tr><td data-label="Branch">Negative signal (55%)</td><td data-label="Node">Decision after the signal</td><td data-label="Chance outcomes if launched, RUB thousands">High 2/11: +180. Low 9/11: −100.</td><td data-label="Decision and expected payoff, RUB thousands">Launch: −49.09. Do not launch: 0. Choose not to launch.</td></tr></tbody></table><p>The table shows the order of decisions. Without research, the company decides immediately whether to launch. With research, it decides after seeing the signal. The RUB 12 thousand fee applies to the entire research branch and is deducted once, regardless of the signal.</p>
 <h3 id="ценность-информации">Value of the information</h3>
 <p>Before deducting the research fee, the expected payoff under the optimal policy is
