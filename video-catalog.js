@@ -1,9 +1,12 @@
 'use strict';
 (()=>{
  const v=document.querySelector('#cover-film');
- if(!v)return;
+ if(!v||v.controls)return;
  const shell=v.closest('[data-course-motion]');
+ if(!shell)return;
  const btn=shell.querySelector('[data-motion-toggle]');
+ if(!btn)return;
+ btn.hidden=false;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const save=!!navigator.connection?.saveData;
  const setButton=(paused)=>{

@@ -278,6 +278,8 @@
     if(sources) entries.push(['#deck-sources',t[9]]);
     end.append(line);
     slides[slides.length-1].after(end);
+    // LMS deck has one native toolbar. Keep the original slide controls and end-of-deck study link.
+    if(document.body.classList.contains("cima-lms-study"))return;
     const {aside,nav}=toc(entries);
     layout(presentation,aside);
     const originalSelect=top.querySelector('[data-jump]');
@@ -377,7 +379,8 @@
     }else if(stage===3){
       row.append(link('./theory-'+code+'.html',flow.theory,'cima-flow-secondary'));
     }
-    box.append(row);nav.after(box);
+    box.append(row);
+    if(!document.body.classList.contains("cima-lms-study") || stage===2)nav.after(box);
     const crumb=document.querySelector('.mat-hero .mat-breadcrumb');
     if(crumb){
       crumb.replaceChildren(link('./',flow.home),document.createTextNode(' / '),link(levelHref,flow.levels[level]),document.createTextNode(' / '),link('./cima-'+code+'.html',code.toUpperCase()),document.createTextNode(' / '));
@@ -568,7 +571,7 @@
 
   function commonPageToc(){
     const main=document.querySelector('main');
-    if(!main || slug==='index.html' || main.querySelector('.cima-page-toc') || assessmentPage ||
+    if(!main || slug==='index.html' || (document.body.classList.contains('cima-lms-study') && /^(?:course-deck-|cima-[epf][123]\.html|cima-(?:ocs|mcs|scs)\.html)/.test(slug)) || main.querySelector('.cima-page-toc') || assessmentPage ||
       main.querySelector('[data-trainer],[data-mock]')) return;
     const old=main.querySelector('.lesson-grid > .lesson-nav');
     if(old){

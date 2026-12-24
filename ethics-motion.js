@@ -10,7 +10,7 @@ document.querySelectorAll('[data-ethics-case]').forEach((el,i)=>{
  });
 });
 const motion=document.querySelector('[data-course-motion]');
-if(motion){
+if(motion && !motion.querySelector("#cover-film")){
  const btn=motion.querySelector('[data-motion-toggle]');
  btn.hidden=false;
  btn.addEventListener('click',()=>{
