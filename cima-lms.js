@@ -87,3 +87,48 @@ separator.addEventListener('keydown',e=>{if(separator.tabIndex<0)return;let targ
 wide.addEventListener?.('change',sync);window.addEventListener('resize',sync,{passive:true});if('ResizeObserver'in window)new ResizeObserver(sync).observe(grid);
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});if(workspace.querySelector('main'))new MutationObserver(sync).observe(workspace.querySelector('main'),{attributes:true,attributeFilter:['class']});sync();
 })();
+
+/* Follow-up: accessible table names and contextual navigation, without changing materials. */
+(()=>{'use strict';
+const lang=document.documentElement.lang.split('-')[0],file=location.pathname.split('/').pop()||'index.html';
+const labels={ru:{table:'Таблица'},en:{table:'Table'},zh:{table:'表格'},vi:{table:'Bảng'}}[lang]||{table:'Table'};
+const context={
+ 'ethics.html':'ethics-theory.html','ethics-principles.html':'ethics-theory.html','ethics-decisions.html':'ethics-theory.html','author-video-map.html':'videos.html','open-flexible-budget.html':'cima-p1.html','ifrs-18.html':'resources.html',
+ 'official-exam-guide.html':'resources.html','course-videos.html':'videos.html','course-casebook.html':'cima-cases.html','course-open-resources.html':'resources.html','course-ethics.html':'ethics-theory.html','cima-dec23-practice.html':'trainer.html'
+};
+function tidy(t){return (t||'').replace(/\s+/g,' ').trim()}
+function headingBefore(table){
+ for(let n=table;n&&n!==document.body;n=n.parentElement){
+  for(let prior=n.previousElementSibling;prior;prior=prior.previousElementSibling){
+   // Never use text from another table or hidden content as a label.
+   if(prior.matches('table,[hidden],template,script,style'))continue;
+   if(prior.matches('h1,h2,h3,h4,h5,h6,summary'))return tidy(prior.textContent);
+   const hs=[...prior.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h=>!h.closest('[hidden],template'));
+   if(hs.length)return tidy(hs.at(-1).textContent);
+  }
+  if(n.matches('details')){const s=n.querySelector(':scope > summary');if(s)return tidy(s.textContent)}
+  if(n.matches('main'))break;
+ }
+ return tidy(document.querySelector('main h1,h1')?.textContent);
+}
+function nameTables(){
+ for(const [index,t] of [...document.querySelectorAll('table')].entries()){
+  if(t.hasAttribute('aria-label')||t.hasAttribute('aria-labelledby')||tidy(t.caption?.textContent))continue;
+  const head=headingBefore(t).slice(0,120), cols=[...t.querySelectorAll('thead tr:first-child th,tbody tr:first-child th, :scope > tr:first-child th')].filter(x=>x.closest('table')===t).slice(0,3).map(x=>tidy(x.textContent)).filter(Boolean).join(' / ').slice(0,110);
+  t.setAttribute('aria-label',`${labels.table} ${index+1}${head?' — '+head:''}${cols?' ('+cols+')':''}`);
+ }
+}
+function run(){
+ const nav=document.querySelector('.cima-lms-sidebar-content');
+ if(nav&&context[file]&&!nav.querySelector('[aria-current]')){
+  const a=[...nav.querySelectorAll('a[href]')].find(a=>new URL(a.getAttribute('href'),location.href).pathname.split('/').pop()===context[file]);
+  if(a){a.classList.add('is-current');a.setAttribute('aria-current','location')}
+ }
+ if(/^unit-[epf][123]\.html$/.test(file))for(const a of document.querySelectorAll('main a.mat-link'))if(/^[EPF][123]$/.test(tidy(a.textContent)))a.classList.add('cima-code-target');
+ if(lang==='zh'&&file==='theory-scs.html')document.querySelector('main nav[aria-label="SCS 书面练习与案例资料"]')?.classList.add('cima-written-links');
+ nameTables();
+ // Some quizzes display existing tables only after entering a stage. Label newly inserted tables, no scoring hooks.
+ new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('table')||n.querySelector?.('table')))))nameTables()}).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();

@@ -485,6 +485,46 @@
         actions.classList.add('cima-library-steps');
       }
     }
+    if(slug==='materials.html'){
+      // Four compact anchor destinations replace an oversized duplicate TOC. Preserve all existing cards and links.
+      main.classList.add('cima-library-main');
+      const content=main.querySelector(':scope > .mat-content');
+      const sections=[...(content?.querySelectorAll(':scope > .mat-section[id]')||[])];
+      if(sections.length===3){
+        const examSection=el('section','mat-section');examSection.id='library-case-studies';
+        examSection.append(el('h2',null,ct.heading));
+        const examGrid=el('div','mat-grid');
+        for(const section of sections){
+          const card=[...section.querySelectorAll('.mat-card')].find(card=>/^(OCS|MCS|SCS)$/.test(card.querySelector('.mat-tag')?.textContent.trim()||''));
+          if(card)examGrid.append(card);
+        }
+        if(examGrid.children.length===3){examSection.append(examGrid);content.append(examSection);sections.push(examSection);}
+        const index=el('nav','cima-library-index');
+        index.setAttribute('aria-label',({ru:'Разделы библиотеки',en:'Library sections',zh:'资料库章节',vi:'Các mục thư viện'})[lang]||'Library sections');
+        for(const section of sections){const h=section.querySelector('h2');if(h)index.append(link('#'+section.id,h.textContent.trim()));}
+        content.prepend(index);
+      }
+    }
+    const overviewCode=slug.match(/^cima-(ocs|mcs|scs)\.html$/)?.[1];
+    if(overviewCode){
+      const route=main.querySelector('.cima-lms-pathbar');
+      const grid=route?.querySelector('.cima-lms-pathgrid');
+      const steps=[...(grid?.querySelectorAll(':scope > a')||[])];
+      // Link to the existing written-practice instructions, never auto-start a timed attempt.
+      let target=(lang==='ru'&&overviewCode==='mcs')?main.querySelector('#loopline-practice'):main.querySelector('#'+overviewCode+'-writing-title')?.closest('section');
+      if(!target){
+        const hrefs=new Set(variants(overviewCode).filter(x=>!x.extra).map(x=>new URL(x.href,location.href).pathname));
+        const a=[...main.querySelectorAll('a[href]')].find(a=>!a.closest('[hidden]')&&hrefs.has(new URL(a.getAttribute('href'),location.href).pathname));
+        target=a?.closest('section');
+      }
+      if(route&&steps.length===4&&target){
+        if(!target.id)target.id='cima-written-practice-options';
+        const heading=route.querySelector('h2'),intro=route.querySelector('.cima-lms-section-heading p');
+        heading.textContent=ct.heading;route.setAttribute('aria-label',ct.heading);intro.textContent=ct.intro;
+        [[`./theory-${overviewCode}.html`,ct.overview],[`./unit-${overviewCode}.html#worked`,ct.example],[`./cima-cases-${overviewCode}.html`,ct.short],['#'+target.id,ct.written]].forEach(([href,name],i)=>{steps[i].href=href;steps[i].querySelector('strong').textContent=name;});
+        if(location.hash==='#'+target.id)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+      }
+    }
     if(slug==='trainer.html'){
       const subject=main.querySelector('#subject-practice');
       if(subject){
@@ -571,7 +611,7 @@
 
   function commonPageToc(){
     const main=document.querySelector('main');
-    if(!main || slug==='index.html' || (document.body.classList.contains('cima-lms-study') && /^(?:course-deck-|cima-[epf][123]\.html|cima-(?:ocs|mcs|scs)\.html)/.test(slug)) || main.querySelector('.cima-page-toc') || assessmentPage ||
+    if(!main || slug==='index.html' || slug==='materials.html' || (document.body.classList.contains('cima-lms-study') && /^(?:course-deck-|cima-[epf][123]\.html|cima-(?:ocs|mcs|scs)\.html)/.test(slug)) || main.querySelector('.cima-page-toc') || assessmentPage ||
       main.querySelector('[data-trainer],[data-mock]')) return;
     const old=main.querySelector('.lesson-grid > .lesson-nav');
     if(old){

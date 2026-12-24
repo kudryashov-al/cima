@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const key = 'cima-mcs-regiontech-study-v1';
 const slot = 45 * 60000;
-const titles = ['Модель услуги и решение о пилоте','Качество обслуживания и передача риска','Риск результата и позиция кредитора','Внутригрупповые операции и отчет совету'];
+const titles = ['Модель оказания услуги и решение о пробном внедрении','Качество обслуживания и передача риска','Риск результата и позиция кредитора','Внутригрупповые операции и отчет совету'];
 const blank = () => ({ phase: 0, deadline: 0, began: 0, answers: ['', '', '', ''] });
 const n = titles.length, review = n + 1;
 let st = blank(), retains = true, persisted = null, stale = false, ticking = false, warning = '';
