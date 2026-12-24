@@ -57,7 +57,7 @@ conflict.className = 'info';
 conflict.setAttribute('role', 'alert');
 conflict.hidden = true;
 const info = document.createElement('p');
-info.textContent = 'Черновик изменился в другой вкладке. Эта вкладка больше не меняет ответы и таймер. При необходимости скачайте текст этой вкладки, затем откройте актуальный черновик.';
+info.textContent = 'Черновик изменился в другой вкладке. В этой вкладке ответы и таймер больше не обновляются. При необходимости скачайте текст ответа, затем откройте актуальный черновик.';
 const refresh = document.createElement('button');
 refresh.type = 'button';
 refresh.textContent = 'Открыть актуальный черновик';

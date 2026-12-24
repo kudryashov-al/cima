@@ -37,8 +37,8 @@ if(typeof document!=='undefined') (() => {
  if(document.currentScript?.src){const layout=document.createElement('link');layout.rel='stylesheet';layout.href=new URL('mock-card-layout.css',document.currentScript.src).href;document.head.append(layout);}
  const make=(tag,txt,parent)=>{const node=document.createElement(tag);node.textContent=txt;parent.append(node);return node;};
  const mixed=el('top').querySelector('p.muted');
- if(mixed)mixed.textContent='Учебный вариант по E2, P2 и F2, не реальный вузовский зачет по P2 и не официальный экзамен CIMA. Свободная тренировка предлагает конструктор записок. В пробной попытке: 30 вопросов, до 90 секунд на каждый, без возврата к пройденным. На кейс отводится 45 минут; записки пишутся своими словами.';
- el('modehelp').textContent='Без входа и передачи результатов. Пробная попытка восстанавливается в той же вкладке, таймер не останавливается.';
+ if(mixed)mixed.textContent='Это независимый учебный вариант по E2, P2 и F2. Он не заменяет вузовский зачет по P2 или официальный экзамен CIMA. В свободной тренировке нужно выбрать формулировки для записок. В пробной попытке — 30 вопросов, до 90 секунд на каждый. Возвращаться к предыдущим вопросам нельзя. На решение кейса отводится 45 минут, записки нужно написать самостоятельно.';
+ el('modehelp').textContent='Регистрация не требуется, результаты не отправляются. Пробная попытка восстанавливается в той же вкладке, таймер не останавливается.';
  const nav=make('nav','',el('objective'));
  nav.hidden=true;nav.setAttribute('aria-label','Вопросы теста');
  el('items').before(nav);
@@ -118,7 +118,7 @@ if(typeof document!=='undefined') (() => {
  function report(){
   if(phase!=='done')return;
   const target=el('attemptProtocol');target.replaceChildren();
-  const records=[],lines=['Протокол тренировки CIMA',mode==='mock'?'Пробный зачет':'Свободная тренировка',el('summary').textContent,''];
+  const records=[],lines=['Протокол тренировки CIMA',mode==='mock'?'Пробная попытка с ограничением времени':'Свободная тренировка',el('summary').textContent,''];
   const value=(v)=>typeof v==='number'?v.toLocaleString('ru-RU',{maximumFractionDigits:10}):String(v??'');
   const state=(answer,ok)=>answer===''?'Без ответа':ok?'Верно':'Неверно';
   function item(question,answer,correct,ok,points,reason){return {question,answer,correct,status:state(answer,ok),points:(ok?points:0)+' из '+points,reason};}
@@ -177,7 +177,7 @@ if(typeof document!=='undefined') (() => {
   el('scoreRaw').textContent=fmt(test+calc)+' / 90';
   el('scorePercent').textContent='—';
   el('scoreFinal').textContent='— / 60';
-  el('scoreVerdict').textContent='Письменные ответы не проверены. Итог по шкале 150 → 60 не рассчитан.';
+  el('scoreVerdict').textContent='Письменные ответы не проверены. Учебный итог по шкале 150 → 60 пока не рассчитан.';
   el('phase').textContent='Попытка завершена';el('time').textContent='';
   ['objective','case','finish','calcPanel'].forEach(id=>el(id).hidden=true);
   el('result').hidden=false;report();focusHeading('result');el('result').scrollIntoView({block:'start'});

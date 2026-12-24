@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const key = 'cima-mcs-regiontech-study-v1';
 const slot = 45 * 60000;
-const titles = ['Модель оказания услуги и решение о пробном внедрении','Качество обслуживания и передача риска','Риск результата и позиция кредитора','Внутригрупповые операции и отчет совету'];
+const titles = ['Модель оказания услуги и решение о пробном внедрении','Качество обслуживания и передача риска','Риск результата и позиция кредитора','Внутригрупповые операции и отчет совету директоров'];
 const blank = () => ({ phase: 0, deadline: 0, began: 0, answers: ['', '', '', ''] });
 const n = titles.length, review = n + 1;
 let st = blank(), retains = true, persisted = null, stale = false, ticking = false, warning = '';
@@ -21,7 +21,7 @@ conflict.className = 'info';
 conflict.setAttribute('role', 'alert');
 conflict.hidden = true;
 const info = document.createElement('p');
-info.textContent = 'Черновик изменился в другой вкладке. Эта вкладка больше не меняет ответы и таймер. При необходимости скачайте текст этой вкладки, затем откройте актуальный черновик.';
+info.textContent = 'Черновик изменился в другой вкладке. В этой вкладке ответы и таймер больше не обновляются. При необходимости скачайте текст ответа, затем откройте актуальный черновик.';
 const refresh = document.createElement('button');
 refresh.type = 'button';
 refresh.textContent = 'Открыть актуальный черновик';
