@@ -1,7 +1,7 @@
 /* Progressive behavior of the original chapter contents only. No grading/data hooks. */
 (()=>{
 'use strict';
-const layout=document.querySelector('body.cima-study-theory main > .cima-theory-layout');
+const layout=document.querySelector('body.cima-study-theory main .cima-theory-layout');
 if(!layout)return;
 const rail=layout.querySelector(':scope > .cima-theory-rail'),reader=layout.querySelector(':scope > .reader-body');
 const workspace=layout.closest('.cima-lms-workspace'),details=rail?.querySelector('details');

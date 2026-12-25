@@ -611,6 +611,7 @@
 
   function commonPageToc(){
     const main=document.querySelector('main');
+    if(main?.querySelector('.cima-theory-layout'))return; // chapter has its own accessible contents
     if(!main || slug==='index.html' || slug==='materials.html' || (document.body.classList.contains('cima-lms-study') && /^(?:course-deck-|cima-[epf][123]\.html|cima-(?:ocs|mcs|scs)\.html)/.test(slug)) || main.querySelector('.cima-page-toc') || assessmentPage ||
       main.querySelector('[data-trainer],[data-mock]')) return;
     const old=main.querySelector('.lesson-grid > .lesson-nav');
