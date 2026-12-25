@@ -144,3 +144,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',insertCopyright,{once:true});else insertCopyright();
 })();
+
+/* Direct route back to the author's course catalogue, even with collapsed mobile menus. */
+;(() => {
+ function installCourseCatalogueLink(){
+  const header=document.querySelector('.cima-lms-header');if(!header)return;
+  const lang=(document.documentElement.lang||'ru').split('-')[0];
+  const routes={ru:{href:'/courses/',label:'Все авторские курсы'},en:{href:'/courses/en/',label:'All author courses'},zh:{href:'/courses/zh/',label:'全部作者课程'},vi:{href:'/courses/vi/',label:'Tất cả khóa học'}};const item=routes[lang]||routes.ru;
+  const nav=header.querySelector('.cima-lms-hlinks');
+  const mk=(cl)=>{const a=document.createElement('a');a.className=cl;a.href=item.href;a.textContent='← '+item.label;return a;};
+  if(nav&&!nav.querySelector('.cima-course-catalogue-desktop'))nav.prepend(mk('cima-course-catalogue-desktop'));
+  if(!header.querySelector('.cima-course-catalogue-mobile'))header.append(mk('cima-course-catalogue-mobile'));
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installCourseCatalogueLink,{once:true});else installCourseCatalogueLink();
+})();

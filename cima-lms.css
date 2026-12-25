@@ -339,3 +339,12 @@ body.cima-lms-study .cima-library-main .mat-card .cima-library-steps{margin-top:
 body.cima-lms-study .cima-library-main .mat-card .cima-library-steps>a{min-height:44px}
 @container lms-workspace (min-width:620px){body.cima-lms-study .cima-library-main .mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container lms-workspace (min-width:850px){body.cima-lms-study .cima-library-main .mat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The return route remains visible when the teaching navigation is collapsed. */
+.cima-lms-header .cima-course-catalogue-desktop{color:var(--lms-deep,#873c24);font-weight:700;white-space:nowrap}
+.cima-lms-header .cima-course-catalogue-mobile{display:none}
+@media(max-width:720px){
+ .cima-lms-header .cima-course-catalogue-mobile{display:flex;align-items:center;min-height:44px;padding:7px 14px;border-top:1px solid var(--lms-line,#d2c3af);color:var(--lms-deep,#873c24);background:var(--lms-white,#fffdf8);font:650 .9rem/1.3 var(--lms-sans,system-ui,sans-serif);text-decoration:none;box-sizing:border-box}
+ .cima-lms-header .cima-course-catalogue-desktop{display:none!important}
+}
+.cima-lms-header .cima-course-catalogue-mobile:hover,.cima-lms-header .cima-course-catalogue-desktop:hover{text-decoration:underline;text-underline-offset:3px}
