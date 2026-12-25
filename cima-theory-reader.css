@@ -1,0 +1,83 @@
+/* Scope strictly to the existing four-language theory chapters. All teaching content,
+   assessment controls, links, IDs, media and the LMS sidebar remain unchanged. */
+body.cima-study-theory .cima-lms-workspace main > .cima-theory-layout{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"contents" "reading";
+  align-items:start;gap:16px;min-width:0;
+  width:min(820px,calc(100% - 48px));max-width:100%;margin:18px auto 30px;
+}
+body.cima-study-theory .cima-lms-workspace main > .cima-theory-layout > .reader-body{
+  grid-area:reading;width:100%;max-width:none;margin:0;min-width:0;
+}
+body.cima-study-theory .cima-lms-workspace main > .cima-theory-layout > .cima-theory-rail{
+  grid-area:contents;min-width:0;max-width:100%;margin:0;
+  border:1px solid var(--lms-line);border-top:3px solid var(--lms-rust);
+  border-radius:5px;padding:0;background:var(--lms-white);color:var(--lms-ink);
+}
+body.cima-study-theory .cima-theory-rail > details{min-width:0}
+body.cima-study-theory .cima-theory-rail summary{
+  cursor:pointer;padding:11px 14px;min-height:44px;line-height:1.35;
+  font:650 1rem/1.35 var(--lms-sans);color:var(--lms-deep);overflow-wrap:break-word;
+}
+body.cima-study-theory .cima-theory-rail summary h2{
+  display:inline;margin:0;padding:0;border:0;font:inherit;letter-spacing:0;color:inherit;
+}
+body.cima-study-theory .cima-theory-rail nav{padding:0 8px 10px;min-width:0}
+body.cima-study-theory .cima-theory-rail ol{list-style:none;margin:0;padding:0}
+body.cima-study-theory .cima-theory-rail li{min-width:0;margin:0}
+body.cima-study-theory .cima-theory-rail a{
+  box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:100%;
+  border:1px solid transparent;border-radius:4px;padding:8px 10px;
+  font:500 .88rem/1.4 var(--lms-sans);color:var(--lms-ink);text-decoration:none;
+  overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;
+}
+body.cima-study-theory .cima-theory-rail a:hover{color:var(--lms-deep);background:#f1e9dc;text-decoration:underline;text-underline-offset:2px}
+body.cima-study-theory .cima-theory-rail a[aria-current="location"]{
+  background:#f1e7d7;border-color:#cdbbab;color:var(--lms-deep);
+  font-weight:700;box-shadow:inset 3px 0 var(--lms-rust);
+}
+body.cima-study-theory .cima-theory-layout .reader-body > p{
+  line-height:1.72;overflow-wrap:break-word;
+}
+body.cima-study-theory .cima-theory-layout .reader-body :is(.reader-worked,.reader-assessment,.reader-card,.table-scroll,.formula,iframe,video,svg){
+  min-width:0;max-width:100%;
+}
+body.cima-study-theory .cima-theory-layout .reader-body .table-scroll{overflow-x:auto}
+body.cima-study-theory .cima-theory-layout .reader-body :is(h2[id],h3[id],section[id],article[id]){
+  scroll-margin-block-start:calc(var(--lms-head) + 16px);
+}
+/* Use the actual workspace width, not the viewport: the left navigation is resizable. */
+@media (min-height:480px){
+@container lms-workspace (min-width:940px){
+  body.cima-study-theory .cima-lms-workspace main > .cima-theory-layout{
+    grid-template-columns:minmax(0,1fr) minmax(220px,252px);
+    grid-template-areas:"reading contents";gap:clamp(18px,2vw,26px);
+    width:min(1120px,calc(100% - 48px));
+  }
+  body.cima-study-theory .cima-lms-workspace main > .cima-theory-layout > .cima-theory-rail{
+    position:sticky;top:calc(var(--lms-head) + 16px);
+    max-height:calc(100dvh - var(--lms-head) - 32px);
+    overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  }
+}
+}
+/* Russian continuous prose only; not formulas, headings, cards, tasks or tables.
+   At narrow widths ragged-right text avoids large inter-word gaps. */
+@container lms-workspace (min-width:730px){
+  html[lang^="ru"] body.cima-study-theory .cima-theory-layout .reader-body > p:not([class]){
+    text-align:justify;text-align-last:left;text-justify:inter-word;
+    hyphens:auto;-webkit-hyphens:auto;word-break:normal;
+  }
+}
+@container lms-workspace (min-width:570px) and (max-width:939px){
+  body.cima-study-theory .cima-theory-rail ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+}
+@media(max-width:720px){
+  body.cima-study-theory .cima-lms-workspace main > .cima-theory-layout{width:min(820px,calc(100% - 28px));margin-block:14px 24px}
+  body.cima-study-theory .cima-theory-layout .reader-body > p{line-height:1.68;text-align:left}
+  body.cima-study-theory .cima-theory-layout .reader-body :is(h2[id],h3[id],section[id],article[id]){scroll-margin-block-start:14px}
+}
+@media print{
+  body.cima-study-theory .cima-lms-workspace main > .cima-theory-layout{display:block;width:100%;margin:0}
+  body.cima-study-theory .cima-theory-rail{display:none!important}
+  body.cima-study-theory .cima-theory-layout .reader-body{width:100%;max-width:none}
+}
