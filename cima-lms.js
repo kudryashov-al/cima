@@ -132,3 +132,15 @@ function run(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
+// Copyright statement for authored learning materials; not a claim to third-party resources.
+;(() => {
+  function insertCopyright(){
+    const footer=document.querySelector('footer.footer');if(!footer||footer.querySelector('.cima-authored-rights'))return;
+    const lang=(document.documentElement.lang||'ru').split('-')[0];
+    const messages={ru:'Авторские учебные материалы предназначены для индивидуального обучения. Перепубликация, распространение и коммерческое использование без разрешения правообладателя не допускаются, кроме случаев, предусмотренных законом.',en:'Original course materials are for individual study. Republication, distribution and commercial use require the rights holder’s permission, except where permitted by law.',zh:'原创课程资料仅供个人学习。除法律允许的情形外，未经权利人许可，不得转载、传播或用于商业用途。',vi:'Tài liệu học tập do tác giả biên soạn dành cho việc tự học cá nhân. Không được tái xuất bản, phân phối hoặc sử dụng thương mại khi chưa có sự cho phép của chủ sở hữu quyền, trừ trường hợp pháp luật cho phép.'};
+    const signature=[...footer.querySelectorAll('p')].find(p=>p.textContent.includes('©'));const target=signature?.parentElement||footer;
+    const p=document.createElement('p');p.className='cima-authored-rights';const small=document.createElement('small');small.textContent=messages[lang]||messages.ru;p.append(small);target.append(p);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',insertCopyright,{once:true});else insertCopyright();
+})();
